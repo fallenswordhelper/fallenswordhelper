@@ -43,7 +43,7 @@ async function interceptReRoll(e) {
     btn.dataset.fsConfirm ||
       'Are you sure you want to re-roll the Daily Quest?',
   );
-  if (canProceed) reroll(btn);
+  if (canProceed) void reroll(btn); // skipcq: JS-0098
 }
 
 export default function dailyQuest() {
