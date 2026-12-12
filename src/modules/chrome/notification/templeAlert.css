@@ -1,16 +1,22 @@
-.fastPray {
-  text-align: center;
+/* The four gods, 2x2, as the notification icon. #notifications is needed to
+   outrank the game's grid view rule that makes the icon display: block. */
+#notifications #notification-icon-fsh-temple {
+  align-content: center;
+  background: #000;
+  display: grid;
+  gap: 2px;
+  grid-template-columns: repeat(2, 16px);
+  justify-content: center;
+  position: relative;
 }
-.fastPray table {
-  float: left;
-}
-.fastPray td {
-  padding: 1px;
-}
-.fastPray span {
+
+#notification-icon-fsh-temple span {
   background-repeat: no-repeat;
   cursor: pointer;
-  display: inline-block;
   height: 16px;
   width: 16px;
+}
+
+#notification-icon-fsh-temple.fshSpinner span {
+  opacity: 0.3;
 }
