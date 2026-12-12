@@ -1,0 +1,6 @@
+/* The game's own statbar gold icon; cdn2 only has a 17px version. */
+#notification-icon-fsh-gold-upgrade {
+  background: #000
+    url('https://www.fallensword.com/media/dist/img/currency/0.png') center /
+    34px no-repeat;
+}

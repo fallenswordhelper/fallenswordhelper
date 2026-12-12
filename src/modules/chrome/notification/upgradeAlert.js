@@ -1,3 +1,4 @@
+import './upgradeAlert.css';
 import daUpgradesGold from '../../_dataAccess/daUpgradesGold';
 import isUndefined from '../../common/isUndefined';
 import jQueryPresent from '../../common/jQueryPresent';
@@ -20,6 +21,7 @@ function displayUpgradeMsg() {
       'stamina',
       'Upgrade stamina with gold',
       `${pointsUrl}&type=1`,
+      'fsh-gold-upgrade',
     );
   }
 }
