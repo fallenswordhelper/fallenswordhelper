@@ -66,6 +66,7 @@ There are no unit tests. Changes are checked by hand in the live game, with the 
 ## Code layout
 
 - Check `src/modules/common/` and `src/modules/system/` for existing helpers before writing new ones.
+- Put a pref on the page or feature it controls rather than on the settings page, unless it affects several pages or has nowhere obvious to go.
 - `_dataAccess/da*.js` are the data-access functions. Most call the game's JSON API (`app.php`) through `src/modules/app/`.
 - `_dataAccess/fallbacks/` scrape the game's HTML pages when `app.php` doesn't provide the data. A fallback is not a `da*`; name and place it accordingly.
 - File prefixes: `inject*` changes a page, and `mount*.svelte.js` mounts a Svelte 5 component.
@@ -73,6 +74,8 @@ There are no unit tests. Changes are checked by hand in the live game, with the 
 ### Modals
 
 Follow this pattern exactly. Other approaches break closing and reopening.
+
+The modal backdrop sets `color-scheme: dark`, so set `color-scheme: light` on modal content that has form controls, or they render dark.
 
 ```javascript
 // mountModalName.svelte.js

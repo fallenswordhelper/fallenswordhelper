@@ -13,6 +13,7 @@ import mountMolds from './molds/mountMolds.svelte';
 import mountPotReport from './potReport/mountPotReport.svelte';
 import mountQuickExtract from './quickExtract/mountQuickExtract.svelte';
 import mountSuperElite from './superelite/mountSuperElite.svelte';
+import seInterval from './superelite/seInterval';
 import mountWhosGotWhat from './whosGotWhat/mountWhosGotWhat.svelte';
 
 let index = 0;
@@ -32,7 +33,7 @@ function addBtn(textContent, btnHdl) {
 }
 
 const getDelay = (data) =>
-  Math.max(0, 600 - (realtimeSecs() - (data?.lastUpdate ?? 0)));
+  Math.max(0, seInterval() - (realtimeSecs() - (data?.lastUpdate ?? 0)));
 
 async function nextSELogRefresh() {
   const fshSeLog = await idbget('fsh_seLog');
