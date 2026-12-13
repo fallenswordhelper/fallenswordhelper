@@ -1,5 +1,4 @@
 import runDefault from '../../common/runDefault';
-import blank from '../../notepad/blank';
 import buffLog from './loader/buffLog';
 import combatLog from './loader/combatLog';
 import creatureLog from './loader/creatureLog';
@@ -15,6 +14,9 @@ import quickwear from './loader/quickwear';
 import recipeMgr from './loader/recipeMgr';
 import reliclist from './loader/reliclist';
 
+const blank = () => {
+  if (defineUserIsDev) void runDefault(import('../../notepad/blank')); // skipcq: JS-0098
+};
 const inventory = () => {
   runDefault(import('../../notepad/inventory/inventory'));
 };
