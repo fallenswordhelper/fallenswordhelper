@@ -1,0 +1,1 @@
+{"version":3,"file":"setText-BSCZj5zO.js","names":["setText","text","ctx"],"sources":["../../../../../src/modules/dom/setText.js"],"sourcesContent":["export default function setText(text, ctx) {\n  if (ctx instanceof Node) {\n    ctx.textContent = String(text);\n  }\n}\n"],"mappings":";AAAA,SAAwBA,EAAQC,GAAMC,GAAK;CACrCA,aAAe,SACjBA,EAAI,cAAc,OAAOD,CAAI;AAEjC"}

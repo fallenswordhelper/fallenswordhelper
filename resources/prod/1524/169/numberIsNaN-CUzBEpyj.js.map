@@ -1,0 +1,1 @@
+{"version":3,"file":"numberIsNaN-CUzBEpyj.js","names":["numberIsNaN","value"],"sources":["../../../../../src/modules/common/numberIsNaN.js"],"sourcesContent":["export default function numberIsNaN(value) {\n  return Number.isNaN(value);\n}\n"],"mappings":";AAAA,SAAwBA,EAAYC,GAAO;CACzC,OAAO,OAAO,MAAMA,CAAK;AAC3B"}

@@ -1,0 +1,1 @@
+{"version":3,"file":"closest-CI9203xR.js","names":["closest","selector","el"],"sources":["../../../../../src/modules/common/closest.js"],"sourcesContent":["export default function closest(selector, el) {\n  if (el instanceof Element) {\n    return el.closest(selector);\n  }\n}\n"],"mappings":";AAAA,SAAwBA,EAAQC,GAAUC,GAAI;CAC5C,IAAIA,aAAc,SAChB,OAAOA,EAAG,QAAQD,CAAQ;AAE9B"}
