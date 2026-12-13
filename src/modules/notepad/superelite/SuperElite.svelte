@@ -23,6 +23,7 @@
 
 <style>
   .container {
+    color-scheme: light;
     min-height: 140px;
     overflow-x: hidden;
     padding-left: 8px;

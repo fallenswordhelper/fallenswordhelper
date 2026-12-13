@@ -1,7 +1,10 @@
 <script>
   import sendEvent from '../../analytics/sendEvent';
   import setValue from '../../system/setValue';
+  import seInterval, { minInterval } from './seInterval';
   import trackerPrefStore from './trackerPrefStore';
+
+  let interval = $state(seInterval() / 60);
 
   const net64 =
     'url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAB3RJTUUH1' +
@@ -13,6 +16,12 @@
   function toggle(evt) {
     sendEvent('SE Tracker', 'Toggle Pref');
     setValue('enableSeTracker', evt.target.checked);
+  }
+
+  function saveInterval() {
+    sendEvent('SE Tracker', 'Interval');
+    interval = Math.max(minInterval, Math.round(interval) || minInterval);
+    setValue('seTrackerInterval', interval);
   }
 </script>
 
@@ -27,13 +36,26 @@
         If enabled, will track the last time each SE was killed.<br />
         This is DIFFERENT from the usual FSH network activity.<br />
         When this is enabled, if you have ANY game page open in a browser tab it will
-        scan the SE Log every 10 minutes.<br />
+        scan the SE Log every few minutes (5 by default).<br />
+        The SE Log only shows the last 10 kills, so a long interval can miss kills
+        when SEs are busy.<br />
         You do not need auto-refresh for this to work.
       </div>
     </div>
   </div>
   &thinsp;]:
   <input bind:checked={$trackerPrefStore} onclick={toggle} type="checkbox" />
+</label>
+<label>
+  every
+  <input
+    bind:value={interval}
+    class="custominput interval"
+    min={minInterval}
+    onchange={saveInterval}
+    type="number"
+  />
+  minutes
 </label>
 
 <style>
@@ -142,5 +164,9 @@
 
   input[type='checkbox'] {
     vertical-align: middle;
+  }
+
+  .interval {
+    width: 3em;
   }
 </style>

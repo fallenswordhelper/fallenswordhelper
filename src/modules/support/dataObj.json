@@ -178,6 +178,7 @@
   "disableQuickWearPrompts": false,
   "enableGuildActivityTracker": false,
   "enableSeTracker": false,
+  "seTrackerInterval": 5,
   "showTitanInfo": false,
   "highlightPvpProtection": false,
   "showBuffInfo": false,

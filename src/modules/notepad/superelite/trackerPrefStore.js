@@ -14,6 +14,7 @@ import { monsterIdRe } from '../../support/constants';
 import { realtimeSecs } from '../../support/now';
 import { get as idbget, set as idbset } from '../../system/idb';
 import mergeSeData from './mergeSeData';
+import seInterval from './seInterval';
 import seLogStore from './seLogStore';
 
 let bgRunning = false;
@@ -21,12 +22,14 @@ let fshSeLog = {};
 let lastAttempt = 0;
 let trackerPref = false;
 
-const getDelay = (data) =>
-  Math.max(
+function getDelay(data) {
+  const interval = seInterval();
+  return Math.max(
     0,
-    600 - (realtimeSecs() - (data?.lastUpdate ?? 0)),
-    600 - (realtimeSecs() - lastAttempt),
+    interval - (realtimeSecs() - (data?.lastUpdate ?? 0)),
+    interval - (realtimeSecs() - lastAttempt),
   );
+}
 
 function convertDate(textDate) {
   const dateAry = textDate.replace('<br>', ' ').split(/[: /]/);
