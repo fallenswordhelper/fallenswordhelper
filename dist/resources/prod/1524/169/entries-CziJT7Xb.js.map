@@ -1,0 +1,1 @@
+{"version":3,"file":"entries-CziJT7Xb.js","names":["entries","obj"],"sources":["../../../../../src/modules/common/entries.js"],"sourcesContent":["export default function entries(obj) {\n  return Object.entries(obj);\n}\n"],"mappings":";AAAA,SAAwBA,EAAQC,GAAK;CACnC,OAAO,OAAO,QAAQA,CAAG;AAC3B"}

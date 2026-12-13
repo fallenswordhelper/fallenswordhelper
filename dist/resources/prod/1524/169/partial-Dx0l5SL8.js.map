@@ -1,0 +1,1 @@
+{"version":3,"file":"partial-Dx0l5SL8.js","names":["partial","fn","outer","inner"],"sources":["../../../../../src/modules/common/partial.js"],"sourcesContent":["export default function partial(fn, ...outer) {\n  return (...inner) => fn(...outer, ...inner);\n}\n"],"mappings":";AAAA,SAAwBA,EAAQC,GAAI,GAAGC,GAAO;CAC5C,QAAQ,GAAGC,MAAUF,EAAG,GAAGC,GAAO,GAAGC,CAAK;AAC5C"}

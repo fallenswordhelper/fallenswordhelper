@@ -1,0 +1,1 @@
+{"version":3,"file":"createUl-C1vMd2ZS.js","names":["cElement","createUl","props"],"sources":["../../../../../src/modules/common/cElement/createUl.js"],"sourcesContent":["import cElement from './cElement';\n\nexport default function createUl(props) {\n  return cElement('ul', props);\n}\n"],"mappings":";;AAEA,SAAwBC,EAASC,GAAO;CACtC,OAAOF,EAAS,MAAME,CAAK;AAC7B"}

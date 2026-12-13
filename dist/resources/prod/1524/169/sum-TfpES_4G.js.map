@@ -1,0 +1,1 @@
+{"version":3,"file":"sum-TfpES_4G.js","names":["sum","acc","cur"],"sources":["../../../../../src/modules/common/sum.js"],"sourcesContent":["export default function sum(acc, cur) {\n  return acc + cur;\n}\n"],"mappings":";AAAA,SAAwBA,EAAIC,GAAKC,GAAK;CACpC,OAAOD,IAAMC;AACf"}
