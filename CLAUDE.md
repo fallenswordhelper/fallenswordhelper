@@ -120,7 +120,9 @@ export default function mountModalName() {
 Players load the script from GitHub Pages, which is updated by hand. Releases use a second checkout of upstream master next to the fork, at `../master`.
 
 1. Stop the dev server in the fork.
-2. In `../master`: `git pull`, then `npm-check -u` (a global tool) and install every update, including majors. Run `npm test`. If a Prettier update changes formatting, run Prettier on the flagged files.
+2. In `../master`: `git pull`, then `npm outdated`. Report the updates and wait for the maintainer to say which to install; ask about majors. Install them with `npm install <pkg>@latest ...` (`npm-check` fails on the build global `_CALFJS`). Run `npm test`. Don't run `npm audit fix` unless asked.
+   - Hold back Prettier and its plugins (`prettier`, `prettier-plugin-svelte`, `@shopify/prettier-plugin-liquid`) until the rest are installed. If they reformat `.svelte` files, a whitespace change can change what the game shows.
+   - Install them, then `npx prettier . --check` lists the files they would change. With the maintainer running the dev server in `../master`, capture each affected area in the game (screenshot and HTML). Then run `npx prettier --write` on the flagged files, capture again and compare.
 3. The maintainer runs the dev server in `../master` and checks the game for breakage.
 4. Commit directly on master with the message `deps`.
 5. The maintainer runs `npm run patch` (or `minor`). It runs the tests, builds, commits `Build x.y.z`, tags and pushes master, which starts CI.
