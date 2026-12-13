@@ -1,0 +1,5 @@
+/* The game's icons.png has no potion tile, so use a composed potion image. */
+#notification-icon-fsh-composing {
+  background: #000 url('https://cdn2.fallensword.com/composing/1_1.png')
+    center / contain no-repeat;
+}

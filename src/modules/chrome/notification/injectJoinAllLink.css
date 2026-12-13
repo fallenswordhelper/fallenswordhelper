@@ -1,3 +1,24 @@
-#notification-guild-group .fshSpinner {
+/* Spinner over the icon, which works in both the grid and the classic list.
+   The inset shadow darkens the icon without dimming the spinner. */
+#notification-guild-group .notification-icon.fshSpinner {
+  box-shadow: inset 0 0 0 20px rgb(0 0 0 / 60%);
   position: relative;
+}
+
+/* Max group size badge. The content is only set when the limit is on. */
+#notification-guild-group {
+  position: relative;
+}
+
+#notification-guild-group > a::after {
+  background: #000;
+  border: 1px solid #cd9e4b;
+  border-radius: 3px;
+  bottom: -6px;
+  color: #f7eac9;
+  content: var(--fsh-join-max);
+  font: bold 9px/11px sans-serif;
+  left: -6px;
+  padding: 0 2px;
+  position: absolute;
 }

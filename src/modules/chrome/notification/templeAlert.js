@@ -6,7 +6,7 @@ import getElementById from '../../common/getElementById';
 import hideQTip from '../../common/hideQTip';
 import insertHtmlBeforeEnd from '../../common/insertHtmlBeforeEnd';
 import jQueryNotPresent from '../../common/jQueryNotPresent';
-import once from '../../common/once';
+import on from '../../common/on';
 import parseTemplePage from '../../common/parseTemplePage';
 import calf from '../../support/calf';
 import { cmdUrl } from '../../support/constants';
@@ -14,47 +14,59 @@ import { now } from '../../support/now';
 import getValue from '../../system/getValue';
 import setValue from '../../system/setValue';
 
-let helperPrayToGods = Element;
+let praying = false;
 
-const havePrayedMsg =
-  '<span class="notification-icon"></span>' +
-  '<p class="notification-content">' +
-  'You are currently praying at the temple.</p>';
+const god = (className, name, type) =>
+  `<span class="${className}" data-tooltip="Pray to ${name}" ` +
+  `data-praytype="${type}"></span>`;
+
+// Same structure as the game's own notifications (li > a > icon + content),
+// so the game's grid view gives it a tooltip. The four gods are the icon.
 const godsNotification =
-  '<li class="notification">' +
-  '<span id="helperPrayToGods" class="fastPray">' +
-  '<table><tbody><tr><td>' +
-  '<span class="fshTempleZero" data-tooltip="Pray to Sahria" ' +
-  'praytype="0"></span></td><td>' +
-  '<span class="fshTempleOne" data-tooltip="Pray to Osverin" ' +
-  'praytype="1"></span></td></tr><tr><td>' +
-  '<span class="fshTempleTwo" data-tooltip="Pray to Gurgriss" ' +
-  'praytype="2"></span></td><td>' +
-  '<span class="fshTempleThree" data-tooltip="Pray to Lindarsil" ' +
-  'praytype="3"></span></td></tr></tbody></table>' +
+  '<li id="notification-fsh-temple" class="notification">' +
   `<a href="${cmdUrl}temple">` +
+  '<span id="notification-icon-fsh-temple" class="notification-icon">' +
+  `${god('fshTempleZero', 'Sahria', 0)}${god('fshTempleOne', 'Osverin', 1)}` +
+  `${god('fshTempleTwo', 'Gurgriss', 2)}${god('fshTempleThree', 'Lindarsil', 3)}` +
+  '</span>' +
   '<p class="notification-content">Bow down to the gods</p>' +
-  '</a></span></li>';
+  '</a></li>';
 
 function saveTempleSettings(needToPray) {
   setValue('needToPray', needToPray);
   setValue('lastTempleCheck', new Date().setUTCHours(23, 59, 59, 999) + 1); // midnight
 }
 
-async function prayToGods(e) {
-  const myGod = e.target.getAttribute('praytype');
-  if (!myGod) return;
+async function pray(myGod) {
+  const li = getElementById('notification-fsh-temple');
+  const icon = getElementById('notification-icon-fsh-temple');
+  praying = true;
   sendEvent('notification', 'prayToGods');
-  hideQTip(e.target);
-  await daTemplePray(myGod);
-  helperPrayToGods.outerHTML = havePrayedMsg;
-  saveTempleSettings(false);
+  icon.classList.add('fshSpinner');
+  try {
+    const json = await daTemplePray(myGod);
+    if (json?.s) {
+      hideQTip(li.firstElementChild);
+      li.remove();
+      saveTempleSettings(false);
+    }
+  } finally {
+    icon.classList.remove('fshSpinner');
+    praying = false;
+  }
+}
+
+// A click on a god prays; a click anywhere else follows the link to the temple.
+function prayToGods(e) {
+  const myGod = e.target.dataset?.praytype;
+  if (!myGod) return;
+  e.preventDefault();
+  if (!praying) void pray(myGod); // skipcq: JS-0098
 }
 
 function displayDisconnectedFromGodsMessage() {
   insertHtmlBeforeEnd(getElementById('notifications'), godsNotification);
-  helperPrayToGods = getElementById('helperPrayToGods');
-  once(helperPrayToGods, 'click', prayToGods);
+  on(getElementById('notification-fsh-temple'), 'click', prayToGods);
 }
 
 export async function checkTemple() {

@@ -18,11 +18,22 @@ const hasPlayer = (m) => m.name === playerName();
 const isOpen = (g) => !g.members.find(hasPlayer);
 const getId = (g) => g.id;
 
+const underMax = () =>
+  calf.enableMaxGroupSizeToJoin
+    ? ` under ${calf.maxGroupSizeToJoin} members`
+    : '';
+
+function resultText(joined) {
+  if (!joined) return `No open groups${underMax()}.`;
+  return `Joined ${joined} group${joined === 1 ? '' : 's'}${underMax()}.`;
+}
+
 async function doJoinAll() {
   const json = await daViewGroups();
-  if (!json?.s) return;
+  if (!json?.s) return 'Could not load the groups.';
   const openGroups = json.r.filter(smallEnough).filter(isOpen).map(getId);
   if (openGroups.length) await daJoinAll(openGroups);
+  return resultText(openGroups.length);
 }
 
 const isPlainClick = (e) =>
@@ -36,19 +47,26 @@ async function handleClick(e) {
   joining = true;
   sendEvent('notification', 'Join All');
   const content = querySelector('.notification-content', notification);
-  setText('', content);
-  content?.classList.add('fshSpinner');
+  const icon = querySelector('.notification-icon', notification);
+  icon?.classList.add('fshSpinner');
   try {
-    await doJoinAll();
-    setText('Joined.', content);
+    setText(await doJoinAll(), content);
   } finally {
-    content?.classList.remove('fshSpinner');
+    icon?.classList.remove('fshSpinner');
     joining = false;
   }
 }
 
-// The game redraws the notifications every minute, so leave its markup alone
-// and take over the click instead.
+// The game redraws the notifications every minute and can recreate the groups
+// one, so leave its markup alone: take over the click, and show the size limit
+// through a CSS variable that the stylesheet puts on the link as a badge.
 export default function injectJoinAllLink() {
-  if (getValue('joinAllLink')) on(document.body, 'click', handleClick);
+  if (!getValue('joinAllLink')) return;
+  on(document.body, 'click', handleClick);
+  if (calf.enableMaxGroupSizeToJoin) {
+    document.documentElement.style.setProperty(
+      '--fsh-join-max',
+      `"<${calf.maxGroupSizeToJoin}"`,
+    );
+  }
 }

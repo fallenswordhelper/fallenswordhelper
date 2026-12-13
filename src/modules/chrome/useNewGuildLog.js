@@ -1,6 +1,7 @@
 import sendEvent from '../analytics/sendEvent';
 import closest from '../common/closest';
 import getElementById from '../common/getElementById';
+import hideQTip from '../common/hideQTip';
 import hrefIs from '../common/hrefIs';
 import on from '../common/on';
 import { guildLogUrl } from '../support/constants';
@@ -14,6 +15,7 @@ function handleClick(e) {
     sendEvent('useNewGuildLog', 'Alter Href');
     e.preventDefault();
     guildLog();
+    hideQTip(anchor);
     getElementById('notification-guild-log')?.remove();
   }
 }
