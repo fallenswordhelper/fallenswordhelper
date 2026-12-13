@@ -402,11 +402,11 @@
           {/if}
         </tr>
         {#if row.$expanded}
-          <tr class={asStringArray(classNameExpandedContent)}
-            ><td {colspan}>
+          <tr class={asStringArray(classNameExpandedContent)}>
+            <td {colspan}>
               {@render svelteTableExpanded?.({ row, n })}
-            </td></tr
-          >
+            </td>
+          </tr>
         {/if}
       {/if}
     {/each}

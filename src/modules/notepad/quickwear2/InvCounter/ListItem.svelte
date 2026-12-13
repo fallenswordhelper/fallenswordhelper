@@ -12,8 +12,9 @@
       <a
         href="{ahSearchUrl}{data.searchname}"
         onclick={() => sendEvent('QuickWear', 'Nick Name', data.searchname)}
-        >{data.nickname}</a
       >
+        {data.nickname}
+      </a>
     {/if}
   </div>
   <div>{data.count}</div>

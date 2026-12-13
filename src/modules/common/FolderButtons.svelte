@@ -7,8 +7,8 @@
 
 <LinkBtn onclick={() => doFilter('-2')}>All</LinkBtn>{#if needsWorn}
   <LinkBtn onclick={() => doFilter('-3')}>Worn</LinkBtn>
-{/if}<LinkBtn onclick={() => doFilter('-1')}
-  >Main
+{/if}<LinkBtn onclick={() => doFilter('-1')}>
+  Main
 </LinkBtn>{#each entries(folders) as [id, name] (id)}
   <LinkBtn onclick={() => doFilter(id)}>{name}</LinkBtn>
 {/each}

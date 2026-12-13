@@ -10,8 +10,9 @@
   <a
     href={auctionSearchUrl}
     onclick={() => sendEvent('QuickWear', 'AH Quick Search', data)}
-    >AH Quick Search</a
   >
+    AH Quick Search
+  </a>
   found in your inventory
 </div>
 

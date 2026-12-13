@@ -70,41 +70,53 @@
     class="fshQuickBuff"
     onclick={quickbuff}
     type="button"
-    data-tooltip="Buff {playername}">&nbsp;</button
+    data-tooltip="Buff {playername}"
   >
+    &nbsp;
+  </button>
   <button
     class="fshJoin"
     onclick={join}
     type="button"
-    data-tooltip="Join All Groups{joinTip}">&nbsp;</button
+    data-tooltip="Join All Groups{joinTip}"
   >
+    &nbsp;
+  </button>
   <button
     class="fshGold"
     onclick={auctions}
     type="button"
-    data-tooltip="Go to {playername}'s auctions">&nbsp;</button
+    data-tooltip="Go to {playername}'s auctions"
   >
+    &nbsp;
+  </button>
   <button
     class="fshTempleTwo"
     onclick={sTrade}
     type="button"
-    data-tooltip="Create Secure Trade to {playername}">&nbsp;</button
+    data-tooltip="Create Secure Trade to {playername}"
   >
+    &nbsp;
+  </button>
   {#if ownGuild}
     <button
       class="fshTempleThree"
       onclick={recall}
       type="button"
-      data-tooltip="Recall items from {playername}">&nbsp;</button
+      data-tooltip="Recall items from {playername}"
     >
+      &nbsp;
+    </button>
   {/if}
   {#if ownGuild && getValue('showAdmin')}
     <button
       style="background-image: url('{cdn}guilds/{currentGuildId()}_mini.png');"
       onclick={rank}
       type="button"
-      data-tooltip="Rank {playername}">&nbsp;</button
+      data-tooltip="Rank {playername}"
     >
+      &nbsp;
+    </button>
   {/if}
 </div>
 

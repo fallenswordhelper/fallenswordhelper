@@ -12,7 +12,8 @@
     <a
       href="{ahSearchUrl}{searchname}"
       onclick={() => sendEvent('QuickWear', 'Not Found', searchname)}
-      >{nickname}</a
     >
+      {nickname}
+    </a>
   {/each}
 </div>

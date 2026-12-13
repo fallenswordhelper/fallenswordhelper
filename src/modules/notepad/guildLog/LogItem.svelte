@@ -177,8 +177,8 @@
         {#if json?.r?.combat?.items?.[0]}
           <div>
             <a href="{playerIdUrl}{json.r.combat.attacker.group.players[0].id}">
-              {json.r.combat.attacker.group.players[0].name}</a
-            >'s group looted an item
+              {json.r.combat.attacker.group.players[0].name}
+            </a>'s group looted an item
           </div>
         {/if}
       {/await}

@@ -263,9 +263,9 @@
                         <option>{mapped}</option>
                       {:else}
                         {#each renderMap as { name: innerName }, x (x)}
-                          <option selected={mapped === innerName}
-                            >{innerName}</option
-                          >
+                          <option selected={mapped === innerName}>
+                            {innerName}
+                          </option>
                         {/each}
                       {/if}
                     </select>
