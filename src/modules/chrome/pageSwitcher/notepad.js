@@ -15,7 +15,7 @@ import recipeMgr from './loader/recipeMgr';
 import reliclist from './loader/reliclist';
 
 const blank = () => {
-  if (defineUserIsDev) runDefault(import('../../notepad/blank'));
+  if (defineUserIsDev) void runDefault(import('../../notepad/blank')); // skipcq: JS-0098
 };
 const inventory = () => {
   runDefault(import('../../notepad/inventory/inventory'));
