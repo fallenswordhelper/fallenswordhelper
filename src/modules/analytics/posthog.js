@@ -1,4 +1,4 @@
-import ph from 'posthog-js/dist/module.no-external';
+import ph from 'posthog-js/dist/module.slim.no-external';
 import playerName from '../common/playerName';
 import stdout from '../support/stdout';
 import devStdOut from '../support/devStdOut';
