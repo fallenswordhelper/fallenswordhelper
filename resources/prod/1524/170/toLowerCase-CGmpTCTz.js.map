@@ -1,0 +1,1 @@
+{"version":3,"file":"toLowerCase-CGmpTCTz.js","names":["toLowerCase","str"],"sources":["../../../../../src/modules/common/toLowerCase.js"],"sourcesContent":["export default function toLowerCase(str) {\n  return str?.toLowerCase?.();\n}\n"],"mappings":";AAAA,SAAwBA,EAAYC,GAAK;CACvC,OAAOA,GAAK,cAAc;AAC5B"}

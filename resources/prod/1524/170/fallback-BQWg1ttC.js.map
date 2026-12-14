@@ -1,0 +1,1 @@
+{"version":3,"file":"fallback-BQWg1ttC.js","names":["fallback","a","b"],"sources":["../../../../../src/modules/system/fallback.js"],"sourcesContent":["export default function fallback(a, b) {\n  return a || b;\n}\n"],"mappings":";AAAA,SAAwBA,EAASC,GAAGC,GAAG;CACrC,OAAOD,KAAKC;AACd"}

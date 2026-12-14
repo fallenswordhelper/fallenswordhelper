@@ -1,0 +1,1 @@
+{"version":3,"file":"hideElement-Bfb_GUq8.js","names":["hideElement","el"],"sources":["../../../../../src/modules/common/hideElement.js"],"sourcesContent":["export default function hideElement(el) {\n  if (el?.classList) {\n    el.classList.add('fshHide');\n  }\n}\n"],"mappings":";AAAA,SAAwBA,EAAYC,GAAI;CAClCA,GAAI,aACNA,EAAG,UAAU,IAAI,SAAS;AAE9B"}

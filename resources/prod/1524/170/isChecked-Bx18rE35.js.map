@@ -1,0 +1,1 @@
+{"version":3,"file":"isChecked-Bx18rE35.js","names":["isChecked","pref"],"sources":["../../../../../src/modules/system/isChecked.js"],"sourcesContent":["export default function isChecked(pref) {\n  if (pref) {\n    return ' checked';\n  }\n  return '';\n}\n"],"mappings":";AAAA,SAAwBA,EAAUC,GAAM;CAItC,OAHIA,IACK,aAEF;AACT"}

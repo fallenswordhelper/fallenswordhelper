@@ -1,0 +1,1 @@
+{"version":3,"file":"arrayFrom-BvkfFEPq.js","names":["arrayFrom","mapFn"],"sources":["../../../../../src/modules/common/arrayFrom.js"],"sourcesContent":["export default function arrayFrom(e, mapFn) {\n  return Array.from(e, mapFn);\n}\n"],"mappings":";AAAA,SAAwBA,EAAU,GAAGC,GAAO;CAC1C,OAAO,MAAM,KAAK,GAAGA,CAAK;AAC5B"}
