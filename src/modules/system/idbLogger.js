@@ -45,15 +45,18 @@ async function getDb() {
 
 export async function combatLogAdd(value) {
   try {
-    return (await getDb()).add('combat-log', value);
+    return await (await getDb()).add('combat-log', value);
   } catch (e) {
     devStdOut(e);
   }
 }
 
+// Our own transaction, for the same reason as get() in idb.js
 export async function combatLogGetAll() {
   try {
-    return (await getDb()).getAllFromIndex('combat-log', 'time');
+    const tx = (await getDb()).transaction('combat-log');
+    const [log] = await Promise.all([tx.store.index('time').getAll(), tx.done]);
+    return log;
   } catch (e) {
     devStdOut(e);
   }
@@ -61,7 +64,7 @@ export async function combatLogGetAll() {
 
 export async function combatLogClear() {
   try {
-    return (await getDb()).clear('combat-log');
+    return await (await getDb()).clear('combat-log');
   } catch (e) {
     devStdOut(e);
   }

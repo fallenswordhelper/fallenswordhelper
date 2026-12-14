@@ -16,9 +16,14 @@ function getDb() {
   return dbPrm;
 }
 
+// Our own transaction, not db.get: when a read fails, the transaction aborts
+// and idb's tx.done rejects. db.get never awaits tx.done, so that rejection
+// would go unhandled.
 export async function get(key) {
   try {
-    return (await getDb()).get('keyval', key);
+    const tx = (await getDb()).transaction('keyval');
+    const [val] = await Promise.all([tx.store.get(key), tx.done]);
+    return val;
   } catch (e) {
     devStdOut(e);
   }
@@ -26,7 +31,7 @@ export async function get(key) {
 
 export async function set(key, val) {
   try {
-    return (await getDb()).put('keyval', val, key);
+    return await (await getDb()).put('keyval', val, key);
   } catch (e) {
     devStdOut(e);
   }
@@ -34,7 +39,7 @@ export async function set(key, val) {
 
 export async function del(key) {
   try {
-    return (await getDb()).delete('keyval', key);
+    return await (await getDb()).delete('keyval', key);
   } catch (e) {
     devStdOut(e);
   }

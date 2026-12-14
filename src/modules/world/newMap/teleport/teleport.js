@@ -8,5 +8,5 @@ function startApp(target, props) {
 
 export default function teleport() {
   const tpButton = querySelector('.actionListHeaderButton.teleport');
-  startApp(tpButton, { tpButton });
+  if (tpButton) startApp(tpButton, { tpButton });
 }
