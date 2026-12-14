@@ -105,6 +105,11 @@ async function runCore(cssPrm) {
 }
 
 const envTests = [
+  // Another copy of FSH has already run on this page: loadCss adds the link
+  () => querySelector('link[href*="fallenswordhelper"]'),
+  // Logged out: the game shows its sign-up page but keeps the URL, so FSH
+  // would run the URL's page module against the wrong page
+  () => querySelector('#outer-signup'),
   () => !RegExp.escape,
   () => !navigator.cookieEnabled,
   () => window !== window.parent,

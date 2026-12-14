@@ -9,8 +9,6 @@ import setInnerHtml from '../dom/setInnerHtml';
 import { pcc } from '../support/layout';
 import setLastScav from './setLastScav';
 
-/* global sendRequest:true */
-
 let fshSummary = 0;
 
 function getSummary() {
@@ -85,10 +83,11 @@ function interceptSendRequest(oldSendRequest) {
   };
 }
 
+// Through window: some scavenging pages don't define sendRequest, and
+// reading an undeclared global throws
 export default function lookForSendRequest() {
-  if (!sendRequest) return;
-  const oldSendRequest = sendRequest;
+  const oldSendRequest = window.sendRequest;
   if (isFunction(oldSendRequest)) {
-    sendRequest = interceptSendRequest(oldSendRequest);
+    window.sendRequest = interceptSendRequest(oldSendRequest);
   }
 }

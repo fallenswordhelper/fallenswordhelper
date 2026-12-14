@@ -102,6 +102,15 @@ export default defineConfig(({ command, mode }) => {
         output: {
           chunkFileNames: `${calfVer}/[name]-[hash].js`,
           assetFileNames: 'calfSystem.min[extname]',
+          // exceptions.js relies on Honeybadger having its own chunk name
+          codeSplitting: {
+            groups: [
+              {
+                name: 'honeybadger',
+                test: /node_modules[\\/]@honeybadger-io[\\/]/,
+              },
+            ],
+          },
         },
       },
     },

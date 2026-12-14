@@ -3,6 +3,7 @@ import sendEvent from '../../analytics/sendEvent';
 import arrayFrom from '../../common/arrayFrom';
 import createAnchor from '../../common/cElement/createAnchor';
 import createTFoot from '../../common/cElement/createTFoot';
+import currentGuildId from '../../common/currentGuildId';
 import getElementsByClassName from '../../common/getElementsByClassName';
 import getElementsByTagName from '../../common/getElementsByTagName';
 import getText from '../../common/getText';
@@ -86,7 +87,7 @@ async function switcher(list) {
 }
 
 export default async function guildAdvisor() {
-  if (jQueryNotPresent()) {
+  if (jQueryNotPresent() || !currentGuildId()) {
     return;
   }
   const list = getElementsByTagName('table', pcc())[1];
