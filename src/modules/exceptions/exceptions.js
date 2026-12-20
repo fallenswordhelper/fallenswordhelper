@@ -16,6 +16,7 @@ const substrings = [
   'play method is not allowed',
   'provider is disconnected from all chains',
   'UnhandledPromiseRejectionWarning: 404',
+  'UnhandledPromiseRejectionWarning: Unspecified reason',
   "(reading '$$')",
 ];
 
