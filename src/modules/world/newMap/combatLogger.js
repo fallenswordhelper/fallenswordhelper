@@ -3,12 +3,16 @@ import { defPvE } from '../../support/constants';
 import getValue from '../../system/getValue';
 import { combatLogAdd } from '../../system/idbLogger';
 
+// The server leaves out player fields that haven't changed, buffs included,
+// so fall back to the game's store, which still holds the current list.
+const currentBuffs = (data) => data.player?.buffs ?? GameData.player().buffs;
+
 function processCombatResponse(data) {
   combatLogAdd({
     combat: data.response.data,
     player: {
       buffs: fromEntries(
-        data.player.buffs
+        currentBuffs(data)
           // only need to keep CA and Doubler 54 = ca, 26 = doubler
           .filter(({ id }) => [26, 54].includes(id))
           .map(({ id, level }) => [id, level]),
