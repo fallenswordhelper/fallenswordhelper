@@ -1,4 +1,5 @@
 import './templeAlert.css';
+import './genericNotification.css';
 import daTemplePray from '../../_dataAccess/daTemplePray';
 import daTempleView from '../../_dataAccess/daTempleView';
 import sendEvent from '../../analytics/sendEvent';

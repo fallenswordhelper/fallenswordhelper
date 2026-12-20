@@ -1,0 +1,7 @@
+/* FSH appends its notifications to the end of #notifications. The game's
+   full-width items (such as the Special Event banner) take a whole grid row,
+   so anything after one starts a new row below it. Move them after the icons.
+   Classic list mode is display: block, where order has no effect. */
+#notifications > .notification-w {
+  order: 1;
+}

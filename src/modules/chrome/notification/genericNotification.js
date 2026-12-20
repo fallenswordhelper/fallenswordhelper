@@ -1,3 +1,4 @@
+import './genericNotification.css';
 import sendEvent from '../../analytics/sendEvent';
 import createAnchor from '../../common/cElement/createAnchor';
 import createLi from '../../common/cElement/createLi';
