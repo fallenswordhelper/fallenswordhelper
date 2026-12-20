@@ -36,6 +36,18 @@ async function doJoinAll() {
   return resultText(openGroups.length);
 }
 
+// In grid mode the game's MutationObserver copies the new text into data-tipped
+// and destroys the link's qTip. It only builds another on mouseenter, so send
+// one while the pointer is still there to show the new text straight away.
+async function showText(text, content) {
+  setText(text, content);
+  await Promise.resolve(); // let the game's observer run first
+  const link = content.closest('a');
+  if (link?.matches(':hover')) {
+    link.dispatchEvent(new MouseEvent('mouseover', { bubbles: true }));
+  }
+}
+
 const isPlainClick = (e) =>
   e.button === 0 && !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey;
 
@@ -50,7 +62,8 @@ async function handleClick(e) {
   const icon = querySelector('.notification-icon', notification);
   icon?.classList.add('fshSpinner');
   try {
-    setText(await doJoinAll(), content);
+    await showText('Joining groups...', content);
+    await showText(await doJoinAll(), content);
   } finally {
     icon?.classList.remove('fshSpinner');
     joining = false;
