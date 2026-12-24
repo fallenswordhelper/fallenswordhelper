@@ -7,7 +7,7 @@ import prefCheckbox from '../../settings/prefCheckbox';
 const pref = 'disableDestroyPrompts';
 
 const destroyPrompts = [
-  /^Are you absolutely sure you wish to destroy the selected items\?$/,
+  /^Destroy \d+ items?\? This cannot be undone\./,
   /^Are you sure you want to destroy (this item|all items of this type)\?$/,
 ];
 
