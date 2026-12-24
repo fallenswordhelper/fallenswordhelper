@@ -1,0 +1,30 @@
+import { craftHash } from '../inventory/assets';
+import normalise from './normalise';
+
+const sources = ['worn', 'backpack', 'store', 'member'];
+
+const craftIndex = ({ craft }) => craftHash[craft]?.index ?? 0;
+
+// Easiest to get first, then best quality
+const byBest = (a, b) =>
+  sources.indexOf(a.source) - sources.indexOf(b.source) ||
+  b.forge - a.forge ||
+  craftIndex(b) - craftIndex(a) ||
+  b.durability - a.durability;
+
+export default function findItems(names, items) {
+  const keyed = items.map((item) => [normalise(item.item_name), item]);
+  const matching = (test) =>
+    keyed
+      .filter(([key]) => test(key))
+      .map(([, item]) => item)
+      .sort(byBest);
+
+  return names.map((name) => {
+    const wanted = normalise(name);
+    const exact = matching((key) => key === wanted);
+    if (exact.length) return { copies: exact, name };
+    const copies = matching((key) => key.includes(wanted));
+    return { copies, name, partial: copies.length > 0 };
+  });
+}
