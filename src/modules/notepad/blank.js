@@ -12,7 +12,6 @@ import mountGuildLog from './guildLog/mountGuildLog.svelte';
 import mountMolds from './molds/mountMolds.svelte';
 import mountPotReport from './potReport/mountPotReport.svelte';
 import mountQuickExtract from './quickExtract/mountQuickExtract.svelte';
-import mountSetFinder from './setFinder/mountSetFinder.svelte';
 import mountSuperElite from './superelite/mountSuperElite.svelte';
 import seInterval from './superelite/seInterval';
 import mountWhosGotWhat from './whosGotWhat/mountWhosGotWhat.svelte';
@@ -62,7 +61,6 @@ export default function blank() {
   addBtn('Pot Report', mountPotReport);
   addBtn('Quick Extract', mountQuickExtract);
   addBtn('SE Tracker', mountSuperElite);
-  addBtn('Set Finder', mountSetFinder);
   addBtn('WhosGotWhat', mountWhosGotWhat);
   nextSELogRefresh();
 }

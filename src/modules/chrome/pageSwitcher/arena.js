@@ -2,6 +2,9 @@ import runDefault from '../../common/runDefault';
 
 const injectArena = () => {
   runDefault(import('../../arena/arena'));
+  if (defineUserIsDev) {
+    void runDefault(import('../../notepad/setFinder/setFinderButton')); // skipcq: JS-0098
+  }
 };
 const arenaDoJoin = () => {
   runDefault(import('../../arena/arenaDoJoin'));
