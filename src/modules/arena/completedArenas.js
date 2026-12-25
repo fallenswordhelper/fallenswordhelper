@@ -4,6 +4,7 @@ import cElement from '../common/cElement/cElement';
 import createDiv from '../common/cElement/createDiv';
 import createInput from '../common/cElement/createInput';
 import getText from '../common/getText';
+import interceptSubmit from '../common/interceptSubmit';
 import querySelector from '../common/querySelector';
 import { pcc } from '../support/layout';
 
@@ -36,6 +37,13 @@ function createSpinner() {
 
 const spinner = createSpinner();
 
+// So that Back from a tournament returns to the same page of the list
+function updateUrl() {
+  const url = new URL(location.href);
+  url.searchParams.set('page', pageId);
+  history.replaceState(history.state, '', url);
+}
+
 async function gotoPage(page) {
   if (page === pageId) {
     return;
@@ -50,7 +58,10 @@ async function gotoPage(page) {
     page: pageId,
   });
   getTarget(doc).replaceWith(inputTr);
-  querySelector('#pCC').replaceWith(querySelector('#pCC', doc));
+  const newPcc = querySelector('#pCC', doc);
+  querySelector('#pCC').replaceWith(newPcc);
+  interceptSubmit(newPcc);
+  updateUrl();
   spinner.style.display = 'none';
 }
 
@@ -102,4 +113,6 @@ export default function completedArenas() {
 
   const td = querySelector('#pCC #page').closest('td');
   td.insertBefore(spinner, td.firstChild);
+
+  interceptSubmit();
 }
