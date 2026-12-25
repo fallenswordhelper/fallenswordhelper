@@ -5,11 +5,15 @@ const sources = ['worn', 'backpack', 'store', 'member'];
 
 const craftIndex = ({ craft }) => craftHash[craft]?.index ?? 0;
 
+const wornByMember = ({ equipped, source }) =>
+  Number(source === 'member' && Boolean(equipped));
+
 // Best quality first, then easiest to get
 const byBest = (a, b) =>
   b.forge - a.forge ||
   craftIndex(b) - craftIndex(a) ||
   sources.indexOf(a.source) - sources.indexOf(b.source) ||
+  wornByMember(a) - wornByMember(b) ||
   b.durability - a.durability;
 
 export default function findItems(names, items) {

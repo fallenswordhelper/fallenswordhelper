@@ -91,6 +91,7 @@
             <th>Type</th>
             <th>Level</th>
             <th>Where</th>
+            <th>Idle</th>
             <th>Craft</th>
             <th>Forge</th>
             <th>Dur</th>
@@ -101,7 +102,7 @@
           <tbody>
             {#if !copies.length || partial}
               <tr>
-                <td class="note" colspan="8">
+                <td class="note" colspan="9">
                   {name}:
                   {partial ? 'no exact match, similar names' : 'not found'}
                 </td>
@@ -120,6 +121,7 @@
                 <td>{itemType[item.type]}</td>
                 <td>{item.stats?.min_level}</td>
                 <td>{item.where}</td>
+                <td class="idle">{item.idle}</td>
                 <td>{craftHash[item.craft]?.abbr}</td>
                 <td>{item.forge}</td>
                 <td>{durability(item)}</td>
@@ -145,7 +147,7 @@
             {/each}
             {#if copies.length > maxCopies && !expanded[name]}
               <tr>
-                <td colspan="8">
+                <td colspan="9">
                   <LinkBtn onclick={() => showAll(name)}>
                     {copies.length - maxCopies} more
                   </LinkBtn>
@@ -195,6 +197,9 @@
   }
   .note {
     font-style: italic;
+  }
+  .idle {
+    white-space: nowrap;
   }
   .actions {
     position: relative;
