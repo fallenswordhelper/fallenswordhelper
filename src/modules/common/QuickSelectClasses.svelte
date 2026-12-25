@@ -19,6 +19,7 @@
     dispatchPerf,
     dispatchSelect,
     dispatchToggle,
+    wantsEpic = false,
     wantsTagged = 0,
   } = $props();
 
@@ -44,6 +45,7 @@
     [(selectId) => selectId === -1, () => true],
     [(selectId) => selectId === -2, (_selectId, [, itm]) => itm.type === 12],
     [(selectId) => selectId === -3, (_selectId, [, itm]) => itm.guild_tag >= 0],
+    [(selectId) => selectId === -4, (_selectId, [, itm]) => itm?.rarity === 6],
     [
       (selectId) => selectId === -99,
       (_selectId, [, itm]) => itm?.craft === 'Perfect',
@@ -133,6 +135,11 @@
     </div>
     <div>
       <LinkBtn --button-color="blue" onclick={doPerf}>Perfect</LinkBtn>
+      {#if wantsEpic}
+        <LinkBtn --button-color="blue" onclick={() => doSelect('-4')}>
+          Epic
+        </LinkBtn>
+      {/if}
     </div>
   {:else}
     <p style="color: red">Server Error</p>
