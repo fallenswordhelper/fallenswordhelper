@@ -1,6 +1,5 @@
 import sendEvent from '../../analytics/sendEvent';
 import createButton from '../../common/cElement/createButton';
-import insertElement from '../../common/insertElement';
 import onclick from '../../common/onclick';
 import querySelector from '../../common/querySelector';
 import mountSetFinder from './mountSetFinder.svelte';
@@ -16,9 +15,9 @@ export default function setFinderButton() {
   if (!btnRow) return;
   const btn = createButton({
     className: 'custombutton',
+    style: { fontFamily: 'inherit', fontSize: 'inherit' },
     textContent: 'Set Finder',
   });
-  btnRow.append(' ');
-  insertElement(btnRow, btn);
+  btnRow.append(' ', btn);
   onclick(btn, open);
 }

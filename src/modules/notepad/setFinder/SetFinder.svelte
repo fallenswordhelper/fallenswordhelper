@@ -172,6 +172,10 @@
     margin: 4px 0;
     width: 100%;
   }
+  button {
+    font-family: inherit;
+    font-size: inherit;
+  }
   table {
     border-collapse: collapse;
     width: 100%;
