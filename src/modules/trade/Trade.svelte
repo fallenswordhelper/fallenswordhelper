@@ -4,13 +4,15 @@
   import getElementById from '../common/getElementById';
   import QuickSelectClasses from '../common/QuickSelectClasses.svelte';
 
+  const isSendItems = Boolean(getElementById('send-items')); // not Secure Trade
+
   function sendBtn() {
     sendEvent('Trade', 'doSend');
     clickThis(getElementById('send-items'));
   }
 </script>
 
-{#if getElementById('send-items')}
+{#if isSendItems}
   <div>
     <button class="custombutton" onclick={sendBtn} type="button">Send</button>
   </div>
@@ -20,6 +22,7 @@
   dispatchPerf={() => sendEvent('Trade', 'doPerf')}
   dispatchSelect={(itemId) => sendEvent('Trade', 'doSelect', itemId)}
   dispatchToggle={() => sendEvent('Trade', 'toggleSelectST')}
+  wantsEpic={isSendItems}
   wantsTagged="1"
 />
 
