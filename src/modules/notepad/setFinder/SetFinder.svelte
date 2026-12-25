@@ -64,7 +64,9 @@
 </script>
 
 <div class="container">
-  <label for="fshSetFinder">Paste item names, one per line:</label>
+  <label for="fshSetFinder">
+    Paste item names, separated by commas or one per line:
+  </label>
   <textarea id="fshSetFinder" bind:value={text} rows="9"></textarea>
   <div class="bar">
     <button
