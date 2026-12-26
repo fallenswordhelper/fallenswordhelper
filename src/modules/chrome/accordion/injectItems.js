@@ -123,7 +123,7 @@ const buttons = [
   ],
 ];
 
-function extraButtons(linkConfig) {
+export function injectItems(linkConfig) {
   buttons.forEach(([test, navLvl, text, fn, target]) => {
     if (test(linkConfig)) anchorButton(navLvl, text, fn, target);
   });
@@ -132,7 +132,7 @@ function extraButtons(linkConfig) {
 // zero maps to null
 const subItems = (li) => querySelectorArray('li', li).length * 22 || null; // skipcq: JS-W1043
 
-function adjustHeight(theNav, myNav) {
+export function adjustHeight(theNav, myNav) {
   // first the closed saved variables
   myNav.heights = querySelectorArray('#nav > li').map(subItems); // skipcq: JS-0083
   const index = Number(myNav.state);
@@ -141,9 +141,4 @@ function adjustHeight(theNav, myNav) {
     // and now the open one
     listStyle.height = `${myNav.heights[index]}px`; // skipcq: JS-0083
   }
-}
-
-export default function injectItems(theNav, myNav, linkConfig) {
-  extraButtons(linkConfig);
-  adjustHeight(theNav, myNav);
 }
