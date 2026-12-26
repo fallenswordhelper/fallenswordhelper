@@ -1,8 +1,9 @@
 import runDefault from '../../common/runDefault';
+import getValue from '../../system/getValue';
 
 const injectArena = () => {
   runDefault(import('../../arena/arena'));
-  if (defineUserIsDev) {
+  if (getValue('betaOptIn')) {
     void runDefault(import('../../notepad/setFinder/setFinderButton')); // skipcq: JS-0098
   }
 };
