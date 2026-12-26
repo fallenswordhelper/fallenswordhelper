@@ -1,100 +1,56 @@
 import getMembrList from '../../ajax/getMembrList';
 import sendEvent from '../../analytics/sendEvent';
-import arrayFrom from '../../common/arrayFrom';
 import createAnchor from '../../common/cElement/createAnchor';
-import createTFoot from '../../common/cElement/createTFoot';
+import createSpan from '../../common/cElement/createSpan';
 import currentGuildId from '../../common/currentGuildId';
-import getElementsByClassName from '../../common/getElementsByClassName';
 import getElementsByTagName from '../../common/getElementsByTagName';
-import getText from '../../common/getText';
-import getTextTrim from '../../common/getTextTrim';
-import insertElement from '../../common/insertElement';
 import interceptSubmit from '../../common/interceptSubmit';
 import jQueryNotPresent from '../../common/jQueryNotPresent';
-import loadDataTables from '../../common/loadDataTables';
 import onclick from '../../common/onclick';
-import partial from '../../common/partial';
-import playerLinkFromMembrList from '../../common/playerLinkFromMembrList';
+import querySelector from '../../common/querySelector';
 import calf from '../../support/calf';
 import { cmdUrl } from '../../support/constants';
 import { pcc } from '../../support/layout';
-import { injectTable, playerLevel, playerRank } from './helpers';
-import injectAdvisorWeekly from './injectAdvisorWeekly';
+import addMembers from './addMembers';
+import { advisorTable } from './advisorTable';
+import lastEightDays from './lastEightDays';
 
-function getTfoot(list) {
-  const totalRow = list.rows[list.rows.length - 1];
-  const totalClone = totalRow.cloneNode(true);
-  const tfoot = createTFoot();
-  insertElement(tfoot, totalClone);
-  const totalCell = totalClone.cells[0];
-  totalCell.className = 'fshRight';
-  totalCell.setAttribute('colspan', '3');
-  return tfoot;
+function besideUpdate(el) {
+  const wrapper = createSpan({ className: 'fshAdvNote' });
+  wrapper.append(el);
+  querySelector('.custombutton', pcc())?.after(wrapper);
 }
 
-function cellText(cell, i) {
-  if (i === 0) {
-    return getTextTrim(cell);
-  }
-  return getText(cell);
-}
-
-function bodyText(membrList, row) {
-  const foo = arrayFrom(row.cells, cellText);
-  foo.splice(
-    0,
-    1,
-    playerLinkFromMembrList(membrList, foo[0]),
-    playerLevel(foo[0], membrList),
-    playerRank(foo[0], membrList),
-  );
-  return foo;
-}
-
-function getData(list, membrList) {
-  return arrayFrom(list.rows).slice(1, -1).map(partial(bodyText, membrList));
-}
-
-function summaryLink() {
-  const updateInput = getElementsByClassName('custombutton', pcc());
-  if (!updateInput.length) return;
-  const td = updateInput[0].parentNode;
-  td.classList.add('fshRelative');
+function lastEightDaysLink() {
   const anchor = createAnchor({
-    className: 'summary-link',
     href: `${cmdUrl}guild&subcmd=advisor&subcmd2=weekly`,
-    textContent: '7-Day Summary',
+    textContent: 'Last 8 Days',
   });
   onclick(anchor, () => sendEvent('advisor', 'summary'));
-  insertElement(td, anchor);
+  besideUpdate(anchor);
 }
 
-function injectAdvisorDaily(list, membrList) {
-  const data = getData(list, membrList);
-  const tfoot = getTfoot(list);
-  injectTable(list, tfoot, data);
-  summaryLink();
+function showLastEightDays(list) {
+  const note = createSpan({ className: 'fshBold' });
+  besideUpdate(note);
+  return lastEightDays(list, note);
 }
 
-async function switcher(list) {
-  if (calf.subcmd2 === 'weekly') {
-    injectAdvisorWeekly(list);
-  } else {
-    const membrList = await getMembrList(false);
-    if (!membrList) return;
-    injectAdvisorDaily(list, membrList);
-  }
+async function showMembers(list) {
+  const membrList = await getMembrList(false);
+  if (membrList) addMembers(list, membrList);
 }
 
 export default async function guildAdvisor() {
-  if (jQueryNotPresent() || !currentGuildId()) {
-    return;
-  }
+  if (jQueryNotPresent() || !currentGuildId()) return;
   const list = getElementsByTagName('table', pcc())[1];
-  if (!list) {
-    return;
-  }
+  if (!list) return;
   interceptSubmit();
-  await loadDataTables();
-  switcher(list);
+  const isWeekly = calf.subcmd2 === 'weekly';
+  if (!isWeekly) lastEightDaysLink();
+  const redraw = await advisorTable(list);
+  await Promise.all([
+    showMembers(list).then(redraw),
+    isWeekly && showLastEightDays(list).then(redraw),
+  ]);
 }

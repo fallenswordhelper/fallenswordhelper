@@ -274,11 +274,6 @@
 .fshFlex {
   display: flex;
 }
-.fshAdvRank {
-  width: 62px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
 .fshBreakAll {
   word-break: break-all;
 }

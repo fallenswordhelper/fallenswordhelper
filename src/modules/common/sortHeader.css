@@ -1,0 +1,29 @@
+.fshSortHead td:has(a, button) {
+  cursor: pointer;
+}
+.fshSortHead a,
+.fshSortHead button {
+  position: relative;
+}
+.fshSortHead button {
+  background: none;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  padding: 0;
+  text-decoration: underline;
+}
+.fshSortAsc :is(a, button)::after,
+.fshSortDesc :is(a, button)::after {
+  font-size: 8px;
+  left: 100%;
+  position: absolute;
+  top: 2px;
+}
+.fshSortAsc :is(a, button)::after {
+  content: '\25B2';
+}
+.fshSortDesc :is(a, button)::after {
+  content: '\25BC';
+}
