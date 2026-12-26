@@ -4,7 +4,8 @@
   import Modal from './Modal.svelte';
   import ModalCloseButton from './ModalCloseButton.svelte';
 
-  let { children, close, title, visible = true } = $props();
+  // gameStyle uses the classes of the game's own dialogs, which are dark
+  let { children, close, gameStyle = false, title, visible = true } = $props();
 
   let modal = $state();
   let header = $state();
@@ -14,12 +15,28 @@
   });
 </script>
 
-<Modal bind:modal {close} {visible}>
-  <div class="modal-title" bind:this={header}>
-    {@render title?.()}
-    <ModalCloseButton {close} />
-  </div>
-  <div class="modal-content">
+<Modal bind:modal {close} {gameStyle} {visible}>
+  {#if gameStyle}
+    <div class="game-title ui-dialog-titlebar" bind:this={header}>
+      <span class="ui-dialog-title">{@render title?.()}</span>
+      <button
+        class="ui-dialog-titlebar-close"
+        aria-label="Close"
+        onclick={close}
+        type="button"
+      ></button>
+    </div>
+  {:else}
+    <div class="modal-title" bind:this={header}>
+      {@render title?.()}
+      <ModalCloseButton {close} />
+    </div>
+  {/if}
+  <div
+    class="modal-content"
+    class:game-content={gameStyle}
+    class:ui-dialog-content={gameStyle}
+  >
     {@render children?.()}
   </div>
 </Modal>
@@ -45,5 +62,15 @@
     max-height: calc(100vh - 6.3em);
     overflow: auto;
     scrollbar-gutter: stable;
+  }
+  .game-title {
+    cursor: move;
+  }
+  .game-title button {
+    cursor: pointer;
+  }
+  .modal-content.game-content {
+    max-height: calc(100vh - 9em);
+    scrollbar-gutter: auto;
   }
 </style>

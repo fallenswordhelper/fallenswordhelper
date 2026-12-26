@@ -14,7 +14,7 @@ import guildLog from '../pageSwitcher/loader/guildLog';
 import injectAuctionSearch from '../pageSwitcher/loader/injectAuctionSearch';
 import injectFindBuffs from '../pageSwitcher/loader/injectFindBuffs';
 import injectFindOther from '../pageSwitcher/loader/injectFindOther';
-import injectOnlinePlayers from '../pageSwitcher/loader/injectOnlinePlayers';
+import onlinePlayers from '../pageSwitcher/loader/onlinePlayers';
 import quickLinksManager from '../pageSwitcher/loader/quickLinksManager';
 import recipeMgr from '../pageSwitcher/loader/recipeMgr';
 import anchorButton from './anchorButton';
@@ -80,7 +80,7 @@ const buttons = [
     (linkConfig) => linkConfig.onlinePlayersLink,
     '2',
     'Online Players',
-    injectOnlinePlayers,
+    onlinePlayers,
     'nav-actions-interaction-findplayer',
   ],
   [

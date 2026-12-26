@@ -11,8 +11,8 @@ import guildTracker from '../pageSwitcher/loader/guildTracker';
 import injectAuctionSearch from '../pageSwitcher/loader/injectAuctionSearch';
 import injectFindBuffs from '../pageSwitcher/loader/injectFindBuffs';
 import injectFindOther from '../pageSwitcher/loader/injectFindOther';
-import injectOnlinePlayers from '../pageSwitcher/loader/injectOnlinePlayers';
 import mercs from '../pageSwitcher/loader/mercs';
+import onlinePlayers from '../pageSwitcher/loader/onlinePlayers';
 import potReport from '../pageSwitcher/loader/potReport';
 import questbook from '../pageSwitcher/loader/questbook';
 import quickExtract from '../pageSwitcher/loader/quickExtract';
@@ -73,7 +73,7 @@ export default [
       },
       {
         label: 'Online Players',
-        fn: convertToModal(injectOnlinePlayers),
+        fn: onlinePlayers,
       },
       {
         label: 'AH Quick Search',

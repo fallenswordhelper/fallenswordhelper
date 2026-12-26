@@ -16,6 +16,7 @@ const modals = [
   'Quick Links',
   'Recipe Manager',
   'New Guild Log',
+  'Online Players',
 ];
 
 function openDialog(text, fn) {
