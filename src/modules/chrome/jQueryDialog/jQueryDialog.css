@@ -3,3 +3,32 @@
   font-size: 13px;
   max-width: 600px;
 }
+
+/* The game's dialogs are dark, but these are also shown on its light pages */
+.fs-dialog .fshHeader,
+.fs-dialog .fshOr {
+  background-color: rgba(205, 158, 75, 0.16);
+  color: #e9c277;
+}
+.fs-dialog :is(.findLabel, .leftLabel, .disclaim, .resAct, .resLbl),
+.fs-dialog .HelperTextLink,
+.fs-dialog .fshResult :is(.fshBlue, .fshGrey) {
+  color: #e9c277;
+}
+.fs-dialog :is(.fshFind, .fshResult) .fshGreen {
+  color: #7ccf6b;
+}
+.fs-dialog .fshFind .fshBlue {
+  color: inherit;
+}
+.fs-dialog .fshResult .fshRed {
+  color: #ff8a7a;
+}
+.fs-dialog :is(.fshFind, .fshResult) {
+  width: 100%;
+}
+
+/* Quick Wear has its own light background */
+.fs-dialog .fshTabSet a {
+  color: inherit;
+}

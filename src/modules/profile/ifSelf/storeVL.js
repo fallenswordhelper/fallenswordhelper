@@ -6,13 +6,14 @@ import {
   defStatLevel,
   defStatVl,
 } from '../../support/constants';
+import intValue from '../../system/intValue';
 import setValue from '../../system/setValue';
 
 const sameAsLevel = (virtualLevel) => asInt(defStatLevel) === virtualLevel;
 
 export default function storeVL() {
   // store the VL of the player
-  const virtualLevel = Number(getText(getElementById(defStatVl)));
+  const virtualLevel = intValue(getText(getElementById(defStatVl)));
   if (sameAsLevel(virtualLevel)) {
     setValue(defCharacterVirtualLevel, ''); // ?
   } else {

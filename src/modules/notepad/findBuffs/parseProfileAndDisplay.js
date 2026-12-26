@@ -52,7 +52,7 @@ function getInnerLevelValue(doc) {
 }
 
 function getInnerVirtualLevel(doc) {
-  return parseInt(getText(getElementById(defStatVl, doc)), 10);
+  return intValue(getText(getElementById(defStatVl, doc)));
 }
 
 function nameCell(doc, callback, lastActivity, bioCellHtml) {
@@ -135,7 +135,7 @@ function updateProcessed() {
   const processedBuffersCount = parseInt(getText(processedBuffers), 10);
   setInnerHtml(processedBuffersCount + 1, processedBuffers);
   if (potentialBuffers === processedBuffersCount + 1) {
-    updateProgress('Done.', 'blue');
+    updateProgress('Done.', 'fshBlue');
   }
 }
 
