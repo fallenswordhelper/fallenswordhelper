@@ -1,19 +1,19 @@
 import sendEvent from '../analytics/sendEvent';
 import view from '../app/arena/view';
 import all from '../common/all';
+import getElementById from '../common/getElementById';
 import interceptSubmit from '../common/interceptSubmit';
 import jQueryNotPresent from '../common/jQueryNotPresent';
-import loadDataTables from '../common/loadDataTables';
 import querySelectorArray from '../common/querySelectorArray';
 import { get } from '../system/idb';
 import arenaFull from './arenaFull';
-import { fshArenaKey, tableOpts } from './assets';
-import doLvlFilter from './doLvlFilter';
+import { fshArenaKey, tableSelector } from './assets';
 import filterHeader from './filterHeader';
+import filterRows from './filterRows';
 import orderData from './orderData';
 import participants from './participants';
-import redoSort from './redoSort';
-import { setOpts, storeOpts } from './setOpts';
+import { getOpts, setOpts, storeOpts } from './setOpts';
+import sortTables from './sortTables';
 
 function removeHiddenRows() {
   const hiddenRows = querySelectorArray(
@@ -22,46 +22,26 @@ function removeHiddenRows() {
   hiddenRows.forEach((n) => n.remove());
 }
 
-function redoHead(_i, e) {
-  // jQuery
-  const firstRow = $('tr', e).first();
-  $('a', firstRow).contents().unwrap();
-  $(e).prepend($('<thead/>').append(firstRow));
-}
-
-function prepareEnv() {
-  filterHeader();
-  storeOpts();
-  doLvlFilter();
-}
-
-function arenaDataTable(tabs, [arenaOpts, obj, json]) {
-  // jQuery
-  const theTables = $('table[width="635"]', tabs);
-  theTables.each(redoHead);
+function process([arenaOpts, obj, json]) {
+  removeHiddenRows();
+  const tables = querySelectorArray(tableSelector);
   setOpts(arenaOpts);
-  orderData(theTables);
+  orderData(tables);
   arenaFull(obj);
   participants(json);
-  prepareEnv();
-  theTables.DataTable(tableOpts);
-  redoSort(tabs);
+  filterHeader();
+  storeOpts();
+  sortTables(tables);
+  filterRows(getOpts());
 }
 
-function process(tabs, values) {
-  removeHiddenRows();
-  arenaDataTable(tabs, values);
-  interceptSubmit();
-}
-
-async function prepare(tabs) {
+async function prepare() {
   const values = await all([
     get(fshArenaKey),
     get('fsh_arenaFull'),
     view().catch(() => ({})),
-    loadDataTables(),
   ]);
-  process(tabs, values);
+  process(values);
 }
 
 export default function arena() {
@@ -69,9 +49,9 @@ export default function arena() {
   if (jQueryNotPresent()) {
     return;
   }
-  const tabs = $('#arenaTypeTabs');
-  if (tabs.length === 1) {
-    prepare(tabs);
+  if (getElementById('arenaTypeTabs')) {
+    interceptSubmit();
+    void prepare(); // skipcq: JS-0098
   } else {
     sendEvent('arena', 'Join error screen ?');
   }

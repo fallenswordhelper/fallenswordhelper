@@ -1,0 +1,35 @@
+.fshArenaTable {
+  width: 100%;
+}
+.fshArenaHead td {
+  background-color: #cd9e4b;
+}
+.fshArenaHead td:has(a, button) {
+  cursor: pointer;
+}
+.fshArenaHead a,
+.fshArenaHead button {
+  position: relative;
+}
+.fshArenaHead button {
+  background: none;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  padding: 0;
+  text-decoration: underline;
+}
+.fshSortAsc :is(a, button)::after,
+.fshSortDesc :is(a, button)::after {
+  font-size: 8px;
+  left: 100%;
+  position: absolute;
+  top: 2px;
+}
+.fshSortAsc :is(a, button)::after {
+  content: '\25B2';
+}
+.fshSortDesc :is(a, button)::after {
+  content: '\25BC';
+}

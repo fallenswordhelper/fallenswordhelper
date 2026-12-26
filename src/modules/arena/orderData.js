@@ -1,6 +1,7 @@
 import isObject from '../common/isObject';
 import regExpFirstCapture from '../common/regExpFirstCapture';
 import { defTable } from '../support/constants';
+import arenaRows from './arenaRows';
 import { moveRe } from './assets';
 import { getOldIds, getOpts } from './setOpts';
 
@@ -99,7 +100,6 @@ function prepareData(_i, e) {
   reward(theCells);
 }
 
-export default function orderData(theTables) {
-  const myRows = theTables.children('tbody').children('tr');
-  myRows.each(prepareData);
+export default function orderData(tables) {
+  $(tables.flatMap(arenaRows)).each(prepareData);
 }

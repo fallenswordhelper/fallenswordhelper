@@ -15,7 +15,6 @@ function hideMovesCheckbox(aTable) {
   if (getOpts()?.hideMoves != null) {
     // skipcq: JS-0050
     fshHideMoves.prop('checked', getOpts().hideMoves);
-    $('.moveMax').toggle(!getOpts().hideMoves);
   }
   fshHideMoves.on('click', hideMoves);
 }
@@ -35,7 +34,7 @@ function maxLvlValue(aTable) {
 }
 
 function eventHandlers(aTable) {
-  $('#fshMinLvl, #fshMaxLvl', aTable).on('keyup', changeLvls);
+  $('#fshMinLvl, #fshMaxLvl', aTable).on('input', changeLvls);
   $('#fshReset', aTable).on('click', resetLvls);
 }
 
