@@ -3,6 +3,7 @@ import changeMinMax from '../common/changeMinMax';
 import defaults from '../support/dataObj.json';
 import { set } from '../system/idb';
 import { fshArenaKey } from './assets';
+import filterRows from './filterRows';
 
 let opts = 0;
 let oldIds = 0;
@@ -22,7 +23,13 @@ function newOpts(newMin, newMax) {
 }
 
 function redrawTable() {
-  $('#arenaTypeTabs table[width="635"]').DataTable().draw();
+  filterRows(opts);
+}
+
+export function saveFilters(filters) {
+  opts = { ...opts, ...filters };
+  storeOpts();
+  redrawTable();
 }
 
 export function changeLvls() {
@@ -46,7 +53,7 @@ export function hideMoves(evt) {
   opts = opts || {};
   opts.hideMoves = evt.target.checked;
   storeOpts();
-  $('.moveMax').toggle(!evt.target.checked);
+  redrawTable();
 }
 
 export function setOpts(arena) {

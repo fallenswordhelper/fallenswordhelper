@@ -1,13 +1,7 @@
 import defaults from '../support/dataObj.json';
 import { arenaFilter } from './assets';
+import flagFilters from './flagFilters';
 import { changeLvls, getOpts, hideMoves, resetLvls } from './setOpts';
-
-function makeTheRow() {
-  const theRow = $('#pCC > table > tbody > tr:nth-child(4)');
-  theRow.clone().insertBefore(theRow).find('td').attr('height', '2');
-  theRow.clone().insertAfter(theRow).find('td').attr('height', '1');
-  return theRow;
-}
 
 function hideMovesCheckbox(aTable) {
   // jQuery
@@ -15,7 +9,6 @@ function hideMovesCheckbox(aTable) {
   if (getOpts()?.hideMoves != null) {
     // skipcq: JS-0050
     fshHideMoves.prop('checked', getOpts().hideMoves);
-    $('.moveMax').toggle(!getOpts().hideMoves);
   }
   fshHideMoves.on('click', hideMoves);
 }
@@ -35,17 +28,19 @@ function maxLvlValue(aTable) {
 }
 
 function eventHandlers(aTable) {
-  $('#fshMinLvl, #fshMaxLvl', aTable).on('keyup', changeLvls);
+  $('#fshMinLvl, #fshMaxLvl', aTable).on('input', changeLvls);
   $('#fshReset', aTable).on('click', resetLvls);
 }
 
 export default function filterHeader() {
   // jQuery
-  const theRow = makeTheRow();
+  // A 20px gap above the tabs. The filters fit it, so the page doesn't move
+  const theRow = $('#pCC > table > tbody > tr:nth-child(4)');
   const aTable = $(arenaFilter);
   hideMovesCheckbox(aTable);
   minLvlValue(aTable);
   maxLvlValue(aTable);
   eventHandlers(aTable);
+  flagFilters($('#fshFlagFilters', aTable)[0], $('#fshReset', aTable)[0]);
   $('td', theRow).append(aTable);
 }
