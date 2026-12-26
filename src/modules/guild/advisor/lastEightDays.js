@@ -24,7 +24,7 @@ const inTableOrder = (stats) => [
   stats[5],
 ];
 
-async function getDays(progress) {
+function getDays(progress) {
   let done = 0;
   progress(done);
   return all(
@@ -73,7 +73,11 @@ function showTotals(list, totals) {
   keepWidths(list);
   rows.forEach((row, i) => showStats(row, firstStat, stats[i]));
   // The first cell of the total row spans the first three columns
-  showStats(list.tFoot.rows[0], 1, stats.reduce(addStats));
+  showStats(
+    list.tFoot.rows[0],
+    1,
+    stats.reduce((acc, curr) => addStats(acc, curr), none),
+  );
 }
 
 // Swaps the Summary's numbers for the last eight days, or leaves them alone

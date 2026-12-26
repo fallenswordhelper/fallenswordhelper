@@ -10,13 +10,13 @@ function showArrow(header, { col, desc }) {
 }
 
 // Sorts when a link or button in the header row is clicked.
-// A new column starts high to low, unless descFirst says otherwise.
+// A new column starts high to low, or A to Z if it is one of the textCols.
 export default function sortHeader({
-  descFirst = () => true,
   draw,
   header,
   save,
   sort,
+  textCols = new Set(),
 }) {
   let current = sort;
 
@@ -32,7 +32,7 @@ export default function sortHeader({
     if (e.ctrlKey || e.metaKey || e.shiftKey) return;
     e.preventDefault();
     const col = cell.cellIndex;
-    const desc = col === current.col ? !current.desc : descFirst(col);
+    const desc = col === current.col ? !current.desc : !textCols.has(col);
     current = { col, desc };
     save(current);
     redraw();

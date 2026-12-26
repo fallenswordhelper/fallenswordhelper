@@ -47,6 +47,6 @@
 }
 
 /* At the game's 10px, large totals run into each other */
-.fshAdvisor > tfoot font {
+.fshAdvisor > tfoot u * {
   font-size: 9px;
 }

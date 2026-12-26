@@ -13,13 +13,11 @@ const advisorKey = 'fsh_advisor';
 const defaultSort = { col: 0, desc: false };
 const lvlCol = 1;
 const rankCol = 2;
-const textCols = [0, rankCol];
-
-const isText = (col) => textCols.includes(col);
+const textCols = new Set([0, rankCol]);
 
 function compare(col, a, b) {
   const [x, y] = [a, b].map((row) => getTextTrim(row.cells[col]));
-  return isText(col) ? alpha(x, y) : intValue(x) - intValue(y);
+  return textCols.has(col) ? alpha(x, y) : intValue(x) - intValue(y);
 }
 
 function addColumn(list, col, title, className) {
@@ -75,15 +73,15 @@ export async function advisorTable(list) {
 
   function save(sort) {
     sendEvent('advisor', 'sort');
-    set(advisorKey, sort);
+    void set(advisorKey, sort); // skipcq: JS-0098
   }
 
   const sort = (await get(advisorKey)) ?? defaultSort;
   return sortHeader({
-    descFirst: (col) => !isText(col),
     draw,
     header,
     save,
     sort,
+    textCols,
   });
 }
