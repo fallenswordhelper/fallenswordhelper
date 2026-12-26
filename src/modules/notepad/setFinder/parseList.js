@@ -1,8 +1,11 @@
 import { itemType } from '../../support/constants';
 import normalise from './normalise';
 
-const bullet = /^\s*(?:\d+[.)]|[-*\u2022])\s+/;
-const slot = new RegExp(`^\\s*(?:${itemType.slice(0, 9).join('|')})\\s*:`, 'i');
+const bullet = /^\s*(?:\d+[.)]|[-*\u2022])\s+/u;
+const slot = new RegExp(
+  String.raw`^\s*(?:${itemType.slice(0, 9).join('|')})\s*:`,
+  'i',
+);
 
 const clean = (line) => line.replace(bullet, '').replace(slot, '').trim();
 
