@@ -7,7 +7,6 @@ import guildLog from './loader/guildLog';
 import injectAuctionSearch from './loader/injectAuctionSearch';
 import injectFindBuffs from './loader/injectFindBuffs';
 import injectFindOther from './loader/injectFindOther';
-import injectOnlinePlayers from './loader/injectOnlinePlayers';
 import quickExtract from './loader/quickExtract';
 import quickLinksManager from './loader/quickLinksManager';
 import quickwear from './loader/quickwear';
@@ -30,7 +29,6 @@ const notepad = {
   guildinvmgr: { '-': inventory }, // active
   recipemanager: { '-': recipeMgr },
   auctionsearch: { '-': injectAuctionSearch },
-  onlineplayers: { '-': injectOnlinePlayers },
   quicklinkmanager: { '-': quickLinksManager },
   monsterlog: { '-': creatureLog },
   quickextract: { '-': quickExtract },

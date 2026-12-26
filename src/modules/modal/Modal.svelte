@@ -3,7 +3,13 @@
   import ModalBackground from './ModalBackground.svelte';
   import ModalDialog from './ModalDialog.svelte';
 
-  let { close, children, modal = $bindable(), visible = true } = $props();
+  let {
+    close,
+    children,
+    gameStyle = false,
+    modal = $bindable(),
+    visible = true,
+  } = $props();
 
   let oldDialogIsClosed;
 
@@ -22,7 +28,7 @@
 </script>
 
 <ModalBackground {close} {visible}>
-  <ModalDialog bind:modal {close} {visible}>
+  <ModalDialog bind:modal {close} {gameStyle} {visible}>
     {@render children?.()}
   </ModalDialog>
 </ModalBackground>

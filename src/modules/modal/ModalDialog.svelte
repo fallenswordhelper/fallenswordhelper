@@ -8,7 +8,13 @@
 <script>
   import querySelectorArray from '../common/querySelectorArray';
 
-  let { close, children, modal = $bindable(), visible = true } = $props();
+  let {
+    close,
+    children,
+    gameStyle = false,
+    modal = $bindable(),
+    visible = true,
+  } = $props();
 
   let modalVisible = $derived(visible);
   let previouslyFocused = $state();
@@ -61,6 +67,7 @@
 
 <div
   class="ui-dialog"
+  class:fs-dialog={gameStyle}
   class:modalVisible
   role="dialog"
   aria-modal="true"
