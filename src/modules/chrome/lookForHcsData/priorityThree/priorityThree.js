@@ -1,7 +1,6 @@
 import asyncPThree from '../../../common/asyncPThree';
 import { init as guildActivity } from '../../../notepad/guildTracker/guildActivity';
 import getValue from '../../../system/getValue';
-import injectMenu from '../../accordion/injectMenu';
 import activeWantedBounties from '../../activeWantedBounties/activeWantedBounties';
 import allyEnemy from '../../allyEnemy/allyEnemy';
 import injectLevelupCalculator from '../../calcs/injectLevelupCalculator';
@@ -66,7 +65,6 @@ const p3functions = [
   injectTempleAlert,
   injectUpgradeAlert,
   injectComposeAlert,
-  injectMenu,
   messaging,
   statBarLinks,
   injectStaminaCalculator,

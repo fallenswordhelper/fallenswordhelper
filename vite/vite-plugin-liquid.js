@@ -13,10 +13,10 @@ export default function liquid() {
     },
     handleHotUpdate({ file, server }) {
       if (file.endsWith('.liquid')) {
-        const mods = server.moduleGraph.getModulesByFile(file);
-        if (mods) {
-          mods.forEach((mod) => server.moduleGraph.invalidateModule(mod));
-        }
+        // Vite doesn't know which templates render this one, so refresh them all
+        [...server.moduleGraph.idToModuleMap.values()]
+          .filter((mod) => mod.file?.endsWith('.liquid'))
+          .forEach((mod) => server.moduleGraph.invalidateModule(mod));
         return [];
       }
     },
