@@ -2,13 +2,6 @@ import defaults from '../support/dataObj.json';
 import { arenaFilter } from './assets';
 import { changeLvls, getOpts, hideMoves, resetLvls } from './setOpts';
 
-function makeTheRow() {
-  const theRow = $('#pCC > table > tbody > tr:nth-child(4)');
-  theRow.clone().insertBefore(theRow).find('td').attr('height', '2');
-  theRow.clone().insertAfter(theRow).find('td').attr('height', '1');
-  return theRow;
-}
-
 function hideMovesCheckbox(aTable) {
   // jQuery
   const fshHideMoves = $('#fshHideMoves', aTable);
@@ -40,7 +33,8 @@ function eventHandlers(aTable) {
 
 export default function filterHeader() {
   // jQuery
-  const theRow = makeTheRow();
+  // A 20px gap above the tabs. The filters fit it, so the page doesn't move
+  const theRow = $('#pCC > table > tbody > tr:nth-child(4)');
   const aTable = $(arenaFilter);
   hideMovesCheckbox(aTable);
   minLvlValue(aTable);

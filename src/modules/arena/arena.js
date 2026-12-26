@@ -22,13 +22,12 @@ function removeHiddenRows() {
   hiddenRows.forEach((n) => n.remove());
 }
 
-function process([arenaOpts, obj, json]) {
+function process(arenaOpts, obj) {
   removeHiddenRows();
   const tables = querySelectorArray(tableSelector);
   setOpts(arenaOpts);
   orderData(tables);
   arenaFull(obj);
-  participants(json);
   filterHeader();
   storeOpts();
   sortTables(tables);
@@ -36,12 +35,11 @@ function process([arenaOpts, obj, json]) {
 }
 
 async function prepare() {
-  const values = await all([
-    get(fshArenaKey),
-    get('fsh_arenaFull'),
-    view().catch(() => ({})),
-  ]);
-  process(values);
+  const viewPrm = view().catch(() => ({}));
+  const values = await all([get(fshArenaKey), get('fsh_arenaFull')]);
+  process(...values);
+  // Last, so the page doesn't wait for the server
+  participants(await viewPrm);
 }
 
 export default function arena() {
