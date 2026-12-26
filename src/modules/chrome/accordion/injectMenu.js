@@ -1,10 +1,11 @@
 import './accordion.css';
+import domReady from '../../common/domReady';
 import fromEntries from '../../common/fromEntries';
 import getElementById from '../../common/getElementById';
 import jQueryNotPresent from '../../common/jQueryNotPresent';
-import { pcl } from '../../support/layout';
 import getValue from '../../system/getValue';
-import injectItems from './injectItems';
+import isHuntMode from '../lookForHcsData/isHuntMode';
+import { adjustHeight, injectItems } from './injectItems';
 import theLinks from './leftHandLinks.json';
 import navMenu from './navMenu';
 import preFlight from './preFlight';
@@ -28,25 +29,24 @@ function updateLinks() {
   updateScavLink();
 }
 
-function getLinkConfig(theNav, myNav) {
+function addLinks() {
   const linkConfig = theLinks.map((c) => [c, getValue(c)]);
-  if (linkConfig.some(([, b]) => b)) {
-    injectItems(theNav, myNav, fromEntries(linkConfig));
-  }
+  const hasLinks = linkConfig.some(([, b]) => b);
+  if (hasLinks) injectItems(fromEntries(linkConfig));
+  return hasLinks;
 }
 
-async function doAccordion() {
+export default async function injectMenu() {
+  // The menu and the guild id must both be on the page
+  await domReady();
+  if (!getElementById('nav') || jQueryNotPresent() || isHuntMode()) return;
+  updateLinks();
+  const hasLinks = addLinks();
+  // The game measures the menu when it creates the widget. If that has already
+  // happened, the heights need correcting for the added links.
   const { theNav, myNav } = await preFlight();
   if (theNav && myNav) {
-    updateLinks();
-    getLinkConfig(theNav, myNav);
+    if (hasLinks) adjustHeight(theNav, myNav);
     navMenu(myNav);
   }
-}
-
-export default function injectMenu() {
-  if (!pcl() || jQueryNotPresent()) {
-    return;
-  }
-  doAccordion();
 }
