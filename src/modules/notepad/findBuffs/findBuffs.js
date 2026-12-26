@@ -58,10 +58,10 @@ function findBuffsParsePlayersForBuffs() {
   // now need to parse player pages for buff ...
   setInnerById(onlinePlayers.length, 'potentialBuffers');
   if (onlinePlayers.length <= 0) {
-    updateProgress('Done.', 'blue');
+    updateProgress('Done.', 'fshBlue');
     return;
   }
-  updateProgress('Parsing player data ...', 'green');
+  updateProgress('Parsing player data ...', 'fshGreen');
   onlinePlayers.forEach(getProfile);
 }
 
@@ -244,7 +244,7 @@ function findBuffsClearResults() {
   sendEvent('find buffs', 'clear results');
   clearTable();
   setInnerById('', 'buffNicks');
-  updateProgress('Idle.', 'black');
+  updateProgress('Idle.', '');
   setInnerById('', 'potentialBuffers');
   setInnerById('0', 'buffersProcessed');
 }
@@ -261,7 +261,7 @@ function findAnyStart(progMsg) {
     return;
   }
   setInnerById(findBuffNicks, 'buffNicks');
-  updateProgress(`Gathering list of ${progMsg} ...`, 'green');
+  updateProgress(`Gathering list of ${progMsg} ...`, 'fshGreen');
   setMinLvl();
   setInnerById('0', 'buffersProcessed');
   onlinePlayers = [];
