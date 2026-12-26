@@ -1,0 +1,32 @@
+.fshFlagFilter {
+  background: none;
+  border: 0;
+  color: blue;
+  cursor: pointer;
+  font: inherit;
+  height: 18px;
+  line-height: 18px;
+  margin: 0 3px;
+  padding: 0;
+  white-space: nowrap;
+}
+
+/* An empty box, or the tick and cross the game uses in the columns */
+.fshFlagFilter span {
+  background-size: 14px;
+  border: 1px solid #767676;
+  box-sizing: border-box;
+  display: inline-block;
+  height: 14px;
+  margin-left: 3px;
+  vertical-align: middle;
+  width: 14px;
+}
+.fshFlagFilter[data-want='1'] span {
+  background-image: url('https://cdn2.fallensword.com/ui/arena/specials_1.png');
+  border: 0;
+}
+.fshFlagFilter[data-want='0'] span {
+  background-image: url('https://cdn2.fallensword.com/ui/arena/specials_0.png');
+  border: 0;
+}

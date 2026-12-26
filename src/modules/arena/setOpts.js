@@ -26,6 +26,12 @@ function redrawTable() {
   filterRows(opts);
 }
 
+export function saveFilters(filters) {
+  opts = { ...opts, ...filters };
+  storeOpts();
+  redrawTable();
+}
+
 export function changeLvls() {
   // jQuery
   sendEvent('arena', 'changeLvls');

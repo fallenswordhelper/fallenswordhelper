@@ -1,5 +1,6 @@
 import defaults from '../support/dataObj.json';
 import { arenaFilter } from './assets';
+import flagFilters from './flagFilters';
 import { changeLvls, getOpts, hideMoves, resetLvls } from './setOpts';
 
 function hideMovesCheckbox(aTable) {
@@ -40,5 +41,6 @@ export default function filterHeader() {
   minLvlValue(aTable);
   maxLvlValue(aTable);
   eventHandlers(aTable);
+  flagFilters($('#fshFlagFilters', aTable)[0], $('#fshReset', aTable)[0]);
   $('td', theRow).append(aTable);
 }

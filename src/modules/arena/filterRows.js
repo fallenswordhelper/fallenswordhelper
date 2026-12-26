@@ -1,3 +1,4 @@
+import entries from '../common/entries';
 import getText from '../common/getText';
 import { lvlTest, playerLvlTest } from '../common/lvlTests';
 import querySelectorArray from '../common/querySelectorArray';
@@ -20,8 +21,14 @@ function getFooter(table) {
   return table.tFoot;
 }
 
-function isShown(row, { hideMoves, maxLvl, minLvl }) {
+const flagsMatch = (row, flags) =>
+  entries(flags).every(
+    ([col, want]) => !want || row.cells[col].dataset.order === want,
+  );
+
+function isShown(row, { flags = {}, hideMoves, maxLvl, minLvl }) {
   if (hideMoves && row.classList.contains('moveMax')) return false;
+  if (!flagsMatch(row, flags)) return false;
   const level = intValue(getText(row.cells[levelCol]));
   return lvlTest(playerLvlTest, level, minLvl, maxLvl);
 }

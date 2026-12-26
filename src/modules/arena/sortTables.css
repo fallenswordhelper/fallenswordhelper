@@ -33,3 +33,9 @@
 .fshSortDesc :is(a, button)::after {
   content: '\25BC';
 }
+
+/* Unlike display: none, this keeps the columns the same width */
+.fshArenaTable > tbody > tr[hidden] {
+  display: table-row;
+  visibility: collapse;
+}
