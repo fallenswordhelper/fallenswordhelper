@@ -38,8 +38,8 @@
 
 [data-tooltip]:hover:before,
 [data-tooltip]:hover:after,
-[data-tooltip]:focus:before,
-[data-tooltip]:focus:after,
+[data-tooltip]:focus-visible:before,
+[data-tooltip]:focus-visible:after,
 [data-tooltip]:active:before,
 [data-tooltip]:active:after {
   opacity: 1;
