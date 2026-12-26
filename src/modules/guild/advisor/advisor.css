@@ -1,9 +1,52 @@
-table.fshDataTable {
-  border: 1px solid black;
-  width: 650px;
+/* The game's 2px gaps leave no room for two more columns */
+#pCC .fshAdvisor {
+  border-spacing: 1px;
 }
-.summary-link {
+
+/* The columns are too narrow for an arrow beside the name, so it goes below */
+.fshAdvisor > thead td {
+  padding-bottom: 8px;
+  width: auto; /* The game's widths leave the gold columns too tight */
+}
+.fshAdvisor > thead button::after {
+  left: calc(50% - 4px);
+  line-height: 8px;
+  top: 100%;
+}
+.fshAdvisor > tbody > tr:nth-child(odd) > td {
+  background-color: #e7c473;
+}
+.fshAdvisor > tbody > tr:nth-child(even) > td {
+  background-color: #e2b960;
+}
+.fshAdvisor > tbody > tr:hover > td {
+  background-color: #f3dca6;
+}
+.fshAdvisor .fshAdvLvl {
+  min-width: 26px;
+}
+.fshAdvisor .fshAdvRank {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  width: 56px;
+  white-space: nowrap;
+}
+.fshAdvLoading > :is(tbody, tfoot) {
+  opacity: 0.5;
+}
+
+/* Beside the Update button, without moving it */
+.fshAdvNote {
+  position: relative;
+}
+.fshAdvNote > * {
+  left: 8px;
   position: absolute;
-  right: 132px;
-  top: 4px;
+  top: 0;
+  white-space: nowrap;
+}
+
+/* At the game's 10px, large totals run into each other */
+.fshAdvisor > tfoot u * {
+  font-size: 9px;
 }
