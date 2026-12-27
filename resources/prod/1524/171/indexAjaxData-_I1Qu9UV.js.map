@@ -1,0 +1,1 @@
+{"version":3,"file":"indexAjaxData-_I1Qu9UV.js","names":["indexAjaxData","data","indexAjax"],"sources":["../../../../../src/modules/ajax/indexAjaxData.js"],"sourcesContent":["import indexAjax from './indexAjax';\n\nexport default function indexAjaxData(data) {\n  return indexAjax({ data });\n}\n"],"mappings":";;AAEA,SAAwBA,EAAcC,GAAM;CAC1C,OAAOC,EAAU,EAAED,QAAK,CAAC;AAC3B"}

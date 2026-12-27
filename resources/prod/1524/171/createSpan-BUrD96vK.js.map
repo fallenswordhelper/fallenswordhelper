@@ -1,0 +1,1 @@
+{"version":3,"file":"createSpan-BUrD96vK.js","names":["createSpan","props","cElement"],"sources":["../../../../../src/modules/common/cElement/createSpan.js"],"sourcesContent":["import cElement from './cElement';\n\nexport default function createSpan(props) {\n  return cElement('span', props);\n}\n"],"mappings":";;AAEA,SAAwBA,EAAWC,GAAO;CACxC,OAAOC,EAAS,QAAQD,CAAK;AAC/B"}

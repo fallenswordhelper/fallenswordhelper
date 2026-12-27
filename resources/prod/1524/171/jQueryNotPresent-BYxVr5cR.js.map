@@ -1,0 +1,1 @@
+{"version":3,"file":"jQueryNotPresent-BYxVr5cR.js","names":["jQueryNotPresent","jQueryPresent"],"sources":["../../../../../src/modules/common/jQueryNotPresent.js"],"sourcesContent":["import jQueryPresent from './jQueryPresent';\n\nexport default function jQueryNotPresent() {\n  return !jQueryPresent();\n}\n"],"mappings":";;AAEA,SAAwBA,IAAmB;CACzC,OAAO,CAACC,EAAc;AACxB"}

@@ -1,0 +1,1 @@
+{"version":3,"file":"createDiv-BVWB432F.js","names":["createDiv","props","cElement"],"sources":["../../../../../src/modules/common/cElement/createDiv.js"],"sourcesContent":["import cElement from './cElement';\n\nexport default function createDiv(props) {\n  return cElement('div', props);\n}\n"],"mappings":";;AAEA,SAAwBA,EAAUC,GAAO;CACvC,OAAOC,EAAS,OAAOD,CAAK;AAC9B"}

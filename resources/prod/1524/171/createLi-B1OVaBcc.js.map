@@ -1,0 +1,1 @@
+{"version":3,"file":"createLi-B1OVaBcc.js","names":["createLi","props","cElement"],"sources":["../../../../../src/modules/common/cElement/createLi.js"],"sourcesContent":["import cElement from './cElement';\n\nexport default function createLi(props) {\n  return cElement('li', props);\n}\n"],"mappings":";;AAEA,SAAwBA,EAASC,GAAO;CACtC,OAAOC,EAAS,MAAMD,CAAK;AAC7B"}
