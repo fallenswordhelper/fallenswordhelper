@@ -105,6 +105,10 @@ export default [
               label: 'Guild Tracker',
               fn: guildTracker,
             },
+            {
+              label: 'GS Export',
+              fn: gsDl,
+            },
           ],
         },
       ]
@@ -138,11 +142,6 @@ export default [
             {
               label: 'Relic List',
               fn: reliclist,
-              beta: true,
-            },
-            {
-              label: 'GS Export',
-              fn: gsDl,
               beta: true,
             },
             {
