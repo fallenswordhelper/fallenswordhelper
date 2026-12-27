@@ -1,0 +1,1 @@
+{"version":3,"file":"createAnchor-A2Tml6Cp.js","names":["createAnchor","props","cElement"],"sources":["../../../../../src/modules/common/cElement/createAnchor.js"],"sourcesContent":["import cElement from './cElement';\n\nexport default function createAnchor(props) {\n  return cElement('a', props);\n}\n"],"mappings":";;AAEA,SAAwBA,EAAaC,GAAO;CAC1C,OAAOC,EAAS,KAAKD,CAAK;AAC5B"}

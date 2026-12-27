@@ -1,0 +1,1 @@
+{"version":3,"file":"inventory-CaPIQoA5.js","names":["inventory","cmdExport"],"sources":["../../../../../src/modules/_dataAccess/export/inventory.js"],"sourcesContent":["import cmdExport from './cmdExport';\n\nexport default function inventory() {\n  return cmdExport({ subcmd: 'inventory' });\n}\n"],"mappings":";;AAEA,SAAwBA,IAAY;CAClC,OAAOC,EAAU,EAAE,QAAQ,YAAY,CAAC;AAC1C"}

@@ -1,0 +1,1 @@
+{"version":3,"file":"trade-zFnZXAmO.js","names":["trade","data","getApp"],"sources":["../../../../../src/modules/app/trade/trade.js"],"sourcesContent":["import getApp from '../getApp';\n\nexport default function trade(data) {\n  return getApp({ cmd: 'trade', ...data });\n}\n"],"mappings":";;AAEA,SAAwBA,EAAMC,GAAM;CAClC,OAAOC,EAAO;EAAE,KAAK;EAAS,GAAGD;CAAK,CAAC;AACzC"}

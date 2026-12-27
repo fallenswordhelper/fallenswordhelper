@@ -1,0 +1,1 @@
+{"version":3,"file":"getApp-PgRPnm4m.js","names":["getApp","data","api"],"sources":["../../../../../src/modules/app/getApp.js"],"sourcesContent":["import api from './api';\n\nexport default function getApp(data) {\n  return api(data, { method: 'GET' });\n}\n"],"mappings":";;AAEA,SAAwBA,EAAOC,GAAM;CACnC,OAAOC,EAAID,GAAM,EAAE,QAAQ,MAAM,CAAC;AACpC"}

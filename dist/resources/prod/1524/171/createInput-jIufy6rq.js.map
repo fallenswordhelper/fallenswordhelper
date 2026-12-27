@@ -1,0 +1,1 @@
+{"version":3,"file":"createInput-jIufy6rq.js","names":["createInput","props","cElement"],"sources":["../../../../../src/modules/common/cElement/createInput.js"],"sourcesContent":["import cElement from './cElement';\n\nexport default function createInput(props) {\n  return cElement('input', props);\n}\n"],"mappings":";;AAEA,SAAwBA,EAAYC,GAAO;CACzC,OAAOC,EAAS,SAASD,CAAK;AAChC"}

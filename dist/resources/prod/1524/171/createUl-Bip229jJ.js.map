@@ -1,0 +1,1 @@
+{"version":3,"file":"createUl-Bip229jJ.js","names":["createUl","props","cElement"],"sources":["../../../../../src/modules/common/cElement/createUl.js"],"sourcesContent":["import cElement from './cElement';\n\nexport default function createUl(props) {\n  return cElement('ul', props);\n}\n"],"mappings":";;AAEA,SAAwBA,EAASC,GAAO;CACtC,OAAOC,EAAS,MAAMD,CAAK;AAC7B"}
