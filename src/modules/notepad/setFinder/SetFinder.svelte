@@ -3,9 +3,9 @@
   import { queueRecallItem, queueTakeItem } from '../../ajaxQueue/queue';
   import sendEvent from '../../analytics/sendEvent';
   import LinkBtn from '../../common/LinkBtn.svelte';
-  import { itemType, rarity } from '../../support/constants';
+  import { rarity } from '../../support/constants';
   import { craftHash } from '../inventories/assets';
-  import findItems from './findItems';
+  import findItems, { statKeys } from './findItems';
   import getItems from './getItems';
   import parseList from './parseList';
 
@@ -88,8 +88,12 @@
         <thead>
           <tr>
             <th>Item</th>
-            <th>Type</th>
             <th>Level</th>
+            <th class="num">Att</th>
+            <th class="num">Def</th>
+            <th class="num">Arm</th>
+            <th class="num">Dam</th>
+            <th class="num">HP</th>
             <th>Where</th>
             <th>Idle</th>
             <th>Craft</th>
@@ -98,11 +102,11 @@
             <th>Actions</th>
           </tr>
         </thead>
-        {#each results as { copies, name, partial } (name)}
+        {#each results as { best, copies, name, partial } (name)}
           <tbody>
             {#if !copies.length || partial}
               <tr>
-                <td class="note" colspan="9">
+                <td class="note" colspan="13">
                   {name}:
                   {partial ? 'no exact match, similar names' : 'not found'}
                 </td>
@@ -118,8 +122,17 @@
                     {item.item_name}
                   </span>
                 </td>
-                <td>{itemType[item.type]}</td>
                 <td>{item.stats?.min_level}</td>
+                {#each statKeys as key (key)}
+                  <td
+                    class={[
+                      'num',
+                      { best: best[key] && item.stats?.[key] === best[key] },
+                    ]}
+                  >
+                    {item.stats?.[key] || ''}
+                  </td>
+                {/each}
                 <td>{item.where}</td>
                 <td class="idle">{item.idle}</td>
                 <td>{craftHash[item.craft]?.abbr}</td>
@@ -147,7 +160,7 @@
             {/each}
             {#if copies.length > maxCopies && !expanded[name]}
               <tr>
-                <td colspan="9">
+                <td colspan="13">
                   <LinkBtn onclick={() => showAll(name)}>
                     {copies.length - maxCopies} more
                   </LinkBtn>
@@ -168,7 +181,7 @@
     color-scheme: light;
     font-size: 12px;
     padding: 4px;
-    width: 660px;
+    width: 800px;
   }
   textarea {
     box-sizing: border-box;
@@ -194,6 +207,13 @@
   }
   tbody {
     border-bottom: 1px solid #cd9e4b;
+  }
+  .num {
+    text-align: right;
+  }
+  .best {
+    background-color: #b9dba0;
+    font-weight: bold;
   }
   .note {
     font-style: italic;
