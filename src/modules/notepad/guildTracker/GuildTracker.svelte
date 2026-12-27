@@ -12,8 +12,8 @@
   import isUndefined from '../../common/isUndefined';
   import keys from '../../common/keys';
   import VirtualScroll from '../../common/VirtualScroll.svelte';
+  import { getActivity } from './activityStore';
   import { act, cur, gxp, lvl, max, utc, vl } from './indexConstants';
-  import { getActivity } from './utils';
 
   let activity = $state({});
   let members = $state([]);
