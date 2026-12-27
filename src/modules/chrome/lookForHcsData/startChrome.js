@@ -2,7 +2,6 @@ import getCalfPrefs from '../../common/getCalfPrefs';
 import calf from '../../support/calf';
 import getValue from '../../system/getValue';
 import useNewGuildLog from '../useNewGuildLog';
-import isHuntMode from './isHuntMode';
 import priorityThree from './priorityThree/priorityThree';
 
 const calfPrefs = [
@@ -33,8 +32,7 @@ function getEnvVars() {
     getValue('allyEnemyOnlineRefreshTime') * 1000;
 }
 
-export default function notHuntMode() {
-  if (isHuntMode()) return;
+export default function startChrome() {
   getEnvVars();
   if (calf.useNewGuildLog) useNewGuildLog();
   priorityThree();

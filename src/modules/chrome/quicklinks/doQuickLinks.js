@@ -11,7 +11,6 @@ import querySelector from '../../common/querySelector';
 import task from '../../support/task';
 import getValue from '../../system/getValue';
 import getValueJSON from '../../system/getValueJSON';
-import isHuntMode from '../lookForHcsData/isHuntMode';
 
 const createQuicklinksDiv = () =>
   createDiv({
@@ -60,6 +59,5 @@ function injectQuickLinks() {
 }
 
 export default function doQuickLinks() {
-  if (isHuntMode()) return;
   task(3, injectQuickLinks);
 }

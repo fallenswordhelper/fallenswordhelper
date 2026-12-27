@@ -5,14 +5,14 @@ import getValue from '../../system/getValue';
 import injectHelperMenu from '../helperMenu/injectHelperMenu';
 import replaceKeyHandler from '../keyHandler/replaceKeyHandler';
 import gameHelpLink from './gameHelpLink';
-import notHuntMode from './notHuntMode';
+import startChrome from './startChrome';
 
 function prepareEnv() {
   if (getValue('gameHelpLink')) {
     task(3, gameHelpLink);
   }
   task(3, replaceKeyHandler);
-  notHuntMode();
+  startChrome();
   if (!getValue('hideHelperMenu')) {
     task(3, injectHelperMenu);
   }
