@@ -13,7 +13,6 @@ import calf from '../support/calf';
 import devStdOut from '../support/devStdOut';
 import task from '../support/task';
 import getUrlParameter from '../system/getUrlParameter';
-import getValue from '../system/getValue';
 import injectMenu from './accordion/injectMenu';
 import isMessageSound from './isMessageSound';
 import jqueryEventTracker from './jqueryEventTracker';
@@ -97,7 +96,6 @@ function asyncDispatcher() {
 
 async function runCore(cssPrm) {
   getCoreFunction();
-  calf.huntingMode = getValue('huntingMode');
   // Before the stylesheet and the task queue, so the menu doesn't visibly shift
   void injectMenu(); // skipcq: JS-0098
   await cssPrm;

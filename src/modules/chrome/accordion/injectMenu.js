@@ -4,7 +4,6 @@ import fromEntries from '../../common/fromEntries';
 import getElementById from '../../common/getElementById';
 import jQueryNotPresent from '../../common/jQueryNotPresent';
 import getValue from '../../system/getValue';
-import isHuntMode from '../lookForHcsData/isHuntMode';
 import { adjustHeight, injectItems } from './injectItems';
 import theLinks from './leftHandLinks.json';
 import navMenu from './navMenu';
@@ -39,7 +38,7 @@ function addLinks() {
 export default async function injectMenu() {
   // The menu and the guild id must both be on the page
   await domReady();
-  if (!getElementById('nav') || jQueryNotPresent() || isHuntMode()) return;
+  if (!getElementById('nav') || jQueryNotPresent()) return;
   updateLinks();
   const hasLinks = addLinks();
   // The game measures the menu when it creates the widget. If that has already

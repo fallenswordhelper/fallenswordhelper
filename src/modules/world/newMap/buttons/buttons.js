@@ -13,7 +13,6 @@ import openQuickBuffById from '../../../common/openQuickBuffById';
 import partial from '../../../common/partial';
 import playerId from '../../../common/playerId';
 import setText from '../../../dom/setText';
-import calf from '../../../support/calf';
 import {
   defPlayerLevel,
   defRealmUpdate,
@@ -34,7 +33,6 @@ let quickBuff = 0;
 let realmMap = 0;
 let ufsgMap = 0;
 let soundCheck = 0;
-let huntCheck = 0;
 
 function doFormGroup(target) {
   sendEvent('NewMap', 'doFormGroup');
@@ -65,12 +63,6 @@ function toggleSound() {
   sendEvent('NewMap', 'toggleSound');
   // Doesn't actually work in New World...
   setValue('playNewMessageSound', !getValue('playNewMessageSound'));
-}
-
-function toggleHuntMode() {
-  sendEvent('NewMap', 'toggleHuntMode');
-  calf.huntingMode = !calf.huntingMode;
-  setValue('huntingMode', calf.huntingMode);
 }
 
 function makeButtonContainer() {
@@ -129,29 +121,12 @@ function showSpeakerOnWorld(worldName) {
   }
 }
 
-function showHuntMode(worldName) {
-  const inHuntMode = calf.huntingMode;
-  huntCheck = makeToggleBtn({
-    prefVal: inHuntMode,
-    checkId: 'fshHuntCheck',
-    onClass: 'huntOn',
-    onTip: 'Hunting mode is ON',
-    offClass: 'huntOff',
-    offTip: 'Hunting mode is OFF',
-    worldName,
-  });
-}
-
 function addButtons() {
   showQuickLinks(buttonContainer);
   showSpeakerOnWorld(buttonContainer);
-  showHuntMode(buttonContainer);
 }
 
-const changeHdl = [
-  [() => soundCheck, toggleSound],
-  [() => huntCheck, toggleHuntMode],
-];
+const changeHdl = [[() => soundCheck, toggleSound]];
 
 const clickHdl = [
   [() => formGroup, doFormGroup],
