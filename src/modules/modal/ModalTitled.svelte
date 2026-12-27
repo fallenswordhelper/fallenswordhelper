@@ -33,9 +33,10 @@
     </div>
   {/if}
   <div
-    class="modal-content"
-    class:game-content={gameStyle}
-    class:ui-dialog-content={gameStyle}
+    class={[
+      'modal-content',
+      { 'game-content': gameStyle, 'ui-dialog-content': gameStyle },
+    ]}
   >
     {@render children?.()}
   </div>

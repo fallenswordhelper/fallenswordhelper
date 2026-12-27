@@ -82,7 +82,7 @@
     <div>
       <input
         bind:this={nameCtrl}
-        class:invalid={nameMissing}
+        class={{ invalid: nameMissing }}
         onblur={() => {
           nameMissing = nameCtrl.validity.valueMissing;
         }}
@@ -97,7 +97,7 @@
     <div>
       <input
         bind:this={urlCtrl}
-        class:invalid={urlMissing}
+        class={{ invalid: urlMissing }}
         onblur={() => {
           urlMissing = urlCtrl.validity.valueMissing;
         }}

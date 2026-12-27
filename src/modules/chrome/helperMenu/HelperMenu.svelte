@@ -18,11 +18,13 @@
   }
 </script>
 
-<div class="helper-menu" class:helper-menu-fixed={isFixed} use:maybeDraggable>
+<div
+  class={['helper-menu', { 'helper-menu-fixed': isFixed }]}
+  {@attach maybeDraggable}
+>
   <button
-    class:helper-menu-move={isDraggable}
+    class={['toggle', { 'helper-menu-move': isDraggable }]}
     type="button"
-    class="toggle"
     onclick={doToggle}
   >
     Helper Menu

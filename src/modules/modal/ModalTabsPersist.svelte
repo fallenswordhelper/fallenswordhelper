@@ -19,7 +19,7 @@
   {#snippet title()}
     <ul>
       {#each tabs as { label }, index (index)}
-        <li class:active={activeTabValue === index}>
+        <li class={{ active: activeTabValue === index }}>
           <button onclick={handleClick(label, index)} type="button">
             {label}
           </button>
@@ -27,9 +27,8 @@
       {/each}
     </ul>
   {/snippet}
-  {#each tabs as { component }, value (value)}
+  {#each tabs as { component: SvelteComponent }, value (value)}
     {#if activeTabValue === value}
-      {@const SvelteComponent = component}
       <SvelteComponent />
     {/if}
   {/each}

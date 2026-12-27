@@ -14,7 +14,6 @@ import injectFindOther from '../pageSwitcher/loader/injectFindOther';
 import mercs from '../pageSwitcher/loader/mercs';
 import onlinePlayers from '../pageSwitcher/loader/onlinePlayers';
 import potReport from '../pageSwitcher/loader/potReport';
-import questbook from '../pageSwitcher/loader/questbook';
 import quickExtract from '../pageSwitcher/loader/quickExtract';
 import quickLinksManager from '../pageSwitcher/loader/quickLinksManager';
 import quickwear from '../pageSwitcher/loader/quickwear';
@@ -164,10 +163,6 @@ export default [
               label: 'Combat Set Manager',
               fn: setmgr,
               beta: true,
-            },
-            {
-              label: 'Quest Book',
-              fn: questbook,
             },
             {
               label: 'New Quick Wear',

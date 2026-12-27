@@ -4,24 +4,24 @@
   import daBuffMarketDoAdd from '../../_dataAccess/daBuffMarketDoAdd';
   import navigateTo from '../../common/navigateTo';
 
-  export let buffList;
-  let visible = true;
+  let { buffList } = $props();
+  let visible = $state(true);
 
   export function show() {
     visible = true;
   }
-  let close = () => {
+  const close = () => {
     errorMessage = '';
     visible = false;
   };
 
-  let gold_cost;
-  let point_cost;
-  let casts;
-  let selectedBuffs = [];
+  let gold_cost = $state();
+  let point_cost = $state();
+  let casts = $state();
+  let selectedBuffs = $state([]);
 
-  let processing = false;
-  let errorMessage;
+  let processing = $state(false);
+  let errorMessage = $state();
 
   function addPkg(buff) {
     let buffPkgData = {
@@ -107,9 +107,9 @@
         class="awesome green"
         value="Create Buff Packages"
         style="color: black;"
-        on:click={submit}
+        onclick={submit}
       />
-      <input type="button" value="Cancel" on:click={close} />
+      <input type="button" value="Cancel" onclick={close} />
     </div>
   {/if}
   {#if errorMessage}

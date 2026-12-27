@@ -13,8 +13,7 @@
 
 <img
   alt={item.n}
-  class:small
-  class="tip-dynamic"
+  class={['tip-dynamic', { small }]}
   data-tipped={tipped(item)}
   src={src(item)}
 />
