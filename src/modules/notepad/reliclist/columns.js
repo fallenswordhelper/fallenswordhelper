@@ -87,12 +87,14 @@ export function sortRelics(relics, { key, reverse }) {
     columns.find((column) => column.key === key) ?? positionColumn;
   const direction = reverse ? -1 : 1;
   return [...relics].sort((relicA, relicB) => {
-    const a = value(relicA);
-    const b = value(relicB);
+    const valueA = value(relicA);
+    const valueB = value(relicB);
     // Blanks go last, whichever way it is sorted
-    const blanks = Number(a === undefined) - Number(b === undefined);
+    const blanks = Number(valueA === undefined) - Number(valueB === undefined);
     const order =
-      a === undefined || blanks ? blanks : compare(a, b) * direction;
+      valueA === undefined || blanks
+        ? blanks
+        : compare(valueA, valueB) * direction;
     return order || relicB.position - relicA.position;
   });
 }
