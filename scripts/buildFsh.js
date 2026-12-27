@@ -1,6 +1,5 @@
 import {
   access,
-  copyFile,
   mkdir,
   readdir,
   readFile,
@@ -46,12 +45,5 @@ export async function buildFsh(fshPath, ver, dlPath, calfPath) {
   await writeFile(
     relativeFileUrl(`../${fshPath}/fallenswordhelper.user.js`),
     fsh,
-  );
-}
-
-export async function copyDataTablesCss(outDir) {
-  await copyFile(
-    relativeFileUrl('../src/styles/dataTables.css'),
-    relativeFileUrl(`../${outDir}/dataTables.css`),
   );
 }

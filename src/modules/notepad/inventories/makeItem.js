@@ -1,5 +1,5 @@
 import { itemType } from '../../support/constants';
-import { craftHash } from '../inventory/assets';
+import { craftHash } from './assets';
 
 export const guildStoreId = -1;
 
