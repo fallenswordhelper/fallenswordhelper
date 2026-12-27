@@ -13,9 +13,9 @@
 .fshBioHall {
   max-width: 609px;
 }
-.fshBioHeader {
-  background-color: #cd9e4b;
-  color: #7d2252;
+.fshBioHeader table {
+  border-spacing: 0;
+  width: 100%;
 }
 .fshBioPreview {
   padding: 2px;

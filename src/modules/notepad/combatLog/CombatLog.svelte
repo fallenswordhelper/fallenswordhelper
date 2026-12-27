@@ -33,7 +33,7 @@
   }
 </script>
 
-<ModalTitled {close} {visible}>
+<ModalTitled {close} gameStyle {visible}>
   {#snippet title()}
     Combat Log
   {/snippet}
@@ -42,8 +42,12 @@
       <textarea bind:this={textArea} readonly>{jsonStringify(log)}</textarea>
     </div>
     <div class="bottom">
-      <button onclick={notepadCopyLog} type="button">Select All</button>
-      <button onclick={clearStorage} type="button">Clear</button>
+      <button class="custombutton" onclick={notepadCopyLog} type="button">
+        Select All
+      </button>
+      <button class="custombutton" onclick={clearStorage} type="button">
+        Clear
+      </button>
     </div>
   {/await}
 </ModalTitled>
@@ -56,7 +60,8 @@
     text-align: center;
   }
   textarea {
-    background-color: white;
+    background-color: #17120a;
+    color: inherit;
     font-family: Consolas, 'Lucida Console', 'Courier New', monospace;
     height: 380px;
     width: 580px;

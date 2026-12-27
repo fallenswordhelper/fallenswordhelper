@@ -23,7 +23,7 @@ function updateShoutboxPreview(maxcharacters) {
   }
   setInnerHtml(
     '<table class="sbpTbl"><tbody><tr>' +
-      `<td class="sbpHdr">Preview (${chars}/${
+      `<td class="header sbpHdr">Preview (${chars}/${
         maxcharacters
       } characters)</td></tr><tr><td class="sbpMsg"><span>${
         textContent

@@ -41,12 +41,14 @@
   }
 </script>
 
-<ModalTitled {close} {visible}>
+<ModalTitled {close} gameStyle {visible}>
   {#snippet title()}
     FS Box Log
   {/snippet}
   <div class="top">
-    <button onclick={clearStorage} type="button">Clear</button>
+    <button class="custombutton" onclick={clearStorage} type="button">
+      Clear
+    </button>
   </div>
   <div class="textContainer">
     {#await init() then}

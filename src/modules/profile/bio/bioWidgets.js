@@ -63,7 +63,9 @@ function bioPreview() {
   });
   const previewHeader = createDiv({
     className: 'fshBioHeader fshBioInner',
-    innerHTML: 'Preview',
+    // Only a td gets the heading colour of the player's theme
+    innerHTML:
+      '<table><tbody><tr><td class="header">Preview</td></tr></tbody></table>',
   });
   insertElement(previewContainer, previewHeader);
   previewArea = createDiv({ className: 'fshBioPreview fshBioInner' });
