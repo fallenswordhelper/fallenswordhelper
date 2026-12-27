@@ -1,6 +1,5 @@
 import currentGuildId from '../../common/currentGuildId';
 import { notepadBlankUrl } from '../../support/constants';
-import getValue from '../../system/getValue';
 import jQueryDialog from '../jQueryDialog/jQueryDialog';
 import buffLog from '../pageSwitcher/loader/buffLog';
 import combatLog from '../pageSwitcher/loader/combatLog';
@@ -113,6 +112,10 @@ export default [
               label: 'Relic List',
               fn: reliclist,
             },
+            {
+              label: "Who's Got What",
+              fn: whosGotWhat,
+            },
           ],
         },
       ]
@@ -138,20 +141,6 @@ export default [
       },
     ],
   },
-  ...(getValue('betaOptIn') && currentGuildId()
-    ? [
-        {
-          section: 'Beta Features',
-          menu: [
-            {
-              label: "Who's Got What",
-              fn: whosGotWhat,
-              beta: true,
-            },
-          ],
-        },
-      ]
-    : []),
   ...(defineUserIsDev
     ? [
         {

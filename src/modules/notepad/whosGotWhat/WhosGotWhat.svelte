@@ -5,12 +5,12 @@
   import all from '../../common/all';
   import fromEntries from '../../common/fromEntries';
   import lastActivityToDays from '../../common/lastActivityToDays';
-  import numberIsNaN from '../../common/numberIsNaN';
   import playerLink from '../../common/playerLink';
   import SvelteTable from '../../common/SvelteTable.svelte';
   import uniq from '../../common/uniq';
   import ModalTitled from '../../modal/ModalTitled.svelte';
   import addCommas from '../../system/addCommas';
+  import loadStamina from './loadStamina';
 
   let { visible = $bindable(true) } = $props();
 
@@ -48,13 +48,18 @@
     {
       key: 'max_stamina',
       title: 'Stam',
-      value: (r) => r.max_stamina,
+      value: (r) => stamina[r.id] ?? 0,
       sortable: true,
-      renderValue: (r) =>
-        numberIsNaN(r.max_stamina) ? '' : addCommas(r.max_stamina),
+      renderValue: (r) => {
+        if (stamina[r.id]) return addCommas(stamina[r.id]);
+        return loadingStamina ? '...' : '';
+      },
     },
   ];
   let rows = $state([]);
+  let stamina = $state.raw({}); // By player id
+  let loadingStamina = $state(false);
+  let opened = 0;
 
   const notEquipped = ({ equipped }) => !equipped;
   const playerId = ({ player: { id } }) => id;
@@ -85,11 +90,27 @@
     return members.map(decorateMembers(perPlayer));
   }
 
+  async function fillStamina() {
+    opened += 1;
+    const thisTime = opened;
+    const isWanted = () => visible && thisTime === opened;
+    loadingStamina = true;
+    await loadStamina(
+      rows.filter(({ id }) => !stamina[id]),
+      (pairs) => {
+        stamina = { ...stamina, ...fromEntries(pairs) };
+      },
+      isWanted,
+    );
+    if (thisTime === opened) loadingStamina = false;
+  }
+
   async function init() {
     const [store, ranks] = await all([daGuildReport(), ranksView()]);
     if (store?.s && ranks?.s) {
       const myData = prepareData([store, ranks]);
       rows = myData;
+      void fillStamina(); // skipcq: JS-0098
     }
   }
 
