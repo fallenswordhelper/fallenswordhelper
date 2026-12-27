@@ -73,7 +73,7 @@
         {content.label}
       </button>
     {:else}
-      {content || ''}
+      {content?.label}
     {/if}
   </td>
 {/snippet}
