@@ -22,7 +22,14 @@ const inventory = () => {
 };
 const guildInventory = () => {
   if (getValue('betaOptIn')) {
-    void runDefault(import('../../notepad/guildInventory/guildInventory')); // skipcq: JS-0098
+    void runDefault(import('../../notepad/inventories/guildInventory')); // skipcq: JS-0098
+  } else {
+    inventory();
+  }
+};
+const inventoryManager = () => {
+  if (getValue('betaOptIn')) {
+    void runDefault(import('../../notepad/inventories/inventoryManager')); // skipcq: JS-0098
   } else {
     inventory();
   }
@@ -33,7 +40,7 @@ const load = () => {
 
 const notepad = {
   showlogs: { '-': combatLog },
-  invmanagernew: { '-': inventory }, // active
+  invmanagernew: { '-': inventoryManager }, // active
   guildinvmgr: { '-': guildInventory }, // active
   recipemanager: { '-': recipeMgr },
   auctionsearch: { '-': injectAuctionSearch },

@@ -2,12 +2,9 @@ import deepClone from '../../common/deepClone';
 import { get, set } from '../../system/idb';
 import { defaultOptions, inventoryCheckAll } from '../inventory/assets';
 
-// Shared with the old page, so the filters carry over
-const storeKey = 'fsh_guildinvmgr';
-
 const extraDefaults = { search: '', sort: { key: 'name', reverse: false } };
 
-export async function loadOptions() {
+export async function loadOptions(storeKey) {
   return {
     ...deepClone(defaultOptions),
     ...extraDefaults,
@@ -15,7 +12,7 @@ export async function loadOptions() {
   };
 }
 
-export function saveOptions(options) {
+export function saveOptions(storeKey, options) {
   void set(storeKey, options); // skipcq: JS-0098
 }
 

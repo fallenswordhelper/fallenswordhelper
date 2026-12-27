@@ -1,19 +1,19 @@
 import { mount, unmount } from 'svelte';
 import sendEvent from '../../analytics/sendEvent';
-import currentGuildId from '../../common/currentGuildId';
 import jQueryNotPresent from '../../common/jQueryNotPresent';
 import runDefault from '../../common/runDefault';
 import setInnerHtml from '../../dom/setInnerHtml';
 import { pcc } from '../../support/layout';
-import GuildInventory from './GuildInventory.svelte';
+import InventoryPage from './InventoryPage.svelte';
 
-export default function guildInventory() {
-  if (jQueryNotPresent() || !pcc() || !currentGuildId()) return;
+export default function mountPage(page) {
+  if (jQueryNotPresent() || !pcc()) return;
   setInnerHtml('', pcc());
-  const app = mount(GuildInventory, {
+  const app = mount(InventoryPage, {
     props: {
+      page,
       showOld() {
-        sendEvent('Guild Inventory', 'Old version');
+        sendEvent(page.title, 'Old version');
         void unmount(app); // skipcq: JS-0098
         void runDefault(import('../inventory/inventory')); // skipcq: JS-0098
       },

@@ -1,6 +1,9 @@
+import daAjaxSendItemsToRecipient from '../../_dataAccess/daAjaxSendItemsToRecipient';
+import daDropItems from '../../_dataAccess/daDropItems';
 import daEquipItem from '../../_dataAccess/daEquipItem';
 import daGsTake from '../../_dataAccess/daGsTake';
 import daGuildRecall from '../../_dataAccess/daGuildRecall';
+import daSendToFolder from '../../_dataAccess/daSendToFolder';
 import daStoreItems from '../../_dataAccess/daStoreItems';
 import daTagItems from '../../_dataAccess/daTagItems';
 import daUseItem from '../../_dataAccess/daUseItem';
@@ -92,6 +95,25 @@ const gone = () => null;
 const wear = (ctx, [item]) => fetchThen(ctx, item, daEquipItem, worn);
 const use = (ctx, [item]) => fetchThen(ctx, item, daUseItem, gone);
 
+// For requests where the items are gone afterwards
+const lose = (fn) => async (_ctx, items) => {
+  const json = await fn(items.map(({ inv_id: id }) => id));
+  if (!json?.s) return failed(json);
+  return { changes: items.map((item) => [item, null]) };
+};
+
+const drop = lose(daDropItems);
+const send = lose(daAjaxSendItemsToRecipient);
+
+const toFolder = (folderId) => async (_ctx, items) => {
+  const json = await daSendToFolder(
+    folderId,
+    items.map(({ inv_id: id }) => id),
+  );
+  if (!json?.s) return failed(json);
+  return { changes: items.map((item) => [item, { folder_id: folderId }]) };
+};
+
 const inBatches = (fn, items) =>
   chunk(batchSize, items).map((batch) => ({ fn, items: batch }));
 const oneByOne = (fn, items) => items.map((item) => ({ fn, items: [item] }));
@@ -120,6 +142,8 @@ export const plans = {
       items.filter(({ inStore, isMine }) => !inStore && !isMine),
     ),
   ],
+  drop: (items) => oneByOne(drop, items),
+  folder: (items, { id }) => inBatches(toFolder(id), items),
   gs: (items) => [
     ...inBatches(store, items.filter(canBeStored)),
     ...oneByOne(
@@ -127,6 +151,7 @@ export const plans = {
       items.filter((item) => canGoToGs(item) && !canBeStored(item)),
     ),
   ],
+  send: (items) => oneByOne(send, items),
   tag: (items) => inBatches(tag, items.filter(canBeTagged)),
   untag: (items) => inBatches(untag, items.filter(canBeUntagged)),
   use: (items) => oneByOne(use, items),
