@@ -47,6 +47,7 @@
   let bulk = $state(null);
   let pending = $state(0);
   let howMany = $state(null); // An empty box means all of them
+  let searchBox = $state();
   let table = $state();
 
   const busy = new SvelteSet();
@@ -257,14 +258,30 @@
   </div>
   {#if options}
     <div class="row">
-      <input
-        aria-label="Search"
-        class="search"
-        oninput={(e) => change('Search', { search: e.currentTarget.value })}
-        placeholder="Search name, set, member, type..."
-        type="search"
-        value={options.search}
-      />
+      <div class="search">
+        <input
+          aria-label="Search"
+          bind:this={searchBox}
+          oninput={(e) => change('Search', { search: e.currentTarget.value })}
+          placeholder="Search name, set, member, type..."
+          type="search"
+          value={options.search}
+        />
+        {#if options.search}
+          <button
+            aria-label="Clear search"
+            class="clear"
+            onclick={() => {
+              change('Clear search', { search: '' });
+              searchBox.focus();
+            }}
+            title="Clear search"
+            type="button"
+          >
+            &#x2715;
+          </button>
+        {/if}
+      </div>
       <label>
         Level
         <input
@@ -421,6 +438,31 @@
   }
   .search {
     flex: 1;
+    position: relative;
+  }
+  .search input {
+    box-sizing: border-box;
+    padding-right: 22px;
+    width: 100%;
+  }
+  /* Only some browsers have their own clear button */
+  .search input::-webkit-search-cancel-button {
+    display: none;
+  }
+  .clear {
+    background: none;
+    border: 0;
+    bottom: 0;
+    color: #555;
+    cursor: pointer;
+    padding: 0;
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 22px;
+  }
+  .clear:hover {
+    color: #c00;
   }
   input {
     font: inherit;
