@@ -12,8 +12,6 @@
 </script>
 
 <ModalTitled {close} {visible}>
-  {#snippet title()}
-    Set Finder <sup class="fshRed">beta</sup>
-  {/snippet}
+  {#snippet title()}Set Finder{/snippet}
   <SetFinder />
 </ModalTitled>
