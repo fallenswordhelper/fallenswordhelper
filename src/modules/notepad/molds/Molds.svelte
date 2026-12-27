@@ -1,6 +1,7 @@
 <script>
   import sendEvent from '../../analytics/sendEvent';
   import getApp from '../../app/getApp';
+  import checkAccess from './checkAccess';
 
   async function loadMolds() {
     sendEvent('Molds', 'Load');
@@ -14,6 +15,13 @@
   function downloadMold(mold, baseUrl) {
     sendEvent('Molds', 'Download', mold.filename);
     window.open(`${baseUrl}${mold.filename}`, '_blank');
+  }
+
+  let access = $state(Promise.resolve());
+
+  function check({ cdns, molds }) {
+    sendEvent('Molds', 'CORS check');
+    access = checkAccess(`${cdns[0]}${molds[0].filename}`);
   }
 
   function formatFileSize(bytes) {
@@ -37,6 +45,18 @@
       <p>Loading molds...</p>
     </div>
   {:then data}
+    <div class="access" role="status">
+      <button type="button" onclick={() => check(data.r)} class="download-btn">
+        CORS check
+      </button>
+      {#await access}
+        Checking...
+      {:then result}
+        {#if result}
+          <span class={result.ok ? 'allowed' : 'blocked'}>{result.text}</span>
+        {/if}
+      {/await}
+    </div>
     <div class="molds-grid">
       {#each data.r.molds as mold (mold.filename)}
         <div class="mold-item">
@@ -81,6 +101,25 @@
     margin: 0 0 20px 0;
     font-size: 12px;
     color: #666;
+  }
+
+  .access {
+    align-items: center;
+    color: #494437;
+    display: flex;
+    font-size: 12px;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .allowed {
+    color: #1b5e20;
+    font-weight: bold;
+  }
+
+  .blocked {
+    color: #b71c1c;
+    font-weight: bold;
   }
 
   .loading {
