@@ -109,6 +109,10 @@ export default [
               label: 'GS Export',
               fn: gsDl,
             },
+            {
+              label: 'Relic List',
+              fn: reliclist,
+            },
           ],
         },
       ]
@@ -139,11 +143,6 @@ export default [
         {
           section: 'Beta Features',
           menu: [
-            {
-              label: 'Relic List',
-              fn: reliclist,
-              beta: true,
-            },
             {
               label: "Who's Got What",
               fn: whosGotWhat,
