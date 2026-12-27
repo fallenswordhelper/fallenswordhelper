@@ -59,13 +59,15 @@
 
   const topPadding = $derived(start > 0 ? offsetCache[start] || 0 : 0);
 
-  function measureHeight(node, { key, updateHeightFn }) {
-    // Measure once on mount - heights don't change after render
+  // Measure once on mount - heights don't change after render.
+  // Takes a function, read untracked, so that scrolling doesn't re-run it for
+  // rows that are already showing
+  const measureHeight = (getKeyFn) => (node) => {
     const height = node.offsetHeight;
     if (height > 0) {
-      updateHeightFn(key, height);
+      updateHeightFn(untrack(getKeyFn), height);
     }
-  }
+  };
 
   function updateHeightFn(key, height) {
     // Only store if not already measured (heights are fixed after render)
@@ -227,7 +229,7 @@
   <virtual-scroll-content style="height: {totalHeight}px;">
     <virtual-scroll-items style="transform: translateY({topPadding}px);">
       {#each visibleItems as { index, item, key } (key)}
-        <virtual-scroll-item use:measureHeight={{ key, updateHeightFn }}>
+        <virtual-scroll-item {@attach measureHeight(() => key)}>
           {#if children}
             {@render children({ item, index })}
           {:else}

@@ -1,5 +1,5 @@
 <script>
-  import { onMount } from 'svelte';
+  import { onMount, untrack } from 'svelte';
 
   let {
     items = [],
@@ -8,7 +8,11 @@
     children,
   } = $props();
 
-  function measureHeight(node, { index, updateItemHeight }) {
+  // Takes a function, read untracked, so that scrolling doesn't re-run it for
+  // rows that are already showing
+  const measureHeight = (getIndex) => (node) => {
+    const index = untrack(getIndex);
+
     function measure() {
       const height = node.offsetHeight;
       if (height > 0) {
@@ -21,12 +25,8 @@
 
     measure();
 
-    return {
-      destroy() {
-        resizeObserver.disconnect();
-      },
-    };
-  }
+    return () => resizeObserver.disconnect();
+  };
 
   let start = $state(0);
   let end = $state(0);
@@ -224,7 +224,7 @@
       <div style="height: {topPadding}px;"></div>
     {/if}
     {#each visibleItems as { index, item } (index)}
-      <virtual-scroll-item use:measureHeight={{ index, updateItemHeight }}>
+      <virtual-scroll-item {@attach measureHeight(() => index)}>
         {#if children}
           {@render children({ item, index })}
         {:else}

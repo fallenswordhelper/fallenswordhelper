@@ -1,4 +1,5 @@
 <script>
+  import { untrack } from 'svelte';
   import inventory from '../_dataAccess/export/inventory';
   import calf from '../support/calf';
   import defaults from '../support/dataObj.json';
@@ -110,10 +111,11 @@
   const styleSheet = () =>
     createStyle(entries(inv.items).filter(isInSt).map(itemStyle).join('\n'));
 
-  function highlightSts(node) {
-    if (!inv.items.fshHasST) return;
-    insertElement(node, styleSheet());
-  }
+  // Untracked, so it only runs once and doesn't watch every item
+  const highlightSts = (node) =>
+    untrack(() => {
+      if (inv.items.fshHasST) insertElement(node, styleSheet());
+    });
 </script>
 
 {#await getInv() then}
@@ -130,7 +132,7 @@
       {/each}
       How many:<input bind:value={howMany} class="custominput" type="text" />
     </div>
-    <div use:highlightSts>
+    <div {@attach highlightSts}>
       <SelectInST bind:inSt {dispatchToggle} />
     </div>
     <div>

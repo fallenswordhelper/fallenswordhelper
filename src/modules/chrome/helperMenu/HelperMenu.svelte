@@ -20,7 +20,7 @@
 
 <div
   class={['helper-menu', { 'helper-menu-fixed': isFixed }]}
-  use:maybeDraggable
+  {@attach maybeDraggable}
 >
   <button
     class={['toggle', { 'helper-menu-move': isDraggable }]}
