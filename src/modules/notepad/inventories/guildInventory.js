@@ -48,7 +48,7 @@ const page = {
     untag: (items) => ({ items, text: untagText(items) }),
   },
   searchHint: 'Search name, set, member, type...',
-  storeKey: 'fsh_guildinvmgr', // Shared with the old page
+  storeKey: 'fsh_guildinvmgr',
   title: 'Guild Inventory',
 };
 

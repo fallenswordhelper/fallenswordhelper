@@ -79,11 +79,6 @@
   text-decoration: underline;
   color: blue;
 }
-.dropLink {
-  cursor: pointer;
-  text-decoration: underline;
-  color: red;
-}
 .fshLink {
   cursor: pointer;
   text-decoration: underline;
@@ -120,9 +115,6 @@
 }
 .fshGreen {
   color: green;
-}
-.fshNavy {
-  color: navy;
 }
 .fshMaroon {
   color: maroon;
@@ -318,12 +310,6 @@
 }
 #minibox-allies-list .fshHide {
   display: none;
-}
-
-.fshMoveItem {
-  font-size: xx-small;
-  border: none;
-  height: 11px;
 }
 
 /* Relic */

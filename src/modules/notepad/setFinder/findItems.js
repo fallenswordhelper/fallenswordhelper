@@ -1,4 +1,4 @@
-import { craftHash } from '../inventory/assets';
+import { craftHash } from '../inventories/assets';
 import normalise from './normalise';
 
 const sources = ['worn', 'backpack', 'store', 'member'];

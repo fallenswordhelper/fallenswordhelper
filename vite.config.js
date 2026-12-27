@@ -3,7 +3,7 @@ import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { svelte } from '@sveltejs/vite-plugin-svelte';
 import { defineConfig } from 'vite';
-import { buildFsh, copyDataTablesCss } from './scripts/buildFsh.js';
+import { buildFsh } from './scripts/buildFsh.js';
 import { github, port } from './scripts/config.js';
 import cssoPlugin from './vite/vite-plugin-csso.js';
 import devServerPlugin from './vite/vite-plugin-dev-server.js';
@@ -46,13 +46,6 @@ function generateUserscript(ctx) {
   );
 }
 
-function assetPath(ctx, filename, sourcePath) {
-  if (ctx.isDevServer) {
-    return sourcePath ? JSON.stringify(`${ctx.rootPath}${sourcePath}`) : '""';
-  }
-  return JSON.stringify(`${ctx.assetBase}${filename}`);
-}
-
 export default defineConfig(({ command, mode }) => {
   const ctx = getBuildContext(command, mode);
   const httpsConfig = ctx.isBuild ? undefined : getHttpsConfig();
@@ -67,18 +60,14 @@ export default defineConfig(({ command, mode }) => {
       ctx.isBuild && {
         name: 'fsh-build-files',
         buildStart: () => generateUserscript(ctx),
-        closeBundle: () => copyDataTablesCss(`dist/${ctx.calfPath}`),
       },
     ].filter(Boolean),
 
     define: {
-      defineCalfPath: assetPath(ctx, 'calfSystem.min.css'),
-      defineCalfVer: JSON.stringify(calfVer),
-      defineDataTablesPath: assetPath(
-        ctx,
-        'dataTables.css',
-        'src/styles/dataTables.css',
+      defineCalfPath: JSON.stringify(
+        ctx.isDevServer ? '' : `${ctx.assetBase}calfSystem.min.css`,
       ),
+      defineCalfVer: JSON.stringify(calfVer),
       defineEnvironment: JSON.stringify(
         ctx.isProd ? 'production' : 'development',
       ),

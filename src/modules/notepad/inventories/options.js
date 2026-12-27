@@ -1,6 +1,6 @@
 import deepClone from '../../common/deepClone';
 import { get, set } from '../../system/idb';
-import { defaultOptions, inventoryCheckAll } from '../inventory/assets';
+import { defaultOptions, inventoryCheckAll } from './assets';
 
 const extraDefaults = { search: '', sort: { key: 'name', reverse: false } };
 

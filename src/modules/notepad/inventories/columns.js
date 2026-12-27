@@ -1,6 +1,6 @@
 import alpha from '../../common/alpha';
 import { itemType } from '../../support/constants';
-import { craftHash } from '../inventory/assets';
+import { craftHash } from './assets';
 
 const stat = (key) => (item) => item.stats?.[key] ?? 0;
 

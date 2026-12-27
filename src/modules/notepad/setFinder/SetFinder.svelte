@@ -4,7 +4,7 @@
   import sendEvent from '../../analytics/sendEvent';
   import LinkBtn from '../../common/LinkBtn.svelte';
   import { itemType, rarity } from '../../support/constants';
-  import { craftHash } from '../inventory/assets';
+  import { craftHash } from '../inventories/assets';
   import findItems from './findItems';
   import getItems from './getItems';
   import parseList from './parseList';

@@ -22,7 +22,7 @@
   } from './options';
   import plural from './plural';
 
-  let { page, showOld } = $props();
+  let { page } = $props();
 
   let options = $state.raw(null);
   let items = $state.raw([]);
@@ -269,7 +269,7 @@
 
 <div class="container">
   <div class="title">
-    <h2>{page.title} <sup class="fshRed">beta</sup></h2>
+    <h2>{page.title}</h2>
     <span class="count">
       {#if items.length}
         {addCommas(shown.length)} of {addCommas(items.length)} items
@@ -285,9 +285,6 @@
       type="button"
     >
       Refresh
-    </button>
-    <button class="link" disabled={pending} onclick={showOld} type="button">
-      Old version
     </button>
   </div>
   {#if options}

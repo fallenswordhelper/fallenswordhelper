@@ -63,7 +63,7 @@ const page = {
     send: sendQuestion,
   },
   searchHint: 'Search name, set, folder, type...',
-  storeKey: 'fsh_invmanagernew', // Shared with the old page
+  storeKey: 'fsh_invmanagernew',
   title: 'Inventory Manager',
 };
 

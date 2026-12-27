@@ -13,10 +13,8 @@ enabled = true
   globals = [
     "$",
     "$state",
-    "DataTable",
     "defineCalfPath",
     "defineCalfVer",
-    "defineDataTablesPath",
     "defineEnvironment",
     "defineUserIsDev",
     "defineVersion",

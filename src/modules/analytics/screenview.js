@@ -7,6 +7,6 @@ export default function screenview(funcName) {
   const eventType = `screenview__${funcName}`;
   const lastScreenView = getValue(eventType);
   if (Number.isFinite(lastScreenView) && lastScreenView > oneDayAgo()) return;
-  phEvent(eventType);
+  phEvent(eventType, { beta: getValue('betaOptIn') });
   setValue(eventType, nowSecs());
 }

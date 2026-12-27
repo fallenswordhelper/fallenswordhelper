@@ -1,5 +1,4 @@
 import runDefault from '../../common/runDefault';
-import getValue from '../../system/getValue';
 import buffLog from './loader/buffLog';
 import combatLog from './loader/combatLog';
 import creatureLog from './loader/creatureLog';
@@ -17,22 +16,11 @@ import reliclist from './loader/reliclist';
 const blank = () => {
   if (defineUserIsDev) void runDefault(import('../../notepad/blank')); // skipcq: JS-0098
 };
-const inventory = () => {
-  runDefault(import('../../notepad/inventory/inventory'));
-};
 const guildInventory = () => {
-  if (getValue('betaOptIn')) {
-    void runDefault(import('../../notepad/inventories/guildInventory')); // skipcq: JS-0098
-  } else {
-    inventory();
-  }
+  void runDefault(import('../../notepad/inventories/guildInventory')); // skipcq: JS-0098
 };
 const inventoryManager = () => {
-  if (getValue('betaOptIn')) {
-    void runDefault(import('../../notepad/inventories/inventoryManager')); // skipcq: JS-0098
-  } else {
-    inventory();
-  }
+  void runDefault(import('../../notepad/inventories/inventoryManager')); // skipcq: JS-0098
 };
 const load = () => {
   runDefault(import('../../settings/load'));
