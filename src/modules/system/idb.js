@@ -37,6 +37,17 @@ export async function set(key, val) {
   }
 }
 
+// Nothing else can write in between, not even another tab. fn can't be async.
+export async function update(key, fn) {
+  try {
+    const tx = (await getDb()).transaction('keyval', 'readwrite');
+    const change = async () => tx.store.put(fn(await tx.store.get(key)), key);
+    await Promise.all([change(), tx.done]);
+  } catch (e) {
+    devStdOut(e);
+  }
+}
+
 export async function del(key) {
   try {
     return await (await getDb()).delete('keyval', key);

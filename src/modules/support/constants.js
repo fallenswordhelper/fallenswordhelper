@@ -203,6 +203,7 @@ export const SECONDS_PER_DAY = 86400;
 export const MS_PER_SECOND = 1000;
 export const GUILD_ACTIVITY_BATCH_SIZE = 3;
 export const GUILD_ACTIVITY_UPDATE_INTERVAL = SECONDS_PER_DAY / 4; // Run 4 times per day (every 6 hours)
+export const GUILD_ACTIVITY_RETRY_INTERVAL = 3600; // After a failed profile
 export const MIN_UPDATE_INTERVAL_SECS = 30;
 export const MIN_WAIT_TIME_SECS = 60;
 export const ACTIVE_PLAYER_THRESHOLD_DAYS = 7;

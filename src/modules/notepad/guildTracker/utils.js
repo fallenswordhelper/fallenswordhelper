@@ -7,23 +7,9 @@ import entries from '../../common/entries';
 import formatUtcDateTime from '../../common/formatUtcDateTime';
 import fromEntries from '../../common/fromEntries';
 import keys from '../../common/keys';
-import { get, set } from '../../system/idb';
 import padZ from '../../system/padZ';
-import {
-  act,
-  cur,
-  fshGuildActivity,
-  gxp,
-  lvl,
-  max,
-  utc,
-  vl,
-} from './indexConstants';
-
-export async function getActivity() {
-  const raw = await get(fshGuildActivity);
-  return raw ?? { lastUpdate: 0, members: {} };
-}
+import { getActivity, updateActivity } from './activityStore';
+import { act, cur, gxp, lvl, max, utc, vl } from './indexConstants';
 
 const formatTimestamp = (timestamp) =>
   formatUtcDateTime(new Date(timestamp * 1000));
@@ -83,29 +69,25 @@ export async function downloadFile(translate, type) {
   download(blob, filename);
 }
 
-export async function purgeByUser(selected) {
-  const raw = await getActivity();
-  const lessActivity = {
-    lastUpdate: raw.lastUpdate,
+export function purgeByUser(selected) {
+  return updateActivity((raw) => ({
+    ...raw,
     members: fromEntries(
       entries(raw.members).filter(([key]) => key !== selected),
     ),
-  };
-  set(fshGuildActivity, lessActivity);
+  }));
 }
 
-export async function purgeByDate(dateAsTimestamp) {
-  const raw = await getActivity();
-  const lessActivity = {
-    lastUpdate: raw.lastUpdate,
+export function purgeByDate(dateAsTimestamp) {
+  return updateActivity((raw) => ({
+    ...raw,
     members: fromEntries(
       entries(raw.members).map(([key, val]) => [
         key,
         val.filter((ary) => ary[utc] > dateAsTimestamp),
       ]),
     ),
-  };
-  set(fshGuildActivity, lessActivity);
+  }));
 }
 
 const notFound = (currentMembers) => (user) =>

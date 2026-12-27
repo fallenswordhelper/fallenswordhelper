@@ -1,22 +1,11 @@
-import all from '../../common/all';
 import entries from '../../common/entries';
 import fromEntries from '../../common/fromEntries';
 import isNull from '../../common/isNull';
 import jsonParse from '../../common/jsonParse';
 import numberIsNaN from '../../common/numberIsNaN';
 import uniq from '../../common/uniq';
-import { set } from '../../system/idb';
-import {
-  act,
-  cur,
-  fshGuildActivity,
-  gxp,
-  lvl,
-  max,
-  utc,
-  vl,
-} from './indexConstants';
-import { getActivity } from './utils';
+import { updateActivity } from './activityStore';
+import { act, cur, gxp, lvl, max, utc, vl } from './indexConstants';
 
 const flattenMember = ([name, ary]) => ary.map((rec) => [name, ...rec]);
 
@@ -104,12 +93,12 @@ function buildMembers(combined) {
 }
 
 export default async function fileImport(file, overwrite) {
-  const [raw, fileContent] = await all([getActivity(), file.text()]);
-  const guildFlatActivity = overwrite ? [] : flatten(raw);
-  const [fileUpdate, fileActivity] = processFile(fileContent);
-  const combined = combineActivity(guildFlatActivity, fileActivity);
-  set(fshGuildActivity, {
+  const [fileUpdate, fileActivity] = processFile(await file.text());
+  await updateActivity((raw) => ({
+    ...raw,
     lastUpdate: raw.lastUpdate ?? fileUpdate ?? 0,
-    members: buildMembers(combined),
-  });
+    members: buildMembers(
+      combineActivity(overwrite ? [] : flatten(raw), fileActivity),
+    ),
+  }));
 }

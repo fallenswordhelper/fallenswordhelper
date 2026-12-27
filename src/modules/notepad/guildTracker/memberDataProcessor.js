@@ -2,7 +2,6 @@ import profile from '../../_dataAccess/export/profile';
 import lastActivityToDays from '../../common/lastActivityToDays';
 import {
   ACTIVE_PLAYER_THRESHOLD_DAYS,
-  GUILD_ACTIVITY_UPDATE_INTERVAL,
   SECONDS_PER_DAY,
 } from '../../support/constants';
 import devStdOut from '../../support/devStdOut';
@@ -37,11 +36,6 @@ function createMemberRecord(member, prof, daysSinceActivity) {
   record[created] = now; // Track when record was created
 
   return record;
-}
-
-async function fetchMemberProfile(memberName) {
-  const prof = await profile(memberName, true);
-  return prof?.current_stamina ? prof : null;
 }
 
 function ensureMemberHistory(guildData, memberName) {
@@ -107,31 +101,40 @@ function processMemberDataUpdate(member, prof, history) {
   }
 }
 
-export async function processMemberBatch(batch, guildData) {
-  for (const member of batch) {
-    try {
-      devStdOut(`Guild Tracker: Fetching profile for ${member.name}`);
-      const prof = await fetchMemberProfile(member.name);
-      if (!prof) {
-        devStdOut(`Guild Tracker: No profile data for ${member.name}`);
-        continue;
-      }
-
-      const history = ensureMemberHistory(guildData, member.name);
-      processMemberDataUpdate(member, prof, history);
-    } catch (e) {
-      devStdOut(`Guild Tracker: Failed to fetch ${member.name}: ${e.message}`);
-    }
+async function fetchProfile({ name }) {
+  try {
+    const prof = await profile(name, true);
+    // 0 is fine, they have just used all of their stamina
+    if (Number.isFinite(prof?.current_stamina)) return prof;
+    devStdOut(`Guild Tracker: No profile data for ${name}`);
+  } catch (e) {
+    devStdOut(`Guild Tracker: Failed to fetch ${name}: ${e.message}`);
   }
+  return null;
 }
 
-export function getMembersNeedingUpdate(allMembers, guildData) {
-  return allMembers.filter((member) => {
-    const history = guildData.members[member.name];
-    if (!history || history.length === 0) return true;
+export async function fetchProfiles(batch) {
+  const profiles = [];
+  for (const member of batch) {
+    profiles.push([member, await fetchProfile(member)]);
+  }
+  return profiles;
+}
 
-    const lastRecord = history.at(-1);
-    // Use utc (last verified time) to check if we need to check this member again
-    return realtimeSecs() - lastRecord[utc] > GUILD_ACTIVITY_UPDATE_INTERVAL;
-  });
+// Members we couldn't read are noted, so they don't hold up the others
+export function recordProfiles(guildData, profiles) {
+  const failed = { ...guildData.failed };
+  for (const [member, prof] of profiles) {
+    if (prof) {
+      delete failed[member.name];
+      processMemberDataUpdate(
+        member,
+        prof,
+        ensureMemberHistory(guildData, member.name),
+      );
+    } else {
+      failed[member.name] = realtimeSecs();
+    }
+  }
+  return { ...guildData, failed, lastUpdate: realtimeSecs() };
 }
