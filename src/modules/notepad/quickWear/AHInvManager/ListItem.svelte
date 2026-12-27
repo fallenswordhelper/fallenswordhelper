@@ -5,7 +5,7 @@
   let { data = {} } = $props();
 </script>
 
-<div class="tr" class:odd={data.odd}>
+<div class={['tr', { odd: data.odd }]}>
   <div>{data.searchname}</div>
   <div>
     {#if data.nickname}

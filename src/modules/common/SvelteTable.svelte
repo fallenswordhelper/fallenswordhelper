@@ -368,8 +368,9 @@
               ])}
             >
               {#if col.renderComponent}
-                {@const SvelteComponent =
-                  col.renderComponent.component || col.renderComponent}
+                {const SvelteComponent = $derived(
+                  col.renderComponent.component || col.renderComponent,
+                )}
                 <SvelteComponent
                   {...col.renderComponent.props || {}}
                   {row}

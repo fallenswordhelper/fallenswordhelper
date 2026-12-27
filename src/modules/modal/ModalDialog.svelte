@@ -66,9 +66,7 @@
 <svelte:window onkeydown={handleKeydown} />
 
 <div
-  class="ui-dialog"
-  class:fs-dialog={gameStyle}
-  class:modalVisible
+  class={['ui-dialog', { 'fs-dialog': gameStyle, modalVisible }]}
   role="dialog"
   aria-modal="true"
   bind:this={modal}

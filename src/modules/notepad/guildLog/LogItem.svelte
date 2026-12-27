@@ -88,21 +88,25 @@
 </script>
 
 <div
-  class="row-container"
-  class:not-self={hideNonPlayerGuildLogMessages && notSelf(logEntry)}
-  class:separator={logEntry.index}
+  class={[
+    'row-container',
+    {
+      'not-self': hideNonPlayerGuildLogMessages && notSelf(logEntry),
+      separator: logEntry.index,
+    },
+  ]}
 >
-  <div class:old={logEntry.old} class:new={logEntry.new}>
+  <div class={{ old: logEntry.old, new: logEntry.new }}>
     {#if logEntry.time}
       <i class="fas fa-envelope" aria-hidden="true"></i>
     {/if}
   </div>
-  <div class:old={logEntry.old} class:new={logEntry.new}>
+  <div class={{ old: logEntry.old, new: logEntry.new }}>
     {#if logEntry.time}
       {formatUtcTimestamp(logEntry.time)}
     {/if}
   </div>
-  <div class:old={logEntry.old} class:new={logEntry.new}>
+  <div class={{ old: logEntry.old, new: logEntry.new }}>
     {#each logEntry.msg.text
       .split(/<link=a(\d)><\/link>/)
       .filter(empty) as chunk, x (x)}

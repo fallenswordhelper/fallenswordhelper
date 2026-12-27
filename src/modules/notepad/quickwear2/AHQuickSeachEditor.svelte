@@ -30,7 +30,7 @@
   <div class="textContainer">
     <textarea
       bind:value={current}
-      class:invalid={badJson}
+      class={{ invalid: badJson }}
       onblur={() => {
         badJson = isBad();
       }}

@@ -100,7 +100,7 @@
       <h1>Quest Book</h1>
       <p>
         [
-        <label class:active={!seasonal} class="asLink">
+        <label class={['asLink', { active: !seasonal }]}>
           <input
             type="radio"
             name="seasonal"
@@ -110,7 +110,7 @@
           Normal
         </label>
         &vert;
-        <label class:active={seasonal} class="asLink">
+        <label class={['asLink', { active: seasonal }]}>
           <input
             type="radio"
             name="seasonal"
@@ -136,22 +136,22 @@
       </div>
       <p>
         [
-        <label class="asLink" class:active={status === 'active'}>
+        <label class={['asLink', { active: status === 'active' }]}>
           <input type="radio" bind:group={status} value="active" />
           Active
         </label>
         |
-        <label class="asLink" class:active={status === 'completed'}>
+        <label class={['asLink', { active: status === 'completed' }]}>
           <input type="radio" bind:group={status} value="completed" />
           Complete
         </label>
         |
-        <label class="asLink" class:active={status === 'notStarted'}>
+        <label class={['asLink', { active: status === 'notStarted' }]}>
           <input type="radio" bind:group={status} value="notStarted" />
           Not Started
         </label>
         |
-        <label class="asLink" class:active={status === 'hidden'}>
+        <label class={['asLink', { active: status === 'hidden' }]}>
           <input type="radio" bind:group={status} value="hidden" />
           Hidden
         </label>
@@ -236,14 +236,18 @@
               </td>
               <td>
                 <div
-                  class="fshPercentbar"
-                  class:complete={quest.current_stage === quest.max_stage}
+                  class={[
+                    'fshPercentbar',
+                    { complete: quest.current_stage === quest.max_stage },
+                  ]}
                 >
                   <!-- eslint-disable-next-line no-unused-vars -->
                   {#each Array(quest.max_stage) as _, i (i)}
                     <div
-                      class="fshStage"
-                      class:incomplete={i >= quest.current_stage}
+                      class={[
+                        'fshStage',
+                        { incomplete: i >= quest.current_stage },
+                      ]}
                     ></div>
                   {/each}
                   <div class="percentbar-value">

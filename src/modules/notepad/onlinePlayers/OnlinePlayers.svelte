@@ -139,7 +139,7 @@
   </label>
   <button class="custombutton" onclick={reset} type="button">Reset</button>
 </div>
-<div class="list" class:loading>
+<div class={['list', { loading }]}>
   <table>
     <thead>
       <tr>
@@ -183,7 +183,7 @@
               {player.name}
             </a>
           </td>
-          <td class:lvlHighlight={nearMyLevel(player)}>
+          <td class={{ lvlHighlight: nearMyLevel(player) }}>
             {addCommas(player.level)}
           </td>
           <td>{lastSeen(player.idle)}</td>

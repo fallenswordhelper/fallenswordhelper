@@ -170,7 +170,7 @@
         {#await prm then}
           {#each toExtract as { count, delPending, item_name: name, style, tip }, index (index)}
             <tr>
-              <td class:delPending>
+              <td class={{ delPending }}>
                 {#if count}
                   {#if delPending}
                     <span class="fshSpinner fshSpinner12"></span>
