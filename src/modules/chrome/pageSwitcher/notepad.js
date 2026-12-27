@@ -1,4 +1,5 @@
 import runDefault from '../../common/runDefault';
+import getValue from '../../system/getValue';
 import buffLog from './loader/buffLog';
 import combatLog from './loader/combatLog';
 import creatureLog from './loader/creatureLog';
@@ -19,6 +20,13 @@ const blank = () => {
 const inventory = () => {
   runDefault(import('../../notepad/inventory/inventory'));
 };
+const guildInventory = () => {
+  if (getValue('betaOptIn')) {
+    void runDefault(import('../../notepad/guildInventory/guildInventory')); // skipcq: JS-0098
+  } else {
+    inventory();
+  }
+};
 const load = () => {
   runDefault(import('../../settings/load'));
 };
@@ -26,7 +34,7 @@ const load = () => {
 const notepad = {
   showlogs: { '-': combatLog },
   invmanagernew: { '-': inventory }, // active
-  guildinvmgr: { '-': inventory }, // active
+  guildinvmgr: { '-': guildInventory }, // active
   recipemanager: { '-': recipeMgr },
   auctionsearch: { '-': injectAuctionSearch },
   quicklinkmanager: { '-': quickLinksManager },
