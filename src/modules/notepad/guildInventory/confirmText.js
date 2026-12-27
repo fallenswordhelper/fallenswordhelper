@@ -26,18 +26,22 @@ function move(kind, items) {
   return `Move ${plural(items.length, 'item')} to ${targets[kind]}? ${sources(items)}.${note}`;
 }
 
+const describe = (items) =>
+  items.length === 1 ? items[0].item_name : plural(items.length, 'item');
+
 function untag(items) {
-  const what =
-    items.length === 1 ? items[0].item_name : plural(items.length, 'item');
   // Potions have a level, but the inventory doesn't say what it is
   const known = items.every(({ stats }) => stats?.min_level);
   const levels = items.reduce((a, { stats }) => a + (stats?.min_level ?? 0), 0);
   const cost = known ? addCommas(levels * 100) : '100 x item level in';
-  return `Untag ${what}? Tagging again would cost the guild ${cost} gold.`;
+  return `Untag ${describe(items)}? Tagging again would cost the guild ${cost} gold.`;
 }
 
-export const tagText = ({ item_name: name }, price) =>
-  `Tag ${name}? This costs the guild ${addCommas(price)} gold.`;
+// skipped: how many the game won't tag
+export function tagText(items, price, skipped) {
+  const note = skipped ? ` ${addCommas(skipped)} can't be tagged.` : '';
+  return `Tag ${describe(items)}? This costs the guild ${addCommas(price)} gold.${note}`;
+}
 
 export default function confirmText(kind, items) {
   return kind === 'untag' ? untag(items) : move(kind, items);

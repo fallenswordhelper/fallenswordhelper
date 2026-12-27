@@ -7,7 +7,7 @@
     rarity,
   } from '../../support/constants';
   import { canBeTagged, canBeUntagged, canGoToBp, canGoToGs } from './actions';
-  import { columns } from './columns';
+  import { columns, tagColumn } from './columns';
 
   let { busy, disabled, items, mayTag, mayUntag, onact, onset, onsort, sort } =
     $props();
@@ -45,6 +45,14 @@
   }
 </script>
 
+{#snippet heading(col)}
+  <th aria-sort={ariaSort(col)} class={col.key}>
+    <button onclick={() => onsort(col)} type="button">
+      {col.title}
+    </button><span class="arrow">{arrow(col)}</span>
+  </th>
+{/snippet}
+
 {#snippet action(item, kind, label)}
   <button {disabled} onclick={() => onact(kind, item)} type="button">
     {label}
@@ -63,16 +71,12 @@
     <thead>
       <tr>
         {#each columns as col (col.key)}
-          <th aria-sort={ariaSort(col)} class={col.key}>
-            <button onclick={() => onsort(col)} type="button">
-              {col.title}
-            </button><span class="arrow">{arrow(col)}</span>
-          </th>
+          {@render heading(col)}
         {/each}
         <th class="bp">BP</th>
         <th class="gs">GS</th>
         <th class="wear">W/U</th>
-        <th class="tag">Tag</th>
+        {@render heading(tagColumn)}
       </tr>
     </thead>
     <tbody>

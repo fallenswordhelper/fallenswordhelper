@@ -6,6 +6,7 @@
   import devStdOut from '../../support/devStdOut';
   import addCommas from '../../system/addCommas';
   import {
+    canBeTagged,
     canBeUntagged,
     canGoToBp,
     canGoToGs,
@@ -30,7 +31,7 @@
   } from './options';
   import plural from './plural';
   import tagPermissions from './tagPermissions';
-  import tagPrice from './tagPrice';
+  import tagPrices from './tagPrices';
 
   let { showOld } = $props();
 
@@ -56,11 +57,12 @@
   let stale = false; // The game changed something it didn't tell us about
   let actions = 0;
 
-  const limit = $derived(howMany > 0 ? Math.ceil(howMany) : Infinity);
+  const limit = $derived(howMany ? Math.ceil(howMany) : Infinity);
   // The first ones in the list that the button can act on
   const pick = (test) => shown.filter(test).slice(0, limit);
   const forBp = $derived(pick(canGoToBp));
   const forGs = $derived(pick(canGoToGs));
+  const forTag = $derived(mayTag ? pick(canBeTagged) : []);
   const forUntag = $derived(mayUntag ? pick(canBeUntagged) : []);
   const forRepair = $derived(items.filter(needsRepair));
 
@@ -107,7 +109,10 @@
     const update = (item) => {
       if (!updates.has(item.key)) return [item];
       const values = updates.get(item.key);
-      return values ? [makeItem(ctx, { ...item, ...values })] : [];
+      if (!values) return [];
+      const changed = makeItem(ctx, { ...item, ...values });
+      // An untagged item belongs to whoever takes it from the guild store
+      return changed.isTagged || changed.inStore ? [changed] : [];
     };
     items = items.flatMap(update);
     shown = shown.flatMap(update);
@@ -135,6 +140,11 @@
     } catch (e) {
       devStdOut(e); // The next action or refresh will try again
     }
+  }
+
+  function settle() {
+    pending -= 1;
+    if (stale && !pending) void catchUp(); // skipcq: JS-0098
   }
 
   async function runSteps(steps) {
@@ -170,37 +180,55 @@
         problem = 'The game did not reply. Refresh to see what changed.';
       }
       keys.forEach((key) => busy.delete(key));
-      pending -= 1;
-      if (stale && !pending) void catchUp(); // skipcq: JS-0098
+      settle();
     });
     return queue;
   }
 
-  async function askToTag(item) {
-    busy.add(item.key);
-    const price = await tagPrice(item.inv_id).catch(devStdOut);
-    busy.delete(item.key);
-    if (price === undefined) {
-      problem = `${item.item_name}: the game has no tagging price for this item.`;
-      return false;
+  // Resolves to the items to tag, as the game won't tag everything
+  async function askToTag(targets) {
+    const prices = await tagPrices().catch(devStdOut);
+    if (!prices) {
+      problem = "Couldn't get the tagging prices from the game.";
+      return [];
     }
-    return confirm(tagText(item, price));
+    const priced = targets.filter(({ inv_id: id }) => prices.has(id));
+    if (!priced.length) {
+      problem = `The game won't tag ${targets.length === 1 ? targets[0].item_name : 'any of these'}.`;
+      return [];
+    }
+    const total = priced.reduce((a, { inv_id: id }) => a + prices.get(id), 0);
+    const skipped = targets.length - priced.length;
+    return (await confirm(tagText(priced, total, skipped))) ? priced : [];
   }
 
-  const questions = {
-    tag: askToTag,
-    untag: (item) => confirm(confirmText('untag', [item])),
-  };
+  // Nothing else can start while the player is being asked
+  async function ask(kind, targets) {
+    clearMessage();
+    pending += 1;
+    targets.forEach(({ key }) => busy.add(key));
+    const approved =
+      kind === 'tag'
+        ? await askToTag(targets)
+        : (await confirm(confirmText(kind, targets))) && targets;
+    targets.forEach(({ key }) => busy.delete(key));
+    settle();
+    return approved || [];
+  }
 
   async function act(kind, item) {
     clearMessage();
-    if (questions[kind] && !(await questions[kind](item))) return;
+    if (['tag', 'untag'].includes(kind)) {
+      const approved = await ask(kind, [item]);
+      if (!approved.length) return;
+    }
     sendEvent('Guild Inventory', kind);
     await enqueue(kind, [item]);
   }
 
-  async function actOnAll(kind, targets, event = `${kind} all`) {
-    if (!(await confirm(confirmText(kind, targets)))) return;
+  async function actOnAll(kind, shownItems, event = `${kind} all`) {
+    const targets = await ask(kind, shownItems);
+    if (!targets.length) return;
     sendEvent('Guild Inventory', event);
     bulk = { done: 0, stopping: false, total: targets.length };
     await enqueue(kind, targets);
@@ -210,6 +238,12 @@
       done === total
         ? `Done: ${plural(done, 'item')}.`
         : `Stopped after ${addCommas(done)} of ${plural(total, 'item')}.`;
+  }
+
+  // Stepping down from 1 empties the box, which means all
+  function setHowMany({ currentTarget: box }) {
+    howMany = box.valueAsNumber > 0 ? box.valueAsNumber : null;
+    if (!howMany) box.value = '';
   }
 
   function sortBy({ desc = false, key }) {
@@ -366,16 +400,20 @@
         <label>
           First
           <input
-            bind:value={howMany}
-            min="1"
+            min="0"
             onchange={() => sendEvent('Guild Inventory', 'How many')}
+            oninput={setHowMany}
             placeholder="all"
             type="number"
+            value={howMany}
           />
           shown:
         </label>
         {@render bulkButton('To BP', 'bp', forBp)}
         {@render bulkButton('To GS', 'gs', forGs)}
+        {#if mayTag}
+          {@render bulkButton('Tag', 'tag', forTag)}
+        {/if}
         {#if mayUntag}
           {@render bulkButton('Untag', 'untag', forUntag)}
         {/if}

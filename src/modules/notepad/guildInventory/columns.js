@@ -26,11 +26,20 @@ export const columns = [
   { key: 'dur', title: 'Du%', value: (item) => item.dur ?? -1 },
 ];
 
+// Comes after the buttons. The first click sorts untagged items to the top.
+export const tagColumn = {
+  key: 'tag',
+  title: 'Tag',
+  value: ({ isTagged }) => Number(isTagged),
+};
+
+const sortable = [...columns, tagColumn];
+
 const compare = (a, b) => (typeof a === 'string' ? alpha(a, b) : a - b);
 const byName = (a, b) => alpha(a.item_name, b.item_name);
 
 export function sortItems(items, { key, reverse }) {
-  const { value } = columns.find((col) => col.key === key) ?? columns[0];
+  const { value } = sortable.find((col) => col.key === key) ?? columns[0];
   const direction = reverse ? -1 : 1;
   return [...items].sort(
     (a, b) => compare(value(a), value(b)) * direction || byName(a, b),
