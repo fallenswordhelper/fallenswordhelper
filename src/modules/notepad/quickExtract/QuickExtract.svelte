@@ -86,11 +86,14 @@
   let lastMsg;
 
   function success(json) {
-    if (!json?.s && lastMsg !== json?.e?.message) {
-      lastMsg = json?.e?.message;
-      results = [...results, json?.e?.message];
+    if (json?.s) return true;
+    // A failure can come back without a message
+    const msg = json?.e?.message ?? '<The item could not be extracted.';
+    if (lastMsg !== msg) {
+      lastMsg = msg;
+      results = [...results, msg];
     }
-    return json?.s;
+    return false;
   }
 
   async function ajaxExtract(invId) {

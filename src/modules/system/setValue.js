@@ -1,9 +1,15 @@
 import isBoolean from '../common/isBoolean';
 import isString from '../common/isString';
 import { GMSTORAGE_PATH } from '../support/constants';
+import devStdOut from '../support/devStdOut';
 
 function storItem(name, type, value) {
-  window.localStorage.setItem(GMSTORAGE_PATH + name, type + value);
+  try {
+    window.localStorage.setItem(GMSTORAGE_PATH + name, type + value);
+  } catch (e) {
+    // Usually the player's storage is full, which FSH can't do anything about
+    devStdOut(e);
+  }
 }
 
 const cold = [

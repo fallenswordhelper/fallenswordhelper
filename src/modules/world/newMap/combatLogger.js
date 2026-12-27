@@ -4,8 +4,9 @@ import getValue from '../../system/getValue';
 import { combatLogAdd } from '../../system/idbLogger';
 
 // The server leaves out player fields that haven't changed, buffs included,
-// so fall back to the game's store, which still holds the current list.
-const currentBuffs = (data) => data.player?.buffs ?? GameData.player().buffs;
+// so fall back to the game's store, which usually holds the current list.
+const currentBuffs = (data) =>
+  data.player?.buffs ?? GameData.player()?.buffs ?? [];
 
 function processCombatResponse(data) {
   combatLogAdd({
