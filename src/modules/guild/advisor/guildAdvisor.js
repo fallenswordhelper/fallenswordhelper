@@ -1,4 +1,3 @@
-import getMembrList from '../../ajax/getMembrList';
 import sendEvent from '../../analytics/sendEvent';
 import createAnchor from '../../common/cElement/createAnchor';
 import createSpan from '../../common/cElement/createSpan';
@@ -36,11 +35,6 @@ function showLastEightDays(list) {
   return lastEightDays(list, note);
 }
 
-async function showMembers(list) {
-  const membrList = await getMembrList(false);
-  if (membrList) addMembers(list, membrList);
-}
-
 export default async function guildAdvisor() {
   if (jQueryNotPresent() || !currentGuildId()) return;
   const list = getElementsByTagName('table', pcc())[1];
@@ -50,7 +44,7 @@ export default async function guildAdvisor() {
   if (!isWeekly) lastEightDaysLink();
   const redraw = await advisorTable(list);
   await Promise.all([
-    showMembers(list).then(redraw),
+    addMembers(list).then(redraw),
     isWeekly && showLastEightDays(list).then(redraw),
   ]);
 }

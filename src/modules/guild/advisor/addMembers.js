@@ -1,10 +1,11 @@
+import ranksView from '../../_dataAccess/fallbacks/ranksView';
 import createAnchor from '../../common/cElement/createAnchor';
 import { playerIdUrl } from '../../support/constants';
 import { memberName } from './advisorTable';
 
-function addMember(membrList, row) {
+function addMember(members, row) {
   const name = memberName(row);
-  const member = membrList[name];
+  const member = members.get(name);
   if (!member) return;
   const [nameCell, lvlCell, rankCell] = row.cells;
   const link = createAnchor({
@@ -13,11 +14,16 @@ function addMember(membrList, row) {
   });
   (nameCell.querySelector('font') ?? nameCell).replaceChildren('\u00A0', link);
   lvlCell.firstElementChild.textContent = member.level;
-  const rank = member.rank_name.trim();
-  rankCell.firstElementChild.textContent = rank;
-  rankCell.title = rank;
+  rankCell.firstElementChild.textContent = member.rank;
+  rankCell.title = member.rank;
 }
 
-export default function addMembers(list, membrList) {
-  [...list.tBodies[0].rows].forEach((row) => addMember(membrList, row));
+// From the guild page, as the member export has the wrong rank for the founder
+export default async function addMembers(list) {
+  const ranks = await ranksView();
+  if (!ranks.s) return;
+  const members = new Map(
+    ranks.r.flatMap((rank) => rank.members).map((m) => [m.name, m]),
+  );
+  [...list.tBodies[0].rows].forEach((row) => addMember(members, row));
 }
