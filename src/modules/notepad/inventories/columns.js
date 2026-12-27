@@ -8,8 +8,7 @@ const stat = (key) => (item) => item.stats?.[key] ?? 0;
 export const columns = [
   { key: 'name', title: 'Name', value: (item) => item.item_name },
   { desc: true, key: 'level', title: 'Lvl', value: stat('min_level') },
-  // The guild store sorts after the members
-  { key: 'where', title: 'Where', value: (i) => (i.inStore ? '~' : i.where) },
+  { key: 'where', title: 'Where', value: (item) => item.whereOrder },
   { key: 'type', title: 'Type', value: (item) => itemType[item.type] ?? '' },
   { desc: true, key: 'attack', title: 'Att', value: stat('attack') },
   { desc: true, key: 'defense', title: 'Def', value: stat('defense') },

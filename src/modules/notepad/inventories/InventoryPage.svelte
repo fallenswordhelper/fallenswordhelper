@@ -5,20 +5,11 @@
   import confirm from '../../modal/confirm.svelte';
   import devStdOut from '../../support/devStdOut';
   import addCommas from '../../system/addCommas';
-  import {
-    canBeTagged,
-    canBeUntagged,
-    canGoToBp,
-    canGoToGs,
-    needsRepair,
-    plans,
-  } from './actions';
+  import { plans } from './actions';
   import { sortItems } from './columns';
-  import confirmText, { tagText } from './confirmText';
   import FilterButtons from './FilterButtons.svelte';
   import filterItems from './filterItems';
   import ItemTable from './ItemTable.svelte';
-  import loadItems from './loadItems';
   import makeItem from './makeItem';
   import {
     allChecked,
@@ -30,10 +21,8 @@
     saveOptions,
   } from './options';
   import plural from './plural';
-  import tagPermissions from './tagPermissions';
-  import tagPrices from './tagPrices';
 
-  let { showOld } = $props();
+  let { page, showOld } = $props();
 
   let options = $state.raw(null);
   let items = $state.raw([]);
@@ -43,8 +32,8 @@
   let loading = $state(true);
   let problem = $state('');
   let status = $state('');
-  let mayTag = $state(false);
-  let mayUntag = $state(false);
+  let folders = $state.raw([]); // Only for the player's own items
+  let may = $state.raw({});
   let bulk = $state(null);
   let pending = $state(0);
   let howMany = $state(null); // An empty box means all of them
@@ -60,11 +49,13 @@
   const limit = $derived(howMany ? Math.ceil(howMany) : Infinity);
   // The first ones in the list that the button can act on
   const pick = (test) => shown.filter(test).slice(0, limit);
-  const forBp = $derived(pick(canGoToBp));
-  const forGs = $derived(pick(canGoToGs));
-  const forTag = $derived(mayTag ? pick(canBeTagged) : []);
-  const forUntag = $derived(mayUntag ? pick(canBeUntagged) : []);
-  const forRepair = $derived(items.filter(needsRepair));
+  const allowed = (list) => list.filter((x) => !x.may || may[x.may]);
+  const bulkButtons = $derived(
+    allowed(page.bulk).map((x) => ({ ...x, targets: pick(x.can) })),
+  );
+  const cells = $derived(allowed(page.cells));
+
+  const track = (event) => sendEvent(page.title, event);
 
   function clearMessage() {
     problem = '';
@@ -77,9 +68,9 @@
 
   function change(event, values) {
     clearMessage();
-    sendEvent('Guild Inventory', event);
+    track(event);
     options = { ...options, ...values };
-    saveOptions(options);
+    saveOptions(page.storeKey, options);
     show();
     table?.toTop();
   }
@@ -88,7 +79,8 @@
     loading = true;
     clearMessage();
     try {
-      ({ ctx, items } = await loadItems());
+      ({ ctx, items } = await page.load());
+      folders = ctx.folders ?? [];
       stale = false;
       show();
     } catch (e) {
@@ -99,9 +91,9 @@
   }
 
   onMount(async () => {
-    options = await loadOptions();
+    options = await loadOptions(page.storeKey);
     await load();
-    if (ctx) ({ mayTag, mayUntag } = await tagPermissions(ctx.me));
+    if (ctx) may = await page.getMay(ctx.me);
   });
 
   function patch(changes) {
@@ -111,8 +103,7 @@
       const values = updates.get(item.key);
       if (!values) return [];
       const changed = makeItem(ctx, { ...item, ...values });
-      // An untagged item belongs to whoever takes it from the guild store
-      return changed.isTagged || changed.inStore ? [changed] : [];
+      return page.belongs(changed) ? [changed] : [];
     };
     items = items.flatMap(update);
     shown = shown.flatMap(update);
@@ -122,7 +113,7 @@
   async function catchUp() {
     const started = actions;
     try {
-      const fresh = await loadItems();
+      const fresh = await page.load();
       // Someone clicked meanwhile, so this may be out of date already
       if (started !== actions || loading) return;
       stale = false;
@@ -164,7 +155,8 @@
     }
   }
 
-  function enqueue(kind, targets) {
+  // extra: what else the action needs, such as which folder
+  function enqueue(kind, targets, extra) {
     pending += 1;
     actions += 1;
     clearMessage();
@@ -173,7 +165,8 @@
     queue = queue.then(async () => {
       try {
         // Looked up now, as an earlier action may have changed them
-        await runSteps(plans[kind](items.filter(({ key }) => keys.has(key))));
+        const current = items.filter(({ key }) => keys.has(key));
+        await runSteps(plans[kind](current, extra));
       } catch (e) {
         devStdOut(e);
         stale = true;
@@ -185,59 +178,66 @@
     return queue;
   }
 
-  // Resolves to the items to tag, as the game won't tag everything
-  async function askToTag(targets) {
-    const prices = await tagPrices().catch(devStdOut);
-    if (!prices) {
-      problem = "Couldn't get the tagging prices from the game.";
-      return [];
+  async function putQuestion(kind, targets, extra) {
+    try {
+      const question = await page.questions[kind](targets, extra);
+      if (question.problem) problem = question.problem;
+      else if (await confirm(question.text)) return question.items;
+    } catch (e) {
+      devStdOut(e);
+      problem = 'The game did not reply.';
     }
-    const priced = targets.filter(({ inv_id: id }) => prices.has(id));
-    if (!priced.length) {
-      problem = `The game won't tag ${targets.length === 1 ? targets[0].item_name : 'any of these'}.`;
-      return [];
-    }
-    const total = priced.reduce((a, { inv_id: id }) => a + prices.get(id), 0);
-    const skipped = targets.length - priced.length;
-    return (await confirm(tagText(priced, total, skipped))) ? priced : [];
+    return [];
   }
 
-  // Nothing else can start while the player is being asked
-  async function ask(kind, targets) {
+  // Resolves to the items the player agreed to.
+  // Nothing else can start while they are being asked.
+  async function ask(kind, targets, extra) {
     clearMessage();
     pending += 1;
     targets.forEach(({ key }) => busy.add(key));
-    const approved =
-      kind === 'tag'
-        ? await askToTag(targets)
-        : (await confirm(confirmText(kind, targets))) && targets;
+    const agreed = await putQuestion(kind, targets, extra);
     targets.forEach(({ key }) => busy.delete(key));
     settle();
-    return approved || [];
+    return agreed;
   }
 
-  async function act(kind, item) {
+  async function act(kind, item, extra) {
     clearMessage();
-    if (['tag', 'untag'].includes(kind)) {
-      const approved = await ask(kind, [item]);
-      if (!approved.length) return;
+    if (page.askFirst.includes(kind)) {
+      const agreed = await ask(kind, [item], extra);
+      if (!agreed.length) return;
     }
-    sendEvent('Guild Inventory', kind);
-    await enqueue(kind, [item]);
+    track(kind);
+    await enqueue(kind, [item], extra);
   }
 
-  async function actOnAll(kind, shownItems, event = `${kind} all`) {
-    const targets = await ask(kind, shownItems);
+  async function actOnAll({ event, extra, kind, targets: offered }) {
+    const targets = await ask(kind, offered, extra);
     if (!targets.length) return;
-    sendEvent('Guild Inventory', event);
+    track(event ?? `${kind} all`);
     bulk = { done: 0, stopping: false, total: targets.length };
-    await enqueue(kind, targets);
+    await enqueue(kind, targets, extra);
     const { done, total } = bulk;
     bulk = null;
     status =
       done === total
         ? `Done: ${plural(done, 'item')}.`
         : `Stopped after ${addCommas(done)} of ${plural(total, 'item')}.`;
+  }
+
+  async function allToFolder({ currentTarget: select }) {
+    const folder = folders.find(({ id }) => id === Number(select.value));
+    select.value = '';
+    const targets = pick(
+      (item) => !item.equipped && item.folder_id !== folder.id,
+    );
+    if (targets.length) {
+      await actOnAll({ extra: folder, kind: 'folder', targets });
+    } else {
+      clearMessage();
+      problem = `There is nothing here to move to ${folder.name}.`;
+    }
   }
 
   // Stepping down from 1 empties the box, which means all
@@ -256,20 +256,20 @@
     change(event, { checkedElements });
 </script>
 
-{#snippet bulkButton(label, kind, targets, event)}
+{#snippet bulkButton(button)}
   <button
     class="custombutton"
-    disabled={!targets.length || pending || loading}
-    onclick={() => actOnAll(kind, targets, event)}
+    disabled={!button.targets.length || pending || loading}
+    onclick={() => actOnAll(button)}
     type="button"
   >
-    {label} ({addCommas(targets.length)})
+    {button.label} ({addCommas(button.targets.length)})
   </button>
 {/snippet}
 
 <div class="container">
   <div class="title">
-    <h2>Guild Inventory <sup class="fshRed">beta</sup></h2>
+    <h2>{page.title} <sup class="fshRed">beta</sup></h2>
     <span class="count">
       {#if items.length}
         {addCommas(shown.length)} of {addCommas(items.length)} items
@@ -279,7 +279,7 @@
       class="link"
       disabled={loading || pending}
       onclick={() => {
-        sendEvent('Guild Inventory', 'Refresh');
+        track('Refresh');
         void load(); // skipcq: JS-0098
       }}
       type="button"
@@ -297,7 +297,7 @@
           aria-label="Search"
           bind:this={searchBox}
           oninput={(e) => change('Search', { search: e.currentTarget.value })}
-          placeholder="Search name, set, member, type..."
+          placeholder={page.searchHint}
           type="search"
           value={options.search}
         />
@@ -389,7 +389,7 @@
           class="custombutton"
           disabled={bulk.stopping}
           onclick={() => {
-            sendEvent('Guild Inventory', 'Stop');
+            track('Stop');
             bulk.stopping = true;
           }}
           type="button"
@@ -401,7 +401,7 @@
           First
           <input
             min="0"
-            onchange={() => sendEvent('Guild Inventory', 'How many')}
+            onchange={() => track('How many')}
             oninput={setHowMany}
             placeholder="all"
             type="number"
@@ -409,17 +409,30 @@
           />
           shown:
         </label>
-        {@render bulkButton('To BP', 'bp', forBp)}
-        {@render bulkButton('To GS', 'gs', forGs)}
-        {#if mayTag}
-          {@render bulkButton('Tag', 'tag', forTag)}
+        {#each bulkButtons as button (button.kind)}
+          {@render bulkButton(button)}
+        {/each}
+        {#if folders.length}
+          <select
+            aria-label="Move all shown to a folder"
+            disabled={!shown.length || pending || loading}
+            onchange={allToFolder}
+          >
+            <option value="">To folder...</option>
+            {#each folders as { id, name } (id)}
+              <option value={id}>{name}</option>
+            {/each}
+          </select>
         {/if}
-        {#if mayUntag}
-          {@render bulkButton('Untag', 'untag', forUntag)}
+        {#if page.bulkAll}
+          <span class="repair">
+            {@render bulkButton({
+              ...page.bulkAll,
+              event: page.bulkAll.label,
+              targets: items.filter(page.bulkAll.can),
+            })}
+          </span>
         {/if}
-        <span class="repair">
-          {@render bulkButton('Take to repair', 'bp', forRepair, 'Repair')}
-        </span>
       {/if}
     </div>
     <div class="message" role="status">
@@ -432,20 +445,22 @@
       {#if loading}
         <div class="loading-box" role="status">
           <div class="fshSpinner fshSpinner64"></div>
-          Loading guild items...
+          {page.loadingText}
         </div>
       {/if}
       <ItemTable
         bind:this={table}
         {busy}
+        {cells}
         disabled={Boolean(bulk) || loading}
+        {folders}
         items={shown}
-        {mayTag}
-        {mayUntag}
+        {may}
         onact={act}
         onset={(name) => change('Set', { search: `"${name}"` })}
         onsort={sortBy}
         sort={options.sort}
+        title={page.title}
       />
     </div>
   {/if}
@@ -502,7 +517,8 @@
   .clear:hover {
     color: #c00;
   }
-  input {
+  input,
+  select {
     font: inherit;
   }
   input[type='number'] {

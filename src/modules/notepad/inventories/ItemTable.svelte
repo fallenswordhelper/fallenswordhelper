@@ -6,11 +6,21 @@
     playerIdUrl,
     rarity,
   } from '../../support/constants';
-  import { canBeTagged, canBeUntagged, canGoToBp, canGoToGs } from './actions';
-  import { columns, tagColumn } from './columns';
+  import { columns } from './columns';
 
-  let { busy, disabled, items, mayTag, mayUntag, onact, onset, onsort, sort } =
-    $props();
+  let {
+    busy,
+    cells,
+    disabled,
+    folders,
+    items,
+    may,
+    onact,
+    onset,
+    onsort,
+    sort,
+    title,
+  } = $props();
 
   // Every row is the same height, so only the ones on screen need drawing
   const rowHeight = 20;
@@ -25,10 +35,9 @@
     Math.min(items.length, Math.ceil((top + height) / rowHeight) + spare),
   );
   const visible = $derived(items.slice(start, end));
-  const width = columns.length + 4;
+  const width = $derived(columns.length + cells.length);
 
   const stats = ['attack', 'defense', 'armor', 'damage', 'hp'];
-  const usable = [10, 11, 15];
 
   function arrow({ key }) {
     if (key !== sort.key) return '';
@@ -53,10 +62,50 @@
   </th>
 {/snippet}
 
-{#snippet action(item, kind, label)}
-  <button {disabled} onclick={() => onact(kind, item)} type="button">
-    {label}
-  </button>
+{#snippet lastCell(content, item)}
+  <td>
+    {#if content?.kind}
+      <button
+        {disabled}
+        onclick={() => onact(content.kind, item)}
+        type="button"
+      >
+        {content.label}
+      </button>
+    {:else}
+      {content?.label}
+    {/if}
+  </td>
+{/snippet}
+
+{#snippet where(item)}
+  {#if folders.length && !item.equipped && !busy.has(item.key)}
+    <td>
+      <select
+        aria-label="Folder"
+        title="Move to another folder"
+        {disabled}
+        onchange={(e) =>
+          onact('folder', item, { id: Number(e.currentTarget.value) })}
+        value={item.folder_id}
+      >
+        {#each folders as { id, name } (id)}
+          <option value={id}>{name}</option>
+        {/each}
+      </select>
+    </td>
+  {:else if folders.length || item.inStore}
+    <td>{item.where}</td>
+  {:else}
+    <td title={item.equipped ? `${item.where} is wearing it` : null}>
+      <a
+        href="{playerIdUrl}{item.player_id}"
+        onclick={() => sendEvent(title, 'player click')}
+      >
+        {item.where}
+      </a>
+    </td>
+  {/if}
 {/snippet}
 
 <div
@@ -67,16 +116,19 @@
     top = viewport.scrollTop;
   }}
 >
-  <table aria-rowcount={items.length + 1}>
+  <table aria-rowcount={items.length + 1} class={{ folders: folders.length }}>
     <thead>
       <tr>
         {#each columns as col (col.key)}
           {@render heading(col)}
         {/each}
-        <th class="bp">BP</th>
-        <th class="gs">GS</th>
-        <th class="wear">W/U</th>
-        {@render heading(tagColumn)}
+        {#each cells as col (col.key)}
+          {#if col.value}
+            {@render heading(col)}
+          {:else}
+            <th class={col.key}>{col.title}</th>
+          {/if}
+        {/each}
       </tr>
     </thead>
     <tbody>
@@ -100,7 +152,7 @@
                 class="tip-dynamic"
                 data-tipped={item.tip}
                 href="{ahSearchUrl}{encodeURIComponent(item.item_name)}"
-                onclick={() => sendEvent('Guild Inventory', 'AH search')}
+                onclick={() => sendEvent(title, 'AH search')}
               >
                 {item.item_name}
               </a>
@@ -117,18 +169,7 @@
             </div>
           </td>
           <td class="num">{item.stats?.min_level}</td>
-          <td title={item.equipped ? `${item.where} is wearing it` : null}>
-            {#if item.inStore}
-              Guild Store
-            {:else}
-              <a
-                href="{playerIdUrl}{item.player_id}"
-                onclick={() => sendEvent('Guild Inventory', 'player click')}
-              >
-                {item.where}
-              </a>
-            {/if}
-          </td>
+          {@render where(item)}
           <td>{itemType[item.type]}</td>
           {#each stats as key (key)}
             <td class="num">{item.stats?.[key]}</td>
@@ -137,32 +178,13 @@
           <td>{item.craftAbbr}</td>
           <td class="num">{item.dur}</td>
           {#if busy.has(item.key)}
-            <td class="spin" colspan="4">
+            <td class="spin" colspan={cells.length}>
               <span class="fshSpinner fshSpinner12"></span>
             </td>
           {:else}
-            <td>
-              {#if canGoToBp(item)}{@render action(item, 'bp', 'BP')}{/if}
-            </td>
-            <td>
-              {#if canGoToGs(item)}{@render action(item, 'gs', 'GS')}{/if}
-            </td>
-            <td>
-              {#if item.isGear && !(item.isMine && item.equipped)}
-                {@render action(item, 'wear', 'Wear')}
-              {:else if usable.includes(item.type)}
-                {@render action(item, 'use', 'Use')}
-              {/if}
-            </td>
-            <td>
-              {#if mayUntag && canBeUntagged(item)}
-                {@render action(item, 'untag', 'Untag')}
-              {:else if mayTag && canBeTagged(item)}
-                {@render action(item, 'tag', 'Tag')}
-              {:else}
-                {item.isTagged ? 'Yes' : 'No'}
-              {/if}
-            </td>
+            {#each cells as { cell, key } (key)}
+              {@render lastCell(cell(item, may), item)}
+            {/each}
           {/if}
         </tr>
       {/each}
@@ -236,6 +258,9 @@
   .where {
     width: 72px;
   }
+  .folders .where {
+    width: 62px;
+  }
   .type {
     width: 48px;
   }
@@ -258,6 +283,29 @@
   }
   .tag {
     width: 32px;
+  }
+  .drop,
+  .send {
+    width: 30px;
+  }
+  select {
+    appearance: none;
+    background: transparent;
+    border: 0;
+    color: #00c;
+    cursor: pointer;
+    font: inherit;
+    padding: 0;
+    text-decoration: underline;
+    text-overflow: ellipsis;
+    width: 100%;
+  }
+  select:disabled {
+    color: #777;
+  }
+  option {
+    background: #fff;
+    color: #000;
   }
   .name {
     align-items: center;

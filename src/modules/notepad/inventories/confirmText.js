@@ -20,7 +20,7 @@ function sources(items) {
     .join(', ');
 }
 
-function move(kind, items) {
+export function moveText(kind, items) {
   const worn = items.filter(({ equipped }) => equipped).length;
   const note = worn ? ` ${addCommas(worn)} of them being worn.` : '';
   return `Move ${plural(items.length, 'item')} to ${targets[kind]}? ${sources(items)}.${note}`;
@@ -29,7 +29,7 @@ function move(kind, items) {
 const describe = (items) =>
   items.length === 1 ? items[0].item_name : plural(items.length, 'item');
 
-function untag(items) {
+export function untagText(items) {
   // Potions have a level, but the inventory doesn't say what it is
   const known = items.every(({ stats }) => stats?.min_level);
   const levels = items.reduce((a, { stats }) => a + (stats?.min_level ?? 0), 0);
@@ -43,6 +43,14 @@ export function tagText(items, price, skipped) {
   return `Tag ${describe(items)}? This costs the guild ${addCommas(price)} gold.${note}`;
 }
 
-export default function confirmText(kind, items) {
-  return kind === 'untag' ? untag(items) : move(kind, items);
+export const folderText = (items, { name }) =>
+  `Move ${describe(items)} to ${name}?`;
+
+// Warns, as this is the player's own property
+export function giveText(items) {
+  const own = items.filter(({ isTagged }) => !isTagged).length;
+  const note = own
+    ? ` ${addCommas(own)} not tagged, so any member can take and keep them.`
+    : '';
+  return `Move ${describe(items)} to ${targets.gs}?${note}`;
 }
