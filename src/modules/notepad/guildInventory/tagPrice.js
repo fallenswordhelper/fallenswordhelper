@@ -13,6 +13,6 @@ export default async function tagPrice(invId) {
   const checkbox = doc.querySelector(
     `input[name="tagIndex[]"][value="${invId}"]`,
   );
-  const price = checkbox?.outerHTML.match(/updateTagPrice\(this,\s*(\d+)\)/);
+  const price = /updateTagPrice\(this,\s*(\d+)\)/.exec(checkbox?.outerHTML);
   return price ? Number(price[1]) : undefined;
 }

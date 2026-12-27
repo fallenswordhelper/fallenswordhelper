@@ -71,7 +71,7 @@ async function setTags(items, subcmd2, guildTag) {
 const tag = (ctx, items) => setTags(items, 'doaddtags', ctx.guildId);
 const untag = (_ctx, items) => setTags(items, 'doremovetags', -1);
 
-async function toMyBackpack(ctx, item) {
+function toMyBackpack(ctx, item) {
   if (item.isMine) return { changes: [[item, {}]] };
   return item.inStore ? take(ctx, [item]) : recallToBp(ctx, [item]);
 }
