@@ -1,5 +1,5 @@
 import runDefault from '../../../common/runDefault';
 
 export default function playerLog() {
-  runDefault(import('../../../notepad/playerLog/mountPlayerLog.svelte'));
+  void runDefault(import('../../../notepad/playerLog/mountPlayerLog.svelte')); // skipcq: JS-0098
 }
