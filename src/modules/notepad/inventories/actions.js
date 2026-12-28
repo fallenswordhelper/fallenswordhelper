@@ -79,7 +79,6 @@ function toMyBackpack(ctx, item) {
   return item.inStore ? take(ctx, [item]) : recallToBp(ctx, [item]);
 }
 
-// Wear or use, fetching the item first when someone else has it
 async function fetchThen(ctx, item, fn, onSuccess) {
   const got = await toMyBackpack(ctx, item);
   if (!got.changes.length) return got;
@@ -95,7 +94,6 @@ const gone = () => null;
 const wear = (ctx, [item]) => fetchThen(ctx, item, daEquipItem, worn);
 const use = (ctx, [item]) => fetchThen(ctx, item, daUseItem, gone);
 
-// For requests where the items are gone afterwards
 const lose = (fn) => async (_ctx, items) => {
   const json = await fn(items.map(({ inv_id: id }) => id));
   if (!json?.s) return failed(json);

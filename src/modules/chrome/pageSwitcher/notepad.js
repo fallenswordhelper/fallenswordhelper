@@ -28,8 +28,8 @@ const load = () => {
 
 const notepad = {
   showlogs: { '-': combatLog },
-  invmanagernew: { '-': inventoryManager }, // active
-  guildinvmgr: { '-': guildInventory }, // active
+  invmanagernew: { '-': inventoryManager },
+  guildinvmgr: { '-': guildInventory },
   recipemanager: { '-': recipeMgr },
   auctionsearch: { '-': injectAuctionSearch },
   quicklinkmanager: { '-': quickLinksManager },

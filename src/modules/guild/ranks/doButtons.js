@@ -45,7 +45,6 @@ function shuffleRows(evt, thisRankRow, targetRowNum, rankId) {
 
 function overrideUpDown(evt) {
   const rankId = fsPostParam(evt.target, 'rank_id');
-  // Without an id, leave the click to the game
   if (!rankId) return;
   sendEvent('ranks', 'overrideUpDown');
   const thisRankRow = evt.target.parentNode.parentNode.parentNode;

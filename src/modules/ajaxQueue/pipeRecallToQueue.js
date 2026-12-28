@@ -22,7 +22,8 @@ function gotBackpack(action, data, bpData) {
 async function recallItemStatus(action, data) {
   if (data.r === 0 && action !== 'recall') {
     const json = await backpack();
-    // Or the next one could change which item is last in the backpack
+    // Wait for this, or the next action could change which item is last in the
+    // backpack
     await gotBackpack(action, data, json);
   }
   return data;

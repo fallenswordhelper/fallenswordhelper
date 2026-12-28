@@ -1,6 +1,6 @@
 import markread from '../app/log/markread';
 
-const maxIds = 100;
+const maxIds = 100; // The most the API takes at a time
 
 export default async function daPlayerLogRead(ids) {
   if (!ids.length) return true;

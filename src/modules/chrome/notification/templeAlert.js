@@ -57,7 +57,6 @@ async function pray(myGod) {
   }
 }
 
-// A click on a god prays; a click anywhere else follows the link to the temple.
 function prayToGods(e) {
   const myGod = e.target.dataset?.praytype;
   if (!myGod) return;

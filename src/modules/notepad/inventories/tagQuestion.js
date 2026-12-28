@@ -1,7 +1,6 @@
 import { tagText } from './confirmText';
 import tagPrices from './tagPrices';
 
-// The game won't tag everything, so this only offers what has a price
 export default async function tagQuestion(items) {
   const prices = await tagPrices();
   const priced = items.filter(({ inv_id: id }) => prices.has(id));

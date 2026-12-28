@@ -36,7 +36,6 @@ function makeQtLabel(id, text, injector) {
   return lbl;
 }
 
-// The mailbox page shows 100 items at a time, so the list comes from daMailboxView.
 // Each item: a = mailbox id, b = item id.
 function reduceItems(acc, { a: invId, b: itemId }) {
   if (acc[itemId]) {

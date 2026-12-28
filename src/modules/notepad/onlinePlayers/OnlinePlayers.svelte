@@ -17,10 +17,15 @@
 
   let { visible } = $props();
 
-  // The first click on a heading sorts this way round
+  // The first click on a heading sorts this way round. desc: high to low
   const columns = [
     { compare: (a, b) => alpha(a.name, b.name), key: 'name', title: 'Name' },
-    { compare: (a, b) => b.level - a.level, key: 'level', title: 'Level' },
+    {
+      compare: (a, b) => b.level - a.level,
+      desc: true,
+      key: 'level',
+      title: 'Level',
+    },
     {
       compare: (a, b) => a.idle - b.idle,
       key: 'idle',
@@ -91,10 +96,9 @@
     sort = { key, reverse: key === sort.key && !sort.reverse };
   }
 
-  function arrow({ key }) {
+  function arrow({ desc = false, key }) {
     if (key !== sort.key) return '';
-    // Level is the only one that starts high to low
-    return (key === 'level') === sort.reverse ? '\u25B2' : '\u25BC';
+    return desc === sort.reverse ? '\u25B2' : '\u25BC';
   }
 
   const nearMyLevel = ({ guildId, level }) =>

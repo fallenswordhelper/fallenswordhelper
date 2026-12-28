@@ -59,7 +59,6 @@
 
   const topPadding = $derived(start > 0 ? offsetCache[start] || 0 : 0);
 
-  // Measure once on mount - heights don't change after render.
   // Takes a function, read untracked, so that scrolling doesn't re-run it for
   // rows that are already showing
   const measureHeight = (getKeyFn) => (node) => {

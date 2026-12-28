@@ -95,7 +95,6 @@ async function getJson(url) {
   return res.json();
 }
 
-// GitHub Actions runs on the build commit.
 async function checkActions(api, sha) {
   const { workflow_runs: runs } = await getJson(
     `${api}/actions/runs?head_sha=${sha}&event=push`,
@@ -131,7 +130,6 @@ async function checkCi(slug, sha) {
   console.log('CI passed.');
 }
 
-// Highest patch folder below this release, or undefined if there is none.
 async function previousPatch(target) {
   const entries = existsSync(target) ? await readdir(target) : [];
   return entries
