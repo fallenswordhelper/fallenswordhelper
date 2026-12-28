@@ -50,7 +50,6 @@ async function doIntercept(e, packageId) {
 
 function interceptBuy(e) {
   const packageId = fsPostParam(e.target, 'id');
-  // Without an id, leave the click to the game
   if (!packageId) return;
   sendEvent('buffmarket', 'interceptBuy');
   e.stopPropagation();

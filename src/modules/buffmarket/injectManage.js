@@ -63,9 +63,7 @@ function deleteBuffPackage(event) {
       msg: 'Are you sure you want to delete this package?',
       visible: true,
       resolve: async (doDelete) => {
-        // Each click on Delete opens its own confirm. Once one of them has
-        // started deleting, the button is off the page: its cell is swapped
-        // for a spinner, then its row is removed.
+        // An earlier confirm may already have deleted this one
         if (!doDelete || !event.target.isConnected) {
           return;
         }

@@ -9,7 +9,6 @@ const slot = new RegExp(
 
 const clean = (line) => line.replace(bullet, '').replace(slot, '').trim();
 
-// Names separated by commas, new lines or both
 export default function parseList(text) {
   const byKey = new Map(
     text

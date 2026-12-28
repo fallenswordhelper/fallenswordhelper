@@ -80,7 +80,6 @@ function showTotals(list, totals) {
   );
 }
 
-// Swaps the Summary's numbers for the last eight days, or leaves them alone
 export default async function lastEightDays(list, note) {
   list.classList.add(loading);
   try {

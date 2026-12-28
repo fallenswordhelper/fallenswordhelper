@@ -20,7 +20,6 @@ export function getMembersNeedingUpdate(allMembers, guildData) {
   return allMembers.filter(({ name }) => dueTime(guildData, name) <= now);
 }
 
-// How many seconds until the next batch
 export function secondsToWait(guildData, allMembers) {
   const now = realtimeSecs();
   if (getMembersNeedingUpdate(allMembers, guildData).length) {

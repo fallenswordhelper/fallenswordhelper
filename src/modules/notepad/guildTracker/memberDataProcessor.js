@@ -33,7 +33,7 @@ function createMemberRecord(member, prof, daysSinceActivity) {
   record[utc] = now;
   record[vl] = member.vl;
   record[gxp] = member.guild_xp || 0;
-  record[created] = now; // Track when record was created
+  record[created] = now;
 
   return record;
 }
@@ -51,7 +51,7 @@ function updateExistingRecord(history, member, prof, daysSinceActivity) {
   lastRecord[cur] = prof.current_stamina;
   lastRecord[lvl] = member.level;
   lastRecord[max] = prof.stamina;
-  lastRecord[utc] = realtimeSecs(); // Update when data was last verified
+  lastRecord[utc] = realtimeSecs();
   lastRecord[vl] = member.vl;
   lastRecord[gxp] = member.guild_xp || 0;
   // Don't update [created] - keep original creation time for 24h check
@@ -61,7 +61,6 @@ function processMemberDataUpdate(member, prof, history) {
   const daysSinceActivity = lastActivityToDays(member.last_activity);
   const lastRecord = history.length > 0 ? history.at(-1) : null;
 
-  // First check if there are significant changes
   const significantChanges = hasSignificantChanges(
     history,
     member,
@@ -70,29 +69,26 @@ function processMemberDataUpdate(member, prof, history) {
   );
 
   if (!significantChanges) {
-    // No significant changes - just update the check timestamp
     lastRecord[utc] = realtimeSecs();
     lastRecord[act] = daysSinceActivity;
     devStdOut(
       `Guild Tracker: ${member.name} - no changes, updating check timestamp`,
     );
   } else {
-    // Significant changes detected - check if record is over 24 hours old
-    // Don't fallback to utc - if created doesn't exist, treat as old to create a proper new record
+    // Don't fall back to utc. Without created, treat the record as old, so that
+    // a proper new one is added.
     const recordCreationTime = lastRecord?.[created];
     const recordIsOld =
       !recordCreationTime ||
       realtimeSecs() - recordCreationTime > SECONDS_PER_DAY;
 
     if (recordIsOld) {
-      // Create new record
       const record = createMemberRecord(member, prof, daysSinceActivity);
       history.push(record);
       devStdOut(
         `Guild Tracker: ${member.name} - significant changes + 24h elapsed, adding new record`,
       );
     } else {
-      // Update existing record
       updateExistingRecord(history, member, prof, daysSinceActivity);
       devStdOut(
         `Guild Tracker: ${member.name} - significant changes, updating existing record`,

@@ -24,7 +24,6 @@ function profileSelectAll() {
   const type = getElementsByClassName('tab-selected', bpTabs)[0]?.getAttribute(
     'data-type',
   );
-  // Skip slots fast wear has emptied.
   const slots = `#backpackTab_${type} li:not(.hcsPaginate_hidden) .backpackSlot:not(.fastDone)`;
   const checkboxes = querySelectorArray(
     `${slots} .backpackCheckbox:not(:disabled)`,

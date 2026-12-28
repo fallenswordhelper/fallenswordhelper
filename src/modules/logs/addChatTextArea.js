@@ -19,7 +19,7 @@ function removeCrlf(fshTxt) {
     .replace(/'/g, '’')
     // https://stackoverflow.com/a/27449493/1274806
     .replace(/(?<a>^|\s)(?<b>")/g, '$1“') // replace quotes that start a line or follow spaces
-    .replace(/"/g, '”') // replace quotes that start a line or follow spaces
+    .replace(/"/g, '”') // replace the remaining quotes
     .replace('<', '＜'); // open angle bracket - sohail94
 }
 

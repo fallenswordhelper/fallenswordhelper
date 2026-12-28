@@ -47,7 +47,6 @@
   let actions = 0;
 
   const limit = $derived(howMany ? Math.ceil(howMany) : Infinity);
-  // The first ones in the list that the button can act on
   const pick = (test) => shown.filter(test).slice(0, limit);
   const allowed = (list) => list.filter((x) => !x.may || may[x.may]);
   const bulkButtons = $derived(
@@ -109,7 +108,6 @@
     shown = shown.flatMap(update);
   }
 
-  // Catches up without moving any rows
   async function catchUp() {
     const started = actions;
     try {

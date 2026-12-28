@@ -17,7 +17,6 @@ function makeMouseOver(el) {
 }
 
 // The game's own [data-confirm] handler asks, then goes to the href.
-// Lists stored before game 4.6 have an onclick string here; skip those.
 function acceptBtn({ accept }) {
   if (!accept?.href) return '';
   return `<span class="xsGreen" data-confirm="${escapeHtml(

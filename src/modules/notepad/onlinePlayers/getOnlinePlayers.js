@@ -3,7 +3,7 @@ import all from '../../common/all';
 import isArray from '../../common/isArray';
 import { realtimeSecs } from '../../support/now';
 
-const limit = 100;
+const limit = 100; // The most the game gives at a time
 
 async function getPage(offset) {
   const json = await daOnlinePlayers(offset, limit);

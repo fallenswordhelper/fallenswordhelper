@@ -3,7 +3,6 @@ import { craftHash } from './assets';
 
 export const guildStoreId = -1;
 
-// Where it is, and how that sorts
 function whereInGuild({ members }, { player_id: pid }) {
   const where = members.get(pid) ?? '???';
   return { where, whereOrder: where };
@@ -33,7 +32,6 @@ function percent({ durability, max_durability: max }) {
   return max > 0 ? Math.floor((durability / max) * 100) : undefined;
 }
 
-// Everything a search can match
 function searchText({ craftAbbr, item, where }) {
   const { craft, item_name: name, stats, type } = item;
   return [

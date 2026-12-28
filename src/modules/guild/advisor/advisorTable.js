@@ -54,7 +54,6 @@ function splitTable(list) {
 
 export const memberName = (row) => getTextTrim(row.cells[0]);
 
-// Adds the level and rank columns, still empty, and makes every column sort
 export async function advisorTable(list) {
   splitTable(list);
   addColumn(list, lvlCol, 'Lvl', 'fshAdvLvl');
