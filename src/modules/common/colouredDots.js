@@ -17,5 +17,5 @@ export default function colouredDots() {
   if (!getValue('enhanceOnlineDots')) {
     return;
   }
-  batch([3, getPlayers(), 0, changeOnlineDot]);
+  void batch(getPlayers(), changeOnlineDot); // skipcq: JS-0098
 }

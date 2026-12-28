@@ -25,6 +25,6 @@ export default function buffLinks() {
   const members = querySelectorArray('#pCC a').filter(
     hrefStartsWith(playerIdUrl),
   );
-  batch([3, members, 0, insertBuffLink]);
+  void batch(members, insertBuffLink); // skipcq: JS-0098
   onclick(pcc(), openQuickBuff);
 }

@@ -18,12 +18,8 @@ function updateList(inv, id, ctx) {
 
 function filterHandler(inv, folderId) {
   sendEvent('storeitems', 'Filter Folder');
-  batch([
-    3,
-    getCheckboxesArray(),
-    0,
-    partial(updateList, inv, Number(folderId)),
-  ]);
+  // skipcq: JS-0098
+  void batch(getCheckboxesArray(), partial(updateList, inv, Number(folderId)));
 }
 
 export default function doFolderFilter(inv, form) {

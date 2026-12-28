@@ -6,7 +6,6 @@ import {
   guideUrl,
   rarity,
 } from '../../../support/constants';
-import task from '../../../support/task';
 import {
   checkAllOfType,
   enableItemColoring,
@@ -121,5 +120,5 @@ function decorateItems(prefs, itemHash, [inject, invItem]) {
 export default async function updateDomItems(prefs) {
   const invItems = await getItems();
   const itemHash = prefs[checkAllOfType] ? buildItemHash(invItems) : [];
-  task(3, batch, [[3, invItems, 0, partial(decorateItems, prefs, itemHash)]]);
+  await batch(invItems, partial(decorateItems, prefs, itemHash));
 }

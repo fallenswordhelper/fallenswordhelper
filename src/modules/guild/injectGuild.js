@@ -9,10 +9,10 @@ import injectViewGuild from './injectViewGuild';
 import manage from './manage';
 
 export default function injectGuild() {
-  task(3, colouredDots);
-  task(3, guildXPLock);
-  task(3, activeMembers);
-  task(3, compactRanks);
+  task(colouredDots);
+  task(guildXPLock);
+  task(activeMembers);
+  task(compactRanks);
 
   if (['-', 'manage'].includes(calf.subcmd)) {
     manage();

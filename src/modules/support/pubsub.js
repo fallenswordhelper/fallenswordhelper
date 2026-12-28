@@ -11,7 +11,7 @@ const topics = {};
 let subUid = -1;
 
 function execute(args, el) {
-  task(3, el.func, [args]);
+  task(el.func, args);
 }
 
 export function publish(topic, args) {

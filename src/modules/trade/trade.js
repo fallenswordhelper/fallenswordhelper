@@ -18,6 +18,6 @@ const startTrade = () => mount(Trade, { target: pcc() });
 export default function trade() {
   const tradeItems = getElementById('trade-items');
   if (!tradeItems) return;
-  task(3, oneByOne);
+  task(oneByOne);
   startTrade();
 }

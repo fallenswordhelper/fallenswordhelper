@@ -14,7 +14,7 @@ function foundBackpack(theBackpack) {
   restyleBackpack();
   monkeyBp(theBackpack, fastWearLinks);
   if (getText(getElementById('backpack_current')).length !== 0) {
-    task(3, fastWearLinks, [theBackpack]);
+    task(fastWearLinks, theBackpack);
   }
   onclick(getElementById('backpackContainer'), partial(fastEvent, theBackpack));
 }
