@@ -89,6 +89,7 @@
   "showStatBonusTotal": false,
   "newGuildLogHistoryPages": 3,
   "useNewGuildLog": false,
+  "useNewPlayerLog": false,
   "enhanceChatTextEntry": false,
   "ajaxifyRankControls": false,
   "enableMaxGroupSizeToJoin": false,
@@ -244,5 +245,6 @@
   "footprintColor": "#ee9252",
   "compactRanks": false,
   "lastModalGuildLogCheck": 0,
+  "lastModalPlayerLogCheck": 0,
   "dailyQuestReRoll": false
 }

@@ -12,6 +12,7 @@ import injectFindBuffs from '../pageSwitcher/loader/injectFindBuffs';
 import injectFindOther from '../pageSwitcher/loader/injectFindOther';
 import mercs from '../pageSwitcher/loader/mercs';
 import onlinePlayers from '../pageSwitcher/loader/onlinePlayers';
+import playerLog from '../pageSwitcher/loader/playerLog';
 import potReport from '../pageSwitcher/loader/potReport';
 import quickExtract from '../pageSwitcher/loader/quickExtract';
 import quickLinksManager from '../pageSwitcher/loader/quickLinksManager';
@@ -43,6 +44,10 @@ export default [
       {
         label: 'Creature Log',
         fn: creatureLog,
+      },
+      {
+        label: 'New Character Log',
+        fn: playerLog,
       },
       {
         label: 'Recipe Manager',

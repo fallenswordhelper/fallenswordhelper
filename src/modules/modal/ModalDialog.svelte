@@ -23,8 +23,11 @@
   const liveTab = (n) =>
     n.tabIndex >= 0 && n.offsetWidth > 0 && n.offsetHeight > 0 && !n.disabled;
 
+  // The game's own dialogs can open on top of ours and handle their own keys
+  const inGameDialog = (n) => Boolean(n.closest?.('.ui-dialog.ui-front'));
+
   function handleKeydown(e) {
-    if (!visible) {
+    if (!visible || inGameDialog(e.target)) {
       return;
     }
 

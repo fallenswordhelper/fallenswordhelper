@@ -8,7 +8,7 @@ import parseDateAsTimestamp from '../../system/parseDateAsTimestamp';
 import setValue from '../../system/setValue';
 
 let lastLadderReset = 0;
-const ladderRe =
+export const ladderRe =
   /You ranked \w{3,4} in your PvP Band! You have gained \d x PvP Ladder Token/;
 
 function pvp(r) {
