@@ -2,6 +2,7 @@ import getCalfPrefs from '../../common/getCalfPrefs';
 import calf from '../../support/calf';
 import getValue from '../../system/getValue';
 import useNewGuildLog from '../useNewGuildLog';
+import useNewPlayerLog from '../useNewPlayerLog';
 import priorityThree from './priorityThree/priorityThree';
 
 const calfPrefs = [
@@ -24,6 +25,7 @@ const calfPrefs = [
   'enableMaxGroupSizeToJoin',
   'maxGroupSizeToJoin',
   'useNewGuildLog',
+  'useNewPlayerLog',
 ];
 
 function getEnvVars() {
@@ -35,5 +37,6 @@ function getEnvVars() {
 export default function startChrome() {
   getEnvVars();
   if (calf.useNewGuildLog) useNewGuildLog();
+  if (calf.useNewPlayerLog) useNewPlayerLog();
   priorityThree();
 }
