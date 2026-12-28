@@ -14,7 +14,8 @@ import createDocument from '../../system/createDocument';
 
 const guildXp = (el) =>
   Number(getTextTrim(closestTr(el)?.cells[4])?.replaceAll(',', ''));
-const rank = (el) => getTextTrim(closestTr(el)?.cells[3]);
+// A deleted account has "Profile Unavailable" on a second line
+const rank = (el) => getTextTrim(closestTr(el)?.cells[3]?.firstChild) ?? '';
 const vl = (tipped) => Number(regExpFirstCapture(vlRe, tipped));
 
 function fromElement(el) {
