@@ -42,7 +42,12 @@
 
 <!-- svelte-ignore a11y_click_events_have_key_events -->
 <!-- svelte-ignore a11y_no_static_element_interactions -->
-<div bind:this={bgDiv} class={{ visible }} onclick={bgClose}>
+<!-- jQuery UI opens the game's dialogs above any visible ui-front -->
+<div
+  bind:this={bgDiv}
+  class={{ 'ui-front': visible, visible }}
+  onclick={bgClose}
+>
   {@render children?.()}
 </div>
 
