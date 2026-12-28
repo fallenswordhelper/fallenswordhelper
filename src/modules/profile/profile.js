@@ -70,7 +70,7 @@ function updateDom() {
     doStatTotal,
     doBuffLevels,
   ]);
-  task(3, colouredDots);
+  task(colouredDots);
 }
 
 export default function profile() {

@@ -99,8 +99,8 @@ async function runCore(cssPrm) {
   // Before the stylesheet and the task queue, so the menu doesn't visibly shift
   void injectMenu(); // skipcq: JS-0098
   await cssPrm;
+  task(asyncDispatcher);
   lookForHcsData();
-  task(3, asyncDispatcher);
   isMessageSound();
   /* This must be at the end in order not to
   screw up other findNode calls (Issue 351) */

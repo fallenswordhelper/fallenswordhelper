@@ -16,7 +16,6 @@ import partial from '../../common/partial';
 import setInnerHtml from '../../dom/setInnerHtml';
 import calf from '../../support/calf';
 import { pcl } from '../../support/layout';
-import task from '../../support/task';
 import fallback from '../../system/fallback';
 import addContacts from './addContacts';
 import {
@@ -130,11 +129,7 @@ function eventHandler(evt) {
   classHandler(classEvt)(evt);
 }
 
-function makeDiv(data) {
-  const fshAllyEnemy = createDiv({
-    id: 'fshAllyEnemy',
-    className: 'minibox',
-  });
+function fillBox(fshAllyEnemy, data) {
   let wrapper =
     '<h3>Allies/Enemies</h3><div class="minibox-content">' +
     '<h4>Online Contacts <span id="fshResetEnemy">Reset</span></h4>' +
@@ -144,15 +139,8 @@ function makeDiv(data) {
   }
   wrapper += '</div></div>';
   insertHtmlBeforeEnd(fshAllyEnemy, wrapper);
-  insertElement(pcl(), fshAllyEnemy);
   onclick(fshAllyEnemy, eventHandler);
   injectAllyEnemyList(data);
-}
-
-function nextTick(data) {
-  if (data) {
-    task(3, makeDiv, [data]);
-  }
 }
 
 export default async function allyEnemy() {
@@ -162,6 +150,10 @@ export default async function allyEnemy() {
   ) {
     return;
   }
+  // Added before the data loads, so its place in the column doesn't vary
+  const box = createDiv({ id: 'fshAllyEnemy', className: 'minibox' });
+  insertElement(pcl(), box);
   const data = await myStats(false);
-  nextTick(data);
+  if (data) fillBox(box, data);
+  else box.remove();
 }

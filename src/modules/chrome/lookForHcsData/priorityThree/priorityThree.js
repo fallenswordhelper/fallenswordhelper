@@ -1,5 +1,5 @@
-import asyncPThree from '../../../common/asyncPThree';
 import { init as guildActivity } from '../../../notepad/guildTracker/guildActivity';
+import task from '../../../support/task';
 import getValue from '../../../system/getValue';
 import activeWantedBounties from '../../activeWantedBounties/activeWantedBounties';
 import allyEnemy from '../../allyEnemy/allyEnemy';
@@ -51,20 +51,16 @@ function doMoveXmas() {
   }
 }
 
-// move boxes in opposite order that you want them to appear.
+// Tasks run in this order, and it decides what players see. Alerts and boxes in
+// the left column are appended, so they show in this order. Boxes in the right
+// column move to the top, so the last one comes first.
 const p3functions = [
-  doMoveGuildList,
-  doMoveAllyList,
-  doMoveXmas,
-  doMoveDailyQuest,
-  doMoveFsBox,
   allyEnemy,
-  activeWantedBounties,
   addGuildInfoWidgets,
   addOnlineAlliesWidgets,
-  injectTempleAlert,
-  injectUpgradeAlert,
   injectComposeAlert,
+  injectUpgradeAlert,
+  injectTempleAlert,
   messaging,
   statBarLinks,
   injectStaminaCalculator,
@@ -76,8 +72,14 @@ const p3functions = [
   guildActivity,
   seTracker,
   dailyQuest,
+  activeWantedBounties,
+  doMoveFsBox,
+  doMoveDailyQuest,
+  doMoveXmas,
+  doMoveAllyList,
+  doMoveGuildList,
 ];
 
 export default function priorityThree() {
-  asyncPThree(p3functions);
+  p3functions.forEach((fn) => task(fn));
 }

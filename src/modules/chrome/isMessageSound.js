@@ -20,5 +20,5 @@ function doMsgSound() {
 }
 
 export default function isMessageSound() {
-  if (getValue('playNewMessageSound')) task(3, doMsgSound);
+  if (getValue('playNewMessageSound')) task(doMsgSound);
 }

@@ -59,5 +59,5 @@ function injectQuickLinks() {
 }
 
 export default function doQuickLinks() {
-  task(3, injectQuickLinks);
+  task(injectQuickLinks);
 }

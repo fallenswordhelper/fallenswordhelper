@@ -54,7 +54,7 @@ function getLhsColTab() {
 }
 
 function lhsAdd(leftHandSideColumnTable, fn) {
-  task(3, fn, [leftHandSideColumnTable]);
+  task(fn, leftHandSideColumnTable);
 }
 
 function lhsAdditions(leftHandSideColumnTable) {
@@ -71,9 +71,9 @@ function ajaxStuff(leftHandSideColumnTable) {
   if (jQueryNotPresent()) return;
   // Detailed conflict information
   if (getValue('detailedConflictInfo')) {
-    task(3, conflictInfo, [leftHandSideColumnTable]);
+    task(conflictInfo, leftHandSideColumnTable);
   }
-  task(4, tracker);
+  task(tracker);
 }
 
 export default function manage() {
@@ -81,7 +81,7 @@ export default function manage() {
   const leftHandSideColumnTable = getLhsColTab();
   if (!leftHandSideColumnTable) return;
   lhsAdditions(leftHandSideColumnTable);
-  if (getValue('showBuffLinks')) task(3, buffLinks);
+  if (getValue('showBuffLinks')) task(buffLinks);
   ajaxStuff(leftHandSideColumnTable);
   stamBars();
 }

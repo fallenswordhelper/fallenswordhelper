@@ -17,7 +17,7 @@ function hideOther(el) {
   }
 }
 
-export default function searchUser() {
+export default async function searchUser() {
   findUser = getUrlParameter('user');
   if (!findUser) {
     return;
@@ -30,5 +30,5 @@ export default function searchUser() {
     return;
   }
   const nodeList = querySelectorAll('#pCC table table tr');
-  batch([2, nodeList, 0, hideOther]);
+  await batch(nodeList, hideOther);
 }

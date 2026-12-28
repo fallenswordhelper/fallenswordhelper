@@ -30,5 +30,5 @@ export default function reportHeader() {
     '#pCC table table ' +
       'tr:not(.fshHide) td[bgcolor="#DAA534"][colspan="2"] b',
   );
-  batch([3, headers, 0, updateMemberHeader]);
+  void batch(headers, updateMemberHeader); // skipcq: JS-0098
 }

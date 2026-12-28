@@ -9,12 +9,12 @@ import startChrome from './startChrome';
 
 function prepareEnv() {
   if (getValue('gameHelpLink')) {
-    task(3, gameHelpLink);
+    task(gameHelpLink);
   }
-  task(3, replaceKeyHandler);
+  task(replaceKeyHandler);
   startChrome();
   if (!getValue('hideHelperMenu')) {
-    task(3, injectHelperMenu);
+    task(injectHelperMenu);
   }
 }
 
