@@ -31,7 +31,7 @@ const mainFields = (item) => [
   item.durability,
   item.max_durability,
   item.guild_tag,
-  String(!!item.in_guide),
+  String(Boolean(item.in_guide)),
   item.player_id,
   item.equipped,
   item.craft,
