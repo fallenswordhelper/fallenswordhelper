@@ -1,9 +1,11 @@
 <script>
+  import { onDestroy } from 'svelte';
   import daLoadInventory from '../../_dataAccess/daLoadInventory';
   import inventory from '../../_dataAccess/export/inventory';
   import daUseCombatSet from '../../_dataAccess/daUseCombatSet';
   import daViewCombatSet from '../../_dataAccess/daViewCombatSet';
   import retryAjax from '../../ajax/retryAjax';
+  import hotkeySet from '../../chrome/keyHandler/hotkeySet';
   import all from '../../common/all';
   import getText from '../../common/getText';
   import querySelector from '../../common/querySelector';
@@ -64,14 +66,26 @@
         querySelector('td', b.parentNode.nextElementSibling.children[0]),
       );
 
-  async function handleChange() {
-    await daUseCombatSet(selected);
+  async function showSelected() {
     const html = await retryAjax(window.location.href);
     equipment = combatSets.find(({ id }) => id === selected).items;
     const doc = createDocument(html);
     const upd = getStatCells(doc).map((td) => getText(td));
     getStatCells().forEach((td, i) => setText(upd[i], td));
   }
+
+  async function handleChange() {
+    await daUseCombatSet(selected);
+    await showSelected();
+  }
+
+  onDestroy(
+    hotkeySet.subscribe((used) => {
+      if (!used || !combatSets) return;
+      selected = used.id;
+      void showSelected(); // skipcq: JS-0098
+    }),
+  );
 </script>
 
 {#await getCombatSet() then}
