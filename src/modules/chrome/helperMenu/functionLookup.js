@@ -3,6 +3,7 @@ import { notepadBlankUrl } from '../../support/constants';
 import jQueryDialog from '../jQueryDialog/jQueryDialog';
 import buffLog from '../pageSwitcher/loader/buffLog';
 import combatLog from '../pageSwitcher/loader/combatLog';
+import combatSetExport from '../pageSwitcher/loader/combatSetExport';
 import creatureLog from '../pageSwitcher/loader/creatureLog';
 import fsboxlog from '../pageSwitcher/loader/fsboxlog';
 import guildLog from '../pageSwitcher/loader/guildLog';
@@ -20,7 +21,6 @@ import quickwear from '../pageSwitcher/loader/quickwear';
 import quickwear2 from '../pageSwitcher/loader/quickwear2';
 import recipeMgr from '../pageSwitcher/loader/recipeMgr';
 import reliclist from '../pageSwitcher/loader/reliclist';
-import setmgr from '../pageSwitcher/loader/setmgr';
 import superelite from '../pageSwitcher/loader/superelite';
 import whosGotWhat from '../pageSwitcher/loader/whosGotWhat';
 import gsDl from '../pageSwitcher/loader/gsDl';
@@ -152,8 +152,8 @@ export default [
           section: 'Dev Links',
           menu: [
             {
-              label: 'Combat Set Manager',
-              fn: setmgr,
+              label: 'Combat Set Export',
+              fn: combatSetExport,
               beta: true,
             },
             {

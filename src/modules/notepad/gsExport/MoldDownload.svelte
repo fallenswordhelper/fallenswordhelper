@@ -2,6 +2,8 @@
   import sendEvent from '../../analytics/sendEvent';
   import getApp from '../../app/getApp';
 
+  let { eventName = 'GS Export' } = $props();
+
   let moldprm = $state(Promise.resolve(null));
 
   function handleMoldResponse(data) {
@@ -23,7 +25,7 @@
   }
 
   function downloadItemsMold() {
-    sendEvent('GS Export', 'Items Mold');
+    sendEvent(eventName, 'Items Mold');
     moldprm = getMold();
   }
 </script>
