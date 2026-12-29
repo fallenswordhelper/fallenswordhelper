@@ -1,4 +1,5 @@
 import daArenaPickMove from '../../_dataAccess/daArenaPickMove';
+import arenaMoves from '../../_dataAccess/fallbacks/arenaMoves';
 import sendEvent from '../../analytics/sendEvent';
 import all from '../../common/all';
 import getArrayByTagName from '../../common/getArrayByTagName';
@@ -8,6 +9,7 @@ import partial from '../../common/partial';
 import regExpFirstCapture from '../../common/regExpFirstCapture';
 import { arenaUrl, defTable, oldActionSpinner } from '../../support/constants';
 import { moveRe } from '../assets';
+import limitMoves from './limitMoves';
 import moveOptions from './moveOptions';
 
 const oldMoves = [];
@@ -79,22 +81,24 @@ function updateButton(table) {
 
 const getMoveCode = (e) => regExpFirstCapture(moveRe, $(e).attr('src')) ?? 'x';
 
-function makeDropDown(row, _i, e) {
+function makeDropDown(row, optionsHtml, _i, e) {
   // jQuery
-  const move = getMoveCode(e);
-  oldMoves.push(move);
-  const html = $(moveOptions);
-  $(`option[value=${move}]`, html).prop('selected', true);
+  const html = $(optionsHtml);
+  $(`option[value=${getMoveCode(e)}]`, html).prop('selected', true);
+  // Not the move code: if it has no option, Update must leave the slot alone
+  oldMoves.push($('select', html).val());
   row.append(html);
 }
 
-function pickerRow(table) {
+function pickerRow(table, moves) {
   // jQuery
   const row = $('<tr/>');
   selectRow = row.get(0);
   row.append('<td/>');
-  imgNodes.each(partial(makeDropDown, row));
+  imgNodes.each(partial(makeDropDown, row, moveOptions(moves)));
   table.append(row);
+  limitMoves(selectRow);
+  row.on('change', () => limitMoves(selectRow));
 }
 
 function getTable() {
@@ -102,13 +106,18 @@ function getTable() {
   return imgNodes.eq(0).closest(defTable).parent().closest(defTable);
 }
 
-function selectMoves(evt) {
+async function selectMoves(evt) {
   // jQuery
   sendEvent('arena__setup', 'setupMoves');
-  $(evt.target).off();
+  const node = $(evt.target).off();
+  const moves = await arenaMoves();
+  if (moves.length === 0) {
+    node.on('click', selectMoves);
+    return;
+  }
   imgNodes = $('#pCC a[href*="=pickmove&"] img');
   const table = getTable();
-  pickerRow(table);
+  pickerRow(table, moves);
   $('img[src*="arena/bar_spacer."]', table).attr({ width: '15', height: '50' });
   updateButton(table);
 }
