@@ -2,20 +2,17 @@ import indexAjaxDoc from '../ajax/indexAjaxDoc';
 import log from '../app/guild/log';
 import getText from '../common/getText';
 import getTextTrim from '../common/getTextTrim';
-import playerIdFromAnchor from '../common/playerIdFromAnchor';
 import querySelector from '../common/querySelector';
 import querySelectorArray from '../common/querySelectorArray';
 import regExpExec from '../common/regExpExec';
 import regExpFirstCapture from '../common/regExpFirstCapture';
-import { guildRE } from '../support/constants';
+import { guildRE, playerIDRE } from '../support/constants';
 import { publish } from '../support/pubsub';
 import getValue from '../system/getValue';
 import parseDateAsTimestamp from '../system/parseDateAsTimestamp';
 import $dataAccess from './$dataAccess';
 
 let newGuildLogHistoryPages = 3;
-let replaceIndex = 0;
-let replaceOffset = 0;
 
 function serverError() {
   publish('guildLog-progress', 'Server Error.');
@@ -29,6 +26,8 @@ function getGuildLogPage(page) {
   });
 }
 
+// Pages here are 50 entries, not the 1000 of an app chunk. Deliberately not
+// scaled up: if the fallback is in use the game is already in trouble.
 function isLastPage(thisChunk) {
   const pageInput = querySelector('input[name="page"]', thisChunk);
   const currPage = Number(pageInput.value);
@@ -47,14 +46,14 @@ async function buildLog(page = 1, acc = []) {
 }
 
 const isLogEntry = ({ cells }) => cells.length === 3;
-const replaceAnchor = (match, offset) => {
-  replaceIndex = offset > replaceOffset ? replaceIndex + 1 : 0;
-  replaceOffset = offset;
-  return `<link=a${replaceIndex}></link>`;
-};
+
+function replaceAnchors(text) {
+  let index = 0;
+  return text.replace(/<a.+?a>/g, () => `<link=a${index++}></link>`);
+}
 
 function toObject([anchor]) {
-  const playerId = playerIdFromAnchor(anchor);
+  const playerId = Number(regExpFirstCapture(playerIDRE, anchor));
   if (playerId) {
     return {
       data: {
@@ -82,7 +81,7 @@ function buildResult([tr, before, combat, text]) {
     msg: {
       before,
       combat,
-      text: text.replace(/<a.+?a>/g, replaceAnchor),
+      text: replaceAnchors(text),
       attachments:
         (combat && [{ data: Number(combat), type: 11 }]) ??
         [...text.matchAll(/<a.+?a>/g)].map(toObject),
