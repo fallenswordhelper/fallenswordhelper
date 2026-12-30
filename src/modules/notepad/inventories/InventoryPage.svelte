@@ -21,6 +21,7 @@
     saveOptions,
   } from './options';
   import plural from './plural';
+  import toText from './toText';
 
   let { page } = $props();
 
@@ -238,6 +239,19 @@
     }
   }
 
+  async function copyShown() {
+    clearMessage();
+    track('Copy all shown');
+    const count = shown.length;
+    try {
+      await navigator.clipboard.writeText(toText(shown));
+      status = `Copied ${plural(count, 'item')}.`;
+    } catch (e) {
+      devStdOut(e);
+      problem = "Couldn't copy to the clipboard.";
+    }
+  }
+
   // Stepping down from 1 empties the box, which means all
   function setHowMany({ currentTarget: box }) {
     howMany = box.valueAsNumber > 0 ? box.valueAsNumber : null;
@@ -273,6 +287,14 @@
         {addCommas(shown.length)} of {addCommas(items.length)} items
       {/if}
     </span>
+    <button
+      class="link"
+      disabled={!shown.length || loading}
+      onclick={copyShown}
+      type="button"
+    >
+      Copy all shown
+    </button>
     <button
       class="link"
       disabled={loading || pending}

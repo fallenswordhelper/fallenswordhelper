@@ -92,7 +92,7 @@
         {#each folders as { id, name } (id)}
           <option value={id}>{name}</option>
         {/each}
-      </select>
+      </select><span aria-hidden="true" class="copied">{item.where}</span>
     </td>
   {:else if folders.length || item.inStore}
     <td>{item.where}</td>
@@ -143,30 +143,27 @@
           class={['item', { odd: (start + i) % 2, worn: item.equipped }]}
         >
           <td>
-            <div class="name">
-              <span
-                class="rarity"
-                style:background-color={rarity[item.rarity]?.colour}
-              ></span>
-              <a
-                class="tip-dynamic"
-                data-tipped={item.tip}
-                href="{ahSearchUrl}{encodeURIComponent(item.item_name)}"
-                onclick={() => sendEvent(title, 'AH search')}
+            <span
+              class="rarity"
+              style:background-color={rarity[item.rarity]?.colour}
+            ></span><a
+              class={[
+                'name',
+                'tip-dynamic',
+                { 'in-set': item.stats?.set_name },
+              ]}
+              data-tipped={item.tip}
+              href="{ahSearchUrl}{encodeURIComponent(item.item_name)}"
+              onclick={() => sendEvent(title, 'AH search')}
+            >
+              {item.item_name}
+            </a>{#if item.stats?.set_name}<button
+                onclick={() => onset(item.stats.set_name)}
+                title="Show the {item.stats.set_name} set"
+                type="button"
               >
-                {item.item_name}
-              </a>
-              {#if item.stats?.set_name}
-                <button
-                  class="set"
-                  onclick={() => onset(item.stats.set_name)}
-                  title="Show the {item.stats.set_name} set"
-                  type="button"
-                >
-                  set
-                </button>
-              {/if}
-            </div>
+                set
+              </button>{/if}
           </td>
           <td class="num">{item.stats?.min_level}</td>
           {@render where(item)}
@@ -298,29 +295,45 @@
     padding: 0;
     text-decoration: underline;
     text-overflow: ellipsis;
-    width: 100%;
+    width: calc(100% - 1px);
   }
   select:disabled {
     color: #777;
+  }
+  /* Browsers don't copy what a select shows, so this is copied instead */
+  .copied {
+    display: inline-block;
+    opacity: 0;
+    overflow: hidden;
+    vertical-align: top;
+    width: 1px; /* At 0 it would not be copied */
   }
   option {
     background: #fff;
     color: #000;
   }
+  /* Not flex, as browsers copy each flex item as a separate line */
   .name {
-    align-items: center;
-    display: flex;
-    gap: 3px;
-  }
-  .name a {
+    display: inline-block;
+    max-width: calc(100% - 11px);
     overflow: hidden;
     text-overflow: ellipsis;
+    vertical-align: middle;
+  }
+  .name + button {
+    vertical-align: middle;
+  }
+  .in-set {
+    margin-right: 3px;
+    max-width: calc(100% - 32px);
   }
   .rarity {
     border: 1px solid #333;
     border-radius: 50%;
-    flex: none;
+    display: inline-block;
     height: 6px;
+    margin-right: 3px;
+    vertical-align: middle;
     width: 6px;
   }
   a {
@@ -337,6 +350,7 @@
   }
   .item button {
     color: #00c;
+    user-select: none; /* Leaves the buttons out of copied rows */
   }
   .item button:disabled {
     color: #777;
