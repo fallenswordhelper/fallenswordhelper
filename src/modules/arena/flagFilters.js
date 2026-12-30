@@ -5,32 +5,30 @@ import createSpan from '../common/cElement/createSpan';
 import onclick from '../common/onclick';
 import { getOpts, saveFilters } from './setOpts';
 
-// Column and name. The cells hold '1' for a tick and '0' for a cross
+const tickText = ['any', 'only with', 'only without'];
+
+// Column, name and state text. The cells hold '1' for a tick and '0' for a cross
 const flags = [
-  [4, 'Specials'],
-  [5, 'Hell Forge'],
-  [6, 'Epic'],
+  [4, 'Specials', tickText],
+  [5, 'Hell Forge', tickText],
+  [6, 'Epic', tickText],
+  [9, 'Joined', ['any', 'only joined', 'only not joined']],
 ];
 
-const states = [
-  { text: 'any' },
-  { text: 'only with', want: '1' },
-  { text: 'only without', want: '0' },
-];
+const states = ['', '1', '0'];
 
-const getState = (col) =>
-  states.findIndex(({ want }) => want === getOpts().flags?.[col]);
+const getState = (col) => states.indexOf(getOpts().flags?.[col] ?? '');
 
-function draw(btn, [col, name]) {
-  const { text, want = '' } = states[getState(col)];
-  const label = `${name}: ${text}`;
-  btn.dataset.want = want;
+function draw(btn, [col, name, text]) {
+  const state = getState(col);
+  const label = `${name}: ${text[state]}`;
+  btn.dataset.want = states[state];
   btn.dataset.tooltip = label;
   btn.setAttribute('aria-label', label);
 }
 
 function nextState(col) {
-  const { want } = states[(getState(col) + 1) % states.length];
+  const want = states[(getState(col) + 1) % states.length];
   saveFilters({ flags: { ...getOpts().flags, [col]: want } });
 }
 

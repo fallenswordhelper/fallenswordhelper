@@ -57,6 +57,18 @@ function theBools(theCells) {
   theCells.slice(4, 7).each(boolData);
 }
 
+function joinedState(theCells) {
+  if (theCells.eq(9).find('input[value="Join"]').length) return '0';
+  // The game shades the cells of tournaments you have entered
+  if (theCells.eq(0).attr('bgcolor')) return '1';
+  // In progress without you, so neither joined nor joinable
+  return '';
+}
+
+function joined(theCells) {
+  theCells.eq(9).attr('data-order', joinedState(theCells));
+}
+
 function hazMaxMoves(moveId, row) {
   // jQuery
   if (getOpts()?.moves?.[moveId] === 3) row.addClass('moveMax');
@@ -96,6 +108,7 @@ function prepareData(_i, e) {
   players(theCells);
   joinCost(theCells);
   theBools(theCells);
+  joined(theCells);
   maxMoves(theCells, row);
   reward(theCells);
 }
